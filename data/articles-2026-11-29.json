@@ -1,0 +1,493 @@
+{
+  "dailySummary": "今日科技速递：AI领域，指数时间假设（ETH）被驳斥，计算复杂性获新突破，同时新型VLM后门技术揭示AI安全隐患。Web技术亦有创新，Laserweb实现浏览器内直接播放4K蓝光，挑战传统播放模式。",
+  "articles": [
+    {
+      "title": "TrojanMaxxing: One-shotting VLM backdoors with weight-space programming",
+      "link": "https://arxiv.org/abs/2611.27425",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T17:12:02.000Z",
+      "summary": "Article URL: https://arxiv.org/abs/2611.27425\nComments URL: https://news.ycombinator.com/item?id=50689903\nPoints: 170\n# Comments: 64",
+      "id": "e83e3f33e3f554d7a55a90cfadc0fdf05010152ed2f02c78f38d01f8756a4be9",
+      "ref_id": "4",
+      "recommendationScore": 95,
+      "popularityScore": 81,
+      "priority": "high",
+      "comment": "一篇关于VLM模型后门攻击的深度研究，通过权重空间编程实现一次性投毒。",
+      "reason": "文章针对AI安全领域前沿的VLM模型后门技术进行深入探讨，技术深度和新颖性极高，对AI研究者和开发者具有重要的警示与参考价值。",
+      "tags": [
+        "AI",
+        "机器学习",
+        "VLM",
+        "模型安全",
+        "后门攻击",
+        "研究论文"
+      ]
+    },
+    {
+      "title": "Google Antigravity ACP using \"custom-agent\" consumes 4x quota per token",
+      "link": "https://github.com/google-antigravity/antigravity-cli/issues/1890",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T10:46:31.000Z",
+      "summary": "Article URL: https://github.com/google-antigravity/antigravity-cli/issues/1890\nComments URL: https://news.ycombinator.com/item?id=50686688\nPoints: 560\n# Comments: 286",
+      "id": "5e3b6c9f20fc1150cd860081a5ca11fd1f6fdfec502e80fdd20880a591670e13",
+      "ref_id": "3",
+      "recommendationScore": 95,
+      "popularityScore": 95,
+      "priority": "high",
+      "comment": "揭露了Google Antigravity ACP服务中存在的关键配额消耗问题，对相关开发者影响巨大。",
+      "reason": "文章指出了一个影响大量Google Cloud用户的重要性能与成本问题，实用性极高，且社区关注度非常高，属于高优先级编程工具/故障排查类。",
+      "tags": [
+        "Google Cloud",
+        "API",
+        "配额管理",
+        "编程工具",
+        "故障排查"
+      ]
+    },
+    {
+      "title": "An elementary refutation of ETH",
+      "link": "https://www.johndcook.com/blog/2026/11/28/elementary-refutation-of-eth/",
+      "source": "johndcook.com",
+      "publishedAt": "2026-11-28T22:48:04.000Z",
+      "summary": "One month ago both Anthropic and OpenAI posted proofs that the exponential time hypothesis (ETH) is false. I wrote about these proofs here. Noam Mazor and Rafael Pass have posted a new proof. Their 18-page paper begins: We here provide an alternative elementary and self-contained proof for the refutation of ETH. The paper concludes with […]\nAn elementary refutation of ETH first appeared on John D. Cook.",
+      "id": "490f56bc7e51de848033215e4aedf3fb0d40cf68d8e67e169d54dad554ad99eb",
+      "ref_id": "2",
+      "recommendationScore": 95,
+      "popularityScore": 90,
+      "priority": "high",
+      "comment": "深入探讨了计算复杂性理论中指数时间假设（ETH）被推翻的最新进展，提及Anthropic和OpenAI的相关工作及新的证明。",
+      "reason": "主题具有极高的新颖性和技术深度，直接与AI领域最前沿的计算理论基础相关，对理解计算极限有深远影响。",
+      "tags": [
+        "AI",
+        "理论计算机科学",
+        "ETH",
+        "计算复杂性",
+        "突破性研究"
+      ]
+    },
+    {
+      "title": "Laserweb: Decoding and Playing 4K UHD Blu-ray Discs in your browser",
+      "link": "https://jayd.ml/2026/11/29/laserweb-playing-4k-uhd-in-browser.html",
+      "source": "jayd.ml",
+      "publishedAt": "2026-11-29T08:55:00.000Z",
+      "summary": "LLMs are a wonderful technology that lets me turn dumb, difficult, but technically\npossible ideas into dumb but functional proofs of concept.\nIt occurred to me when I was working on Optical Endgame (my petitions to the Library of Congress to allow circumventing DRM on optical media) that a web browser should have everything it needs to decode and play DVD, Blu-ray, and 4K UHD Blu-ray in the browser:\nWebAssembly allows you to use existing libbluray and libdvdread to parse\nthe disc’s filesystem and issue SCSI commands\nWebsockets allow you to have a bidirectional tunnel for data\nWebCodecs allow you to decode 1080p/4K H.264 and H.265 with hardware acceleration\nAnd we can just compile ffmpeg to wasm for other codecs that don’t work\nAnd we just need a bunch of careful buffering and stream synchronization logic\nto make sure audio and video stay in sync\nWith the help of a daemon that the browser connects to and forwards SCSI commands\nto the drive, the web browser can operate the optical drive remotely, giving you\na maximum quality, efficient presentation in your browser with no re-encoding. And since\nit just runs in a browser, any relatively up to date browser on a device with\nhardware accelerated decoding can now play a movie.\nPresenting: Laserweb!\n\n\n\nThere is something deeply amusing about opening a browser tab and hearing an\noptical disc drive spin up and start seeking. The anachronism is delicious to be\nusing this modern webtech to drive a disc drive like we’re in the beige PC era.\nLaserweb has been tested with:\nDVD\nH.264 Blu-ray at 1080p\n4K UHD Blu-ray\nOn:\nChrome and Firefox (note that on Linux, you may have to do hackery to enable \nH.265 decoding)\nOn Linux, Windows 10, ChromeOS, MacOS\nOn a 9 year old Galaxy Tab S3 running Android\niPhone 12 on iOS 27\nMoto G 2021 running latest LineageOS\nI was impressed with how few changes libbluray and libdvdread needed to work\nin a browser remotely over a network. That points to excellent library design. Most\nof the patching that had to be done to them was actually to remove support for\nlibdvdcss and libaacs (see below).\nQuick plug: Optical Endgame\nThis was created to serve as evidence for my filings with the Copyright Office\nadvocating for consumers to be able to bypass disc DRM. The filing deadline is\nin about a week, and what I’m missing now are people willing to submit a comment\ndescribing how DRM is blocking reasonable and lawful use of media they paid for.\nIf any of the following applies to you, please reach out to me at opticalendgame@jayd.ml! ASAP\nDid you ever play Ultra High Definition (UHD) 4K Blu-rays on PC via CyberLink PowerDVD or Corel WinDVD UHD BD?\nDo you own discs that you can’t play on your computer without VLC - like on ChromeOS, SteamOS, Linux, Mac OS, Android, iOS, iPad OS?\nDo you have discs that are actively failing (like Stranger Things box sets) where you need to make a personal backup?\nDid you buy a disc with a digital movie code that didn’t work or was later revoked (like what Funimation did)?\nDo you own a PC disc drive that is out of production - like a PC 4K UHD Blu-ray drive, DVD drive, or HD-DVD drive and want to back up your movies before they start to degrade?\nDo you have movies with explicit content that you’d like to filter - like using Clearplay or Vidangel?\nDo you own a movie on disc that is in the public domain or about to enter the public domain you’d like to copy?\nDo you need a short clip from a 4K UHD Blu-ray to make content (video essay, documentary, YouTube video)?\nCodecs\nThere was a ton of subtle bugs around WebCodecs and device specific quirks - the poor\nLLM had to spend hours figuring out all of the platform specific oddities on these\nAndroid devices to get smooth playback. But the ancient Android tablet has an \nHEVC decoder in hardware, and can play 4K discs on its beautiful OLED display!\nDVD needs video decoded in software, since browsers don’t ship codecs for MPEG-2,\nand audio codecs need software decoding across the board. I also did include\nsoftware H.264 and H.265 decoders for the lulz, on the chromebook (which has\nH.265 in hardware but ChromeOS doesn’t expose it), the software WASM decoder get\nabout .3 FPS. hilarious. The software H.264 decoder actually kind of works on a\nswanky enough machine.\nThe robot also claims it found two bugs in Chrome’s WebCodecs path that it had\nto work around, probably the reason H.265 is disabled by default on Linux. I\nknow nothing about this, so I’m not sure if I should report them.\nLinux headless HEVC Main10 WebCodecs loses the section GPU context\nChromium H.264 recovery-point seek failure\nChromeOS bonus\nI realized when testing on ChromeOS that Laserweb was 90% of the way there to run\nwithout a daemon and allow you to play discs with a browser extension. In my\ntesting ChromeOS will mount a disc drive as removeable media, and allow an extension\nto open that folder. A little work was needed to read the files directly instead\nof proxying to the backend, but now there is a native DVD/Blu-ray/UHD player for\na dead platform! Hooray!\nI also did have it test running Laserweb in ChromeOS’s linux VM, by using USB\nforwarding from ChromeOS host. This worked with minor modifications - the VM’s\nkernel doesn’t have the drivers to create /dev/sr0, but since we’re interacting\nwith the drive on such a low SCSI level it worked with minor modifications.\nEncrypted Commercial Discs\nLaserweb cannot play commercially pressed discs since it doesn’t ship libdvdcss \nand libaacs. The robot actually had to do a bit of work to patch out the library\nloading code from those two libraries.\nI expect it would take a competent agent about 20 minutes to add them back in\nthough. There is nothing technically presenting it.\nFurther Work\nThere is a good amount of polish that needs to happen before this is ready for\nreal usage.\nNo self signed certs\nThe main one is that the web features (SharedArrayBuffer, WebCodecs \nand AudioWorklet) it uses needs a secure context,even over a local network (thanks \nguys for that pointless roadblock), so these tests used self signed TLS certificates, \nwhich is a non-starter for someone self-hosting this.\nThe proposal is to:\nServe the frontend from a CDN with HTTPS\nUse WebTransport instead of WebSockets\nWebTransport allows you to connect to a device on your local network using\na temporary self-signed certificate hash. This way the local laserwebd can\ngenerate a cert, there is a handoff step to inform the frontend of that self\nsigned cert’s hash, then you can connect to it from the browser\nSee MDN docs for more info\nThis would allow you to install laserweb on an rpi and connect to it without\nhaving to install self-signed certs on your devices - the CDN copy has a trusted\npublic cert.\nMenus\nMenus are currently unimplemented. Honestly, I prefer it that way. Just select\nthe title from a dropdown menu and it plays. Done.\nPlugins\nA plugin system would be nice.\nMisc\nClaude Code the Video Editor\nI learned while filming evidence videos for the filing that Claude Code is a capable\nvideo editor using just FFMPEG, the bitter lesson I guess.\nI would film a take on an Android phone, Claude would pull the video\noff over Wireless ADB debugging and file it away if it was a good take. Then\nit could just use FFMPEG commands to make contact sheets of frames, find cutting\npoints, create insets and timers. Here’s a draft filing video, I find the side\nby side comparisons it came up with particularly compelling:\n\n\nDVD Bounce\nThe Laserweb logo is styled after the iconic DVD Video logo,\nand of course if you leave the tab idle for too long you get a bouncing logo\nanimation, with a little surprise if it hits the corner.\nFiltering\nLaserweb includes a filtering tool to allow you to upload a custom skip list\nto selectively mute or skip scenes in the disc. This is evidence for the argument\nthat the Family Movie Act of 2005 should allow owners to bypass DRM legally for\nthat explicitly lawful purpose. Note that the act does not define what you are\nexpected to filter, and that is very interesting if you think about it.",
+      "id": "4c644040741922b744e655d1c87f93f6752844d681f62e1bd8eaedf5e7e89dba",
+      "ref_id": "3",
+      "recommendationScore": 92,
+      "popularityScore": 95,
+      "priority": "high",
+      "comment": "一篇关于在浏览器中播放4K UHD蓝光碟的概念验证文章，巧妙结合了WebAssembly、WebCodecs等现代Web技术，并提及LLM的辅助构思。",
+      "reason": "主题极具创新性，技术深度和实用性兼备，详细展示了如何利用现代Web技术和AI（LLM）实现复杂功能，对Web开发者和媒体技术爱好者吸引力极高。",
+      "tags": [
+        "Web开发",
+        "WebAssembly",
+        "WebCodecs",
+        "DRM",
+        "媒体播放",
+        "LLM",
+        "浏览器技术"
+      ]
+    },
+    {
+      "title": "Why I can't sell you a €1 email inbox",
+      "link": "https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T18:35:02.000Z",
+      "summary": "Article URL: https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/\nComments URL: https://news.ycombinator.com/item?id=50690685\nPoints: 521\n# Comments: 260",
+      "id": "092232d568cfa43316c4eedaea6dc84e45dde430f31606e512d9556ed93c4879",
+      "ref_id": "4",
+      "recommendationScore": 90,
+      "popularityScore": 100,
+      "priority": "medium",
+      "comment": "一篇深入分析无法以极低价格提供电子邮件服务的文章，为独立开发者和产品设计者提供了宝贵的商业洞察。",
+      "reason": "内容高度契合独立开发和产品设计主题，实用性极强，且拥有惊人的流行度，能为读者提供重要的商业和运营知识。",
+      "tags": [
+        "独立开发",
+        "产品设计",
+        "SaaS",
+        "商业模式",
+        "定价策略",
+        "电子邮件"
+      ]
+    },
+    {
+      "title": "So you want to build a mainstream formally verifiable language",
+      "link": "https://danilafe.com/blog/verifiable_language/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T11:37:24.000Z",
+      "summary": "Article URL: https://danilafe.com/blog/verifiable_language/\nComments URL: https://news.ycombinator.com/item?id=50687017\nPoints: 82\n# Comments: 57",
+      "id": "168cfe49099f0df3c1458a2a7348b0d85f6acb9c5b5da5b1cec9948f90e2ce68",
+      "ref_id": "2",
+      "recommendationScore": 90,
+      "popularityScore": 50,
+      "priority": "high",
+      "comment": "文章探讨了构建主流形式化可验证编程语言的挑战与前景，极具前瞻性和学术价值。",
+      "reason": "在编程语言设计和形式化验证领域提供了深刻见解，技术深度和新颖性突出，对未来软件工程发展具有重要启示，符合高优先级编程工具主题。",
+      "tags": [
+        "编程语言",
+        "形式化验证",
+        "软件工程",
+        "理论计算机科学"
+      ]
+    },
+    {
+      "title": "MIT cryptography workshop had a panel on \"Understanding the Anthropic results\"",
+      "link": "https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T21:46:02.000Z",
+      "summary": "Article URL: https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3\nComments URL: https://news.ycombinator.com/item?id=50692564\nPoints: 74\n# Comments: 18",
+      "id": "22889601925107a2b53bbad75b31524fc4cc91432c0f1f790f399524856697e2",
+      "ref_id": "1",
+      "recommendationScore": 85,
+      "popularityScore": 11,
+      "priority": "high",
+      "comment": "文章概述了MIT密码学研讨会上关于Anthropic AI成果的专家讨论，信息来源权威且与AI前沿紧密相关。",
+      "reason": "结合AI和密码学两大高优先级主题，内容具有高技术深度、权威性和新颖性，对于理解AI研究有重要意义。",
+      "tags": [
+        "AI",
+        "密码学",
+        "Anthropic",
+        "MIT",
+        "研究进展"
+      ]
+    },
+    {
+      "title": "Nearly 2B credentials exposed in a publicly accessible database",
+      "link": "https://www.expressvpn.com/research/2billion-credentials-exposed",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T17:26:09.000Z",
+      "summary": "Article URL: https://www.expressvpn.com/research/2billion-credentials-exposed\nComments URL: https://news.ycombinator.com/item?id=50690043\nPoints: 154\n# Comments: 68",
+      "id": "7a9742a2d62130aaf02b94f5abc20b6c5b2d68ff4b9d0f7f9d1ff228cc3edb94",
+      "ref_id": "3",
+      "recommendationScore": 85,
+      "popularityScore": 77,
+      "priority": "medium",
+      "comment": "警示了近20亿凭证泄露的严重安全事件，强调了数据安全和隐私保护的重要性。",
+      "reason": "涉及大规模数据泄露事件，对个人用户和企业都具有极高的网络安全警示价值，是当下重要的信息安全议题。",
+      "tags": [
+        "网络安全",
+        "数据泄露",
+        "隐私保护",
+        "信息安全"
+      ]
+    },
+    {
+      "title": "Borland's DOS compilers, rebuilt from their own binaries",
+      "link": "https://github.com/abedegno/borland-reborn",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T12:51:39.000Z",
+      "summary": "Article URL: https://github.com/abedegno/borland-reborn\nComments URL: https://news.ycombinator.com/item?id=50687448\nPoints: 179\n# Comments: 75",
+      "id": "fdc1d65e32e35fcae09af54dad146e11e9bcb65dffa8b723a97c4cc7bdb97cf2",
+      "ref_id": "1",
+      "recommendationScore": 85,
+      "popularityScore": 65,
+      "priority": "medium",
+      "comment": "深入探讨了Borland DOS编译器从其二进制文件进行重建的过程，是软件考古学的一个精彩案例。",
+      "reason": "文章技术深度极高，对于编译器、逆向工程和软件历史爱好者具有很强的新颖性和吸引力，属于高阶编程工具范畴。",
+      "tags": [
+        "编程工具",
+        "逆向工程",
+        "编译器",
+        "软件历史"
+      ]
+    },
+    {
+      "title": "I Fucking Hate Snaps",
+      "link": "https://ifuckinghatesnaps.com/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T20:53:05.000Z",
+      "summary": "Article URL: https://ifuckinghatesnaps.com/\nComments URL: https://news.ycombinator.com/item?id=50691994\nPoints: 136\n# Comments: 74",
+      "id": "21cf50cebbede825b78fa65ec3d84329a0b0e13f90b793e4c20959d5edcd68f8",
+      "ref_id": "2",
+      "recommendationScore": 80,
+      "popularityScore": 27,
+      "priority": "medium",
+      "comment": "一篇对Snap包管理系统强烈批评的文章，内容可能涵盖用户痛点和技术缺陷，引起了广泛共鸣。",
+      "reason": "属于编程工具范畴，实用性强，且极高的社区讨论热度表明它解决了许多开发者的实际问题。",
+      "tags": [
+        "编程工具",
+        "Linux",
+        "Ubuntu",
+        "Snap",
+        "包管理",
+        "开发者工具"
+      ]
+    },
+    {
+      "title": "A portable SCTP userland stack",
+      "link": "https://github.com/sctplab/usrsctp",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T15:51:41.000Z",
+      "summary": "Article URL: https://github.com/sctplab/usrsctp\nComments URL: https://news.ycombinator.com/item?id=50689083\nPoints: 31\n# Comments: 23",
+      "id": "6b8af9bc911e45b4346a3c1d68c68c0eb48ccef6667816b9d23c22f9222fdce2",
+      "ref_id": "3",
+      "recommendationScore": 80,
+      "popularityScore": 20,
+      "priority": "high",
+      "comment": "一个关于SCTP协议用户空间可移植实现的开源项目。",
+      "reason": "文章（项目）提供了深入的网络协议实现细节，对网络编程和系统级开发人员具有很高的技术深度和参考价值，是重要的编程工具。",
+      "tags": [
+        "网络编程",
+        "SCTP",
+        "开源项目",
+        "系统级编程"
+      ]
+    },
+    {
+      "title": "Four federal cases trace $974M in Nvidia chips and servers to China",
+      "link": "https://ailately.com/articles/chip-smuggling-route-to-china",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T18:28:11.000Z",
+      "summary": "Article URL: https://ailately.com/articles/chip-smuggling-route-to-china\nComments URL: https://news.ycombinator.com/item?id=50690625\nPoints: 137\n# Comments: 63",
+      "id": "400c8653c5003f6b1cdadcaab1332ff4fdb0e19ccf8a04ce74b6f321c3d8454a",
+      "ref_id": "0",
+      "recommendationScore": 75,
+      "popularityScore": 70,
+      "priority": "high",
+      "comment": "深入探讨了AI芯片的供应链安全和地缘政治影响，揭示了行业面临的挑战。",
+      "reason": "文章关注Nvidia芯片走私案，直接关联AI核心硬件的供应链与地缘政治，对理解AI产业格局有重要参考价值。",
+      "tags": [
+        "AI",
+        "供应链",
+        "地缘政治",
+        "Nvidia",
+        "芯片"
+      ]
+    },
+    {
+      "title": "If you want failover to work well, use it often",
+      "link": "https://bencane.com/posts/2026-11-25-failover-often/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T17:02:54.000Z",
+      "summary": "Article URL: https://bencane.com/posts/2026-11-25-failover-often/\nComments URL: https://news.ycombinator.com/item?id=50689816\nPoints: 217\n# Comments: 54",
+      "id": "7da6459a9ff575576bd729581a9178fdbefb8b9e92dbaf54756a711c7d1d7ca0",
+      "ref_id": "0",
+      "recommendationScore": 75,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "一篇关于系统可靠性及故障转移最佳实践的实用指南。",
+      "reason": "文章提供关于系统故障转移的实战经验和重要提醒，强调演练的重要性，对运维和系统工程师具有高度实用价值。",
+      "tags": [
+        "系统运维",
+        "可靠性",
+        "故障转移",
+        "自动化"
+      ]
+    },
+    {
+      "title": "The End of Robot Learning and the Last Research Agenda",
+      "link": "https://vedder.io/misc/end_of_robot_learning.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T21:48:10.000Z",
+      "summary": "Article URL: https://vedder.io/misc/end_of_robot_learning.html\nComments URL: https://news.ycombinator.com/item?id=50692592\nPoints: 7\n# Comments: 1",
+      "id": "46d90d666bcaba4fce2182fcb998c6e17d434569e301adc65e537e62aebdc539",
+      "ref_id": "0",
+      "recommendationScore": 70,
+      "popularityScore": 1,
+      "priority": "high",
+      "comment": "这是一篇关于机器人学习前沿研究的深度探讨，但其极低的流行度可能表明内容过于学术或受众面较窄。",
+      "reason": "主题聚焦AI和机器人学习，具有潜在的极高技术深度和新颖性，对探索性研究者有价值。",
+      "tags": [
+        "AI",
+        "机器人",
+        "深度学习",
+        "研究",
+        "未来趋势"
+      ]
+    },
+    {
+      "title": "Your family should have a shared two-factor authentication code",
+      "link": "https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T13:02:00.000Z",
+      "summary": "Article URL: https://shkspr.mobi/blog/2026/11/your-family-should-have-a-shared-two-factor-authentication-code/\nComments URL: https://news.ycombinator.com/item?id=50687538\nPoints: 305\n# Comments: 107",
+      "id": "cbc812af99fb7b67adbe39205ab00713cc442fe0d8179aab9c76a78fe66972ac",
+      "ref_id": "0",
+      "recommendationScore": 70,
+      "popularityScore": 75,
+      "priority": "low",
+      "comment": "文章提供了实用的家庭账户安全建议，关于如何有效共享双因素认证码，操作性强。",
+      "reason": "虽然技术深度不高，但解决了许多家庭在账户安全管理上的实际痛点，实用性强且社区关注度良好。",
+      "tags": [
+        "安全",
+        "家庭技术",
+        "实用技巧",
+        "个人管理"
+      ]
+    },
+    {
+      "title": "Salesforce: Turning a Freescale Dev Board into a Macintosh",
+      "link": "https://bbenchoff.com/pages/Salesforce.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T16:32:52.000Z",
+      "summary": "Article URL: https://bbenchoff.com/pages/Salesforce.html\nComments URL: https://news.ycombinator.com/item?id=50689469\nPoints: 61\n# Comments: 23",
+      "id": "b5db106ce6a31c5b3083216ff18eb231336e12679898d6b468593c2bc05c7351",
+      "ref_id": "1",
+      "recommendationScore": 68,
+      "popularityScore": 30,
+      "priority": "medium",
+      "comment": "一个将Freescale开发板改造为Macintosh的硬核复古计算项目。",
+      "reason": "项目展示了深厚的硬件和低层系统编程能力，对对复古计算、嵌入式系统和Apple历史感兴趣的读者具有很高的新颖性和技术深度。",
+      "tags": [
+        "硬件改造",
+        "复古计算",
+        "Apple生态",
+        "嵌入式系统"
+      ]
+    },
+    {
+      "title": "I Like Working on Hard Problems",
+      "link": "https://riccardobusetti.me/posts/why-i-like-working-on-hard-problems",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T14:43:03.000Z",
+      "summary": "Article URL: https://riccardobusetti.me/posts/why-i-like-working-on-hard-problems\nComments URL: https://news.ycombinator.com/item?id=50688360\nPoints: 69\n# Comments: 38",
+      "id": "fb3459097628c942ce8a7b14e7891a5cac9358b8f028bda59d606c9f089e9a22",
+      "ref_id": "4",
+      "recommendationScore": 45,
+      "popularityScore": 35,
+      "priority": "medium",
+      "comment": "作者关于个人职业发展和解决复杂问题的哲学思考。",
+      "reason": "文章提供了一种启发性的职业发展和心态建设视角，对独立开发者或寻求个人成长的读者有一定价值，但技术内容相对较少。",
+      "tags": [
+        "职业发展",
+        "个人成长",
+        "开发者心态",
+        "独立开发"
+      ]
+    },
+    {
+      "title": "How the US Economy Works – an interactive map",
+      "link": "https://economy.fogpier.com/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T20:16:21.000Z",
+      "summary": "Article URL: https://economy.fogpier.com/\nComments URL: https://news.ycombinator.com/item?id=50691676\nPoints: 80\n# Comments: 26",
+      "id": "9c6bda49bb78ce9d36839f1b41abec75487304e9b12bd1c3bb27e15e99f25db1",
+      "ref_id": "3",
+      "recommendationScore": 40,
+      "popularityScore": 13,
+      "priority": "low",
+      "comment": "一个以交互式地图形式展示美国经济运作的工具，虽然制作精良，但与科技博客核心主题关联度较低。",
+      "reason": "内容偏向经济学和数据可视化，不属于AI、Apple生态、编程工具等优先关注的科技主题。",
+      "tags": [
+        "经济",
+        "数据可视化",
+        "交互式地图",
+        "教育"
+      ]
+    },
+    {
+      "title": "Microplastics in household dust",
+      "link": "https://idw-online.de/en/news881452",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T17:48:42.000Z",
+      "summary": "Article URL: https://idw-online.de/en/news881452\nComments URL: https://news.ycombinator.com/item?id=50690267\nPoints: 95\n# Comments: 120",
+      "id": "439b21b9ccd02b537dd929185d7bdda8f71d0933940e6e7b631cfeb90a384623",
+      "ref_id": "2",
+      "recommendationScore": 40,
+      "popularityScore": 74,
+      "priority": "low",
+      "comment": "探讨了家庭灰尘中的微塑料问题，是一篇重要的环境科学研究报道。",
+      "reason": "虽然非核心技术内容，但关注环境与公共健康，具有一定的社会意义和讨论价值，但与科技博客重点不符。",
+      "tags": [
+        "环境科学",
+        "健康",
+        "微塑料"
+      ]
+    },
+    {
+      "title": "Get a Cable Modem Go to Jail (1999)",
+      "link": "http://telecom.csail.mit.edu/judy-sammel.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T08:37:49.000Z",
+      "summary": "Article URL: http://telecom.csail.mit.edu/judy-sammel.html\nComments URL: https://news.ycombinator.com/item?id=50686078\nPoints: 182\n# Comments: 81",
+      "id": "8dcc9e9f44f4dd88742aadf3a1105c480947b826a8bf8f5f4fadcac610ba9957",
+      "ref_id": "4",
+      "recommendationScore": 30,
+      "popularityScore": 65,
+      "priority": "low",
+      "comment": "一篇回顾1999年关于电缆调制解调器和法律问题的历史文章，具有历史趣味性。",
+      "reason": "文章属于历史文献，与当前科技博客关注的AI、编程工具等高优先级主题关联度低，实用价值有限，仅具档案参考价值。",
+      "tags": [
+        "互联网历史",
+        "法律",
+        "电信"
+      ]
+    },
+    {
+      "title": "Block designs as matrices",
+      "link": "https://www.johndcook.com/blog/2026/11/29/block-designs-as-matrices/",
+      "source": "johndcook.com",
+      "publishedAt": "2026-11-29T19:42:08.000Z",
+      "summary": "Block designs are ways of grouping elements of a set into blocks that have some sort of specified pattern. More on the patterns below. I recently ran across quantum block designs and couldn’t imagine what that could mean. I saw Gerhard Zauner’s thesis “Quantum Designs: Foundations of a non-commutative Design Theory” and wondered what, in this […]\nBlock designs as matrices first appeared on John D. Cook.",
+      "id": "4fbf7c7b1ed1d0e8c2005ee154826067778252ccfc0142186555b1591a5b1377",
+      "ref_id": "1",
+      "recommendationScore": 30,
+      "popularityScore": 20,
+      "priority": "low",
+      "comment": "一篇高度理论化的数学文章，探讨了组合设计和量子设计在矩阵中的表示。",
+      "reason": "技术深度高，但在通用科技博客的语境下实用性极低，目标受众过于小众，不符合主要关注主题。",
+      "tags": [
+        "数学",
+        "理论",
+        "组合设计",
+        "量子"
+      ]
+    },
+    {
+      "title": "Underrated reasons to be thankful VI",
+      "link": "https://dynomight.net/thanks-6/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T18:03:47.000Z",
+      "summary": "Article URL: https://dynomight.net/thanks-6/\nComments URL: https://news.ycombinator.com/item?id=50690404\nPoints: 84\n# Comments: 29",
+      "id": "97586f40cd93cb1e226a2782f5ae70731dbf0205357f713406d3c058eb7ed0ab",
+      "ref_id": "1",
+      "recommendationScore": 20,
+      "popularityScore": 40,
+      "priority": "low",
+      "comment": "一篇关于个人感恩和生活哲学的随笔，与科技主题关联度低。",
+      "reason": "内容偏向个人感悟和生活分享，不属于科技博客评审的核心范畴，但可能对部分读者有情感共鸣。",
+      "tags": [
+        "生活感悟",
+        "非技术"
+      ]
+    },
+    {
+      "title": "Nvidia Seeded Pirated Books and Shared Them with Adobe, Authors Allege",
+      "link": "https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/",
+      "source": "Hacker News",
+      "publishedAt": "2026-11-29T16:24:27.000Z",
+      "summary": "Article URL: https://torrentfreak.com/nvidia-seeded-pirated-books-and-shared-them-with-adobe-authors-allege/\nComments URL: https://news.ycombinator.com/item?id=50689389\nPoints: 257\n# Comments: 69",
+      "id": "a2b5c6d85ba519dd3e451d65a12ceb304d039eb0f404d2662a6735142c269a7b",
+      "ref_id": "2",
+      "recommendationScore": 15,
+      "popularityScore": 100,
+      "priority": "low",
+      "comment": "报道Nvidia和Adobe涉嫌分享盗版书籍的行业新闻和法律纠纷。",
+      "reason": "这是一篇行业新闻报道，虽然具有高人气，但与科技博客关注的技术深度和实用性主题（AI、编程工具等）不符。",
+      "tags": [
+        "行业新闻",
+        "法律",
+        "版权",
+        "Nvidia"
+      ]
+    },
+    {
+      "title": "Just pick the smarter model",
+      "link": "https://seangoedecke.com/just-pick-the-smarter-model/",
+      "source": "seangoedecke.com",
+      "publishedAt": "2026-11-29T00:00:00.000Z",
+      "summary": "",
+      "id": "6fad819125387f17e467e27d6386a2b02bc756154f5e5f2aff9ddb7ee5dcc3e7",
+      "ref_id": "0",
+      "recommendationScore": 10,
+      "popularityScore": 10,
+      "priority": "medium",
+      "comment": "内容缺失，无法进行有效评估。标题“Just pick the smarter model”暗示可能与AI模型选择或优化有关。",
+      "reason": "由于文章内容为空，无法根据评估维度给出具体分数和评价。若内容能展开，根据标题主题，可能属于AI范畴。",
+      "tags": [
+        "内容缺失",
+        "潜在AI主题"
+      ]
+    }
+  ]
+}
