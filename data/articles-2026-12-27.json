@@ -1,0 +1,490 @@
+{
+  "dailySummary": "今日热点：Gemini强化密码分析安全，SHA-512曝出新碰撞攻击。AI变革深入软件工程，人类正逐步退出代码编写循环；同时，Nvidia芯片EUV产能占比飙升至9%，AI债务保险成本创新高。",
+  "articles": [
+    {
+      "title": "Dedicated Cryptanalysis Safeguards for Gemini",
+      "link": "https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T15:01:07.000Z",
+      "summary": "Article URL: https://deepmind.google/blog/dedicated-cryptanalysis-safeguards-for-gemini/\nComments URL: https://news.ycombinator.com/item?id=51074534\nPoints: 142\n# Comments: 163",
+      "id": "a696edd28276d6cb91fad21d5e7233102da96e3207a0570129ca6818d7a5b962",
+      "ref_id": "4",
+      "recommendationScore": 90,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "DeepMind为Gemini引入专用的密码分析安全保障机制。",
+      "reason": "紧跟AI前沿安全动态，符合AI主题的最高优先级，极具技术探讨价值。",
+      "tags": [
+        "AI",
+        "大模型",
+        "安全",
+        "Google DeepMind"
+      ]
+    },
+    {
+      "title": "New Collision Attacks on SHA-512",
+      "link": "https://eprint.iacr.org/2026/3595",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T11:10:56.000Z",
+      "summary": "Article URL: https://eprint.iacr.org/2026/3595\nComments URL: https://news.ycombinator.com/item?id=51072633\nPoints: 442\n# Comments: 146",
+      "id": "dc60ce0ef1482f89d3dc4c136f73d17f7ac45a153a7076ce7088c9d8636a5413",
+      "ref_id": "3",
+      "recommendationScore": 90,
+      "popularityScore": 90,
+      "priority": "high",
+      "comment": "密码学领域的重大突破：SHA-512 遭遇新的碰撞攻击。",
+      "reason": "技术深度极高，对网络安全和编程底层工具具有颠覆性影响。",
+      "tags": [
+        "编程工具",
+        "密码学",
+        "安全",
+        "底层技术"
+      ]
+    },
+    {
+      "title": "Full Birch and Swinnerton-Dyer Conjecture",
+      "link": "https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T10:10:21.000Z",
+      "summary": "Article URL: https://github.com/openai/math/tree/main/preprints/The-strong-Birch-and-Swinnerton-Dyer-conjecture-for-elliptic-curves-over-Q-December-25-2026\nComments URL: https://news.ycombinator.com/item?id=51072320\nPoints: 90\n# Comments: 26",
+      "id": "51b825228bd6aca08b77283d2f3b282eae81d234c21b75d7767ad42b584ede08",
+      "ref_id": "1",
+      "recommendationScore": 90,
+      "popularityScore": 60,
+      "priority": "high",
+      "comment": "OpenAI 数学预印本涉及 BSD 猜想的重大进展，极具学术和技术深度。",
+      "reason": "AI 结合纯数学前沿突破，技术深度与新颖性极高，属于重量级话题。",
+      "tags": [
+        "AI",
+        "数学",
+        "前沿研究"
+      ]
+    },
+    {
+      "title": "Endings and Beginnings",
+      "link": "https://lucumr.pocoo.org/2026/12/27/endings-and-beginnings/",
+      "source": "lucumr.pocoo.org",
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "summary": "Looking back at this year, I was very wrong.  In January I was convinced that\nmodels had peaked and that we had already seen most of the change they would\nbring to software engineering.\nIt felt this way because the way we wrote software throughout most of 2026 was\nmore or less the same and the code we produced looked similar too.  But the\nshift in capabilities of the models has fundamentally changed my view of the\nworld.  If I look at what models do today versus what they did a year ago, it’s\nclear that profound changes are happening to our industry.\nNew Bottlenecks\nAt the beginning of the year I wrote about\nhow humans are now the bottleneck.  I’m ending the year realizing that’s no\nlonger true, because we are increasingly leaving the\nloop.  What holds us back\nnow are our inefficient systems.  I cannot tell you how many times I entered a\nroom in the last two months and heard MacBooks with their fans spinning.  And\ncompared to some of my peers we’re living in the past here, because more and\nmore software engineers are moving off their local machines towards doing\ndevelopment in ephemeral boxes in the cloud where you can’t hear the fan.  But\nthe problem is the same there: it takes us minutes to verify instead of\nmilliseconds where we want to land.\nThere is now a push to not just make languages that are more efficient for\nagents, but also to create programming\nenvironments that are just fundamentally faster to iterate on.\nAnd yes, those languages themselves are built at such speeds that it challenges\nhuman comprehension.  Blood is 1.5 million lines of\ncode and was written in two months.  And yet it makes no sense to dismiss it as\nslop.  It’s shockingly impressive for something produced this quickly, and it\nwon’t be the last programming language shipped this way.\nLooking At Code\nMore and more I’m skipping the last pieces that remind me of traditional\nsoftware engineering.  Why are we still looking at code?  The path we’re on will\nask very different questions, and very soon.  The entire concept of a\nprogramming language that is to be consumed by a human programmer already looks\narchaic.  We’re testing the waters of formal verification right in our runtimes\nand languages that do away with syntax and source code entirely.\nWe are looking for ways to do the least amount of work as we iterate with the\nhighest amount of compile time verification.  On that path, we’re going to throw\nall the things overboard that we once held dear and important.  It’s not just\nthat languages will release without documentation for humans, we will also ship\nthem with tooling that is just made for agents.  You can already see quite a bit\nof this with the new agentic languages that people are working on.  Their\ncompiler output is minimal and largely human unreadable but perfect for an agent\nto work with.\nWhat follows from this is uncomfortable.  None of this recent development was\nintentionally made to exclude anyone, but it will by necessity.  These languages\nare no longer meant for us humans.  The documentation, to the degree that it\nexists, is now frequently hill climbed to be efficient for agents rather than\npeople, with exactly the results that you expect: terse and unreadable.  And\nwith that, they shut out anyone not willing or able to use agents.\nBringing My Friends Along\nAs engineering moves in this direction, some people will not come along.  For\nmost of the people I know, that is not a question of ability or even of money.\nIt’s a choice, and often a principled one.\nSome of them that haven’t made the move yet will leave the industry rather than\nadopt these tools, and I understand why.  The argument about whether this\ntechnology works is settled as the evidence is overwhelming.  The conversation\neven by skeptics has moved on to whether we should be using it for moral or\nethical reasons or what it does to their communities or their sanity.  Those\nconcerns are all real, and there are many of them.\nThe moral and societal challenges bother me too and I think we need to take them\nseriously.  Yet the world will not pause until we have them figured out.\nWhich is another reason why this moment is the hardest part of the transition.\nWe’re crossing an event horizon.  There are now projects that are entirely made\nwith agents and are impenetrable to people who do not use those tools.  In some\ncases the developers that created those projects don’t even know how to\ncontribute to their own code bases without the help of agents, as script\nrunners, makefiles and build setups are no longer maintained or might not even\nexist.\nMany of the people I worked with, learned from and spent time with have made the\nopposite choice.  To many of my former colleagues I have lost the plot, and some\nof what I’m writing will look silly to them.  I’m writing it anyway, because\nthis technology is about to have a painful impact on the communities I call my\nhome.  It does not matter if it’s Python, Rust or JavaScript, all of them will\nbe affected.\nTake Rust.  People, including myself, have complained about the performance of\nrustc since the very beginning.  I know for a fact that today most of that could\nbe fixed in very little time with agents alone.  I know it, because people do\nit.  But the Rust project cannot and does not want to be run the way Blood is\nrun.  It is built on extensive code review, consensus building through the RFC\nprocess and the people working on the language feel a level of responsibility\nfor the code they maintain that would be hard to do with agents at speed.\nNeither the project nor its community is ready to make that switch.  It’s\nunderstandable, but it also puts the project into a tricky situation and it\nwon’t be able to avoid dealing with what’s happening to it forever.\nNo Going Back\nToday you can take a pre-existing project and have an agent clone it.  And you\nwon’t just end up with a copy, but with a better version of it.  It can be made\nfaster, it can be made to be exactly what you want and it can be made in a way\nthat sidesteps some of the legacy cruft that the original software project had\nto deal with.\nWhat is going to unfold is both exciting and deeply disturbing because it will\nquestion our very existence not just as programmers, but also as humans.  Just\nin the last three months, while doing other work for Earendil, I built a new\nimplementation of both Python and\nJavaScript.  I designed several\nprogramming languages.  I replaced the firmware of my router with a custom one.\nI made a handful of 3D games with my kids and a platform independent\nimplementation of AirPlay for\nJackbox-style games, and a whole collection of games for\nit.  I got Linux running on an old iPhone and\nwrote my own operating system.  I made an agent deployed to a hacked up CarPlay\nadapter I bought from China.  I am now seriously playing with agentic\nprogramming languages over Rust, I am routinely using “vibecoded” replacement\nsoftware for other things I used to pay a lot of money for including Photoshop\nand Premiere.\nAnd yet, if you ask me what I have accomplished this year that has really moved\nthe needle, it’s the time I put into Pi and Roam.  Not because I’m not proud of\nthe other things I created, but because there is not much of an audience for\nthem.  We can now all create software that is better than anything else we have\nbuilt before, in record time, but since everyone can do it, it hardly impresses.\nMost of what I made I did not even put on GitHub anymore.\nI’m in countless chats where friends and colleagues send me their latest\nvibecoded things.  Individually they are remarkable, but I rarely care about\nthem.  That’s where we are.\nWhen it takes you a weekend to build an impressive 3D game, then there is very\nlittle impressive about it.  Knowing that someone might have produced the same\nthing in two years of work by hand also loses its weight, because it looks just\nthe same as some vibecoded project.  When Tiny\nGlade came out I was blown away by\nit.  I have since seen so many clones, many of which look way better, scroll\npast my feed.  It’s impossible to judge these things by the human creative\nenergy that went into them, because you cannot tell any more.\nOnce you accept that conundrum, the questions change.  What happens to human\ncollaboration, what happens to quality: those questions don’t go away, but the\npeople who have gone all in are working out their own answers from their own\nexperience.  And because they are no longer debating whether, they are exploring\ngenuinely new terrain.  And they are having fun!\nThe Music Has Stopped\nIn a way I like thinking about the scene in Margin Call in which Jeremy Irons\nsays “So, now that we know the music has stopped, what can we do about it?”\nThere is a lot of power in recognizing the reality of a situation and working\nwith it.  Mourning how we used to do things is natural, but it will not change\nwhere we are going.\nWe’re living in times of dramatic and quick change and it has major consequences\neverywhere.  This affects us all and instead of trying to resist it, we need to\nfind ways to be an agent of change and steer it in the right direction.  There\nis a version of the future where Open Source will die a sorry death, destroyed\nby this newfound abundance of generated code.  A future in which mortal wounds\nwere inflicted on communities by avalanches of low quality code.\nBut there is also a path to even better creations.  Far more ambitious projects\nthan we ever attempted because we were just not able to.  If we push the right\nway we end up using better operating systems.  Open Source drivers for even the\nmost obscure hardware.  More secure and more user friendly software.  It’s a\nfuture we can have!  But it’s one that will again require human collaboration\nand people being open to the idea of doing things together and not alone.\nSoftware might no longer be just for the western world with most of it\nuntranslated and made accessible to others.  Software might finally also be\nenjoyable for people working in niche professions.\nNow this does not move us past the moral problems, and it does not move us past\nthe fundamental challenges of access.  This technology is sadly heavily skewed\ntowards rich westerners who can dish out 200 USD a month to get access to this\ntoken millionaire game.  But those of us who have the means should\nbe working hard towards building out a future that truly democratizes\nthat through a combination of Open Weight models, pushing down the token prices\nquickly and by ensuring that laws and regulations are put in place to protect\nthe commons and not to destroy them.\nThe fight of the Open Source and Free Software communities for freely available\nsoftware under liberal licenses was an important one.  And we won it.  Now our\nview has to shift to a dramatically different environment where large language\nmodels are trained on information in the open, but the doors are being closed\nbehind the companies that came first.\nMany of our communities see this change as a threat to their existence, and they\nare not wrong about the risks.  But much of what is happening is also aligned\nwith the values we fought for in the first place.\nAnd precisely because there are moral challenges and because we might see a\ncomplete reconfiguration of labor I wish many of the people who are currently\nopting out of that conversation were part of it.\nMachines of Power\nThe people training these models believe they are going to be so powerful that\nyou and I cannot be trusted with them.  That they need to be guarded and\nprotected and that, in the hands of the wrong people, they are weapons to be\ncompared with nukes.  I do not see what they see, but if that is the way they\nthink of that technology, then I don’t believe for a second that the right\napproach is to have private corporations, domiciled in two\ncountries, be the ones that make those decisions of\nright and wrong.\nThat push has to come from society and for society to be able to decide well, it\nrequires open minded people who are technical who can help be the mediators in\nthat conversation that is not taking place.  So I’m asking my friends who reject\nmy position to spend the holidays considering whether this technology deserves\ngenuine engagement.  One that takes the\nventure money, the politics and the moral quandaries seriously, without letting\nthem be the end of the conversation, and that looks for a path forward.\nThe Next Generation\nAnd if for no other reason than that our next generation is growing up with the\nnormality of this technology.  My kids are growing up with a search engine that\nprograms for them.  A chat bot that creates them learning material for school.\nSurrounded by incredibly capable machines that are given to them.  That just\nshow up in their lives.  We have already badly messed this up with social media\nand just having them walk into this without the adults in the room having found\na reasonable relationship would be very wrong.\nToo many times have I heard some of my colleagues either jokingly or seriously\nexpress that they will become farmers or just live in a cottage.  Closing a door\nto the life they once had, because they are not sure how to exist in this\nchanging world.  If they don’t know how to deal with it, with all the\nexperiences that they accumulated, how should our children?\nIn a way I am an optimist.  I just know that the next generation will find their\nway, because humans always do.  But whether they find it in a world we helped\nshape is still up to us.  I would much rather our Open Source communities be\npart of shaping that future than wither into irrelevance.  And the folks with\ndecades of experience in those communities, the ones that are longing for the\nold ways back, are exactly the voices that are missing the most for what comes\nnext.",
+      "id": "7c2586deef2fbdd1df19141a09f8b708548c4371a881797c156d3ef510296801",
+      "ref_id": "1",
+      "recommendationScore": 90,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "深度反思AI对软件工程颠覆性影响的优质文章，指出人类正逐渐退出循环的新瓶颈。",
+      "reason": "高度契合AI优先主题，对大模型最新进展和开发范式转变有深刻见解，信息密度极大，极具前瞻性。",
+      "tags": [
+        "AI",
+        "编程工具",
+        "软件工程",
+        "行业趋势"
+      ]
+    },
+    {
+      "title": "Things AI won't do in 2027",
+      "link": "https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T19:18:59.000Z",
+      "summary": "Article URL: https://arnoldkling.substack.com/p/25-things-ai-wont-do-in-2027\nComments URL: https://news.ycombinator.com/item?id=51077159\nPoints: 48\n# Comments: 29",
+      "id": "6a91f453d22cfea2c8c0580efdffbae7a7fa1b1cbb60ee4279a99f11c492d59f",
+      "ref_id": "2",
+      "recommendationScore": 85,
+      "popularityScore": 70,
+      "priority": "high",
+      "comment": "理性预测2027年AI技术边界与无法实现的功能。",
+      "reason": "契合当前AI优先的优先级，对大模型发展泼一盆冷静的水，极具思想深度。",
+      "tags": [
+        "AI",
+        "未来预测",
+        "大模型边界"
+      ]
+    },
+    {
+      "title": "JSON Huang: an algorithm for parsing JSON on GPUs",
+      "link": "http://chunkofcoal.com/posts/gpu-json/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T16:51:00.000Z",
+      "summary": "Article URL: http://chunkofcoal.com/posts/gpu-json/\nComments URL: https://news.ycombinator.com/item?id=51075712\nPoints: 259\n# Comments: 54",
+      "id": "33dd5ce3a70dd88fd05f16e87d6d8d5a2a23190cb5eac1479d2912c3e50a5072",
+      "ref_id": "0",
+      "recommendationScore": 85,
+      "popularityScore": 88,
+      "priority": "high",
+      "comment": "介绍了在GPU上解析JSON的新算法，技术深度与性能优化极佳。",
+      "reason": "触及高性能计算底层优化，对编程工具与架构设计有极高启发价值。",
+      "tags": [
+        "GPU",
+        "JSON",
+        "性能优化",
+        "算法"
+      ]
+    },
+    {
+      "title": "Nvidia's AI chips use 6–9% of world EUV capacity, up from 1% in 2023",
+      "link": "https://epoch.ai/data-insights/nvidia-euv-capacity-share",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T13:29:24.000Z",
+      "summary": "Article URL: https://epoch.ai/data-insights/nvidia-euv-capacity-share\nComments URL: https://news.ycombinator.com/item?id=51073598\nPoints: 268\n# Comments: 188",
+      "id": "460595537776b91b563a8f4732075e23584b49f6eabaef9d7be278c1f92f539b",
+      "ref_id": "1",
+      "recommendationScore": 85,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "深度剖析英伟达AI芯片对全球EUV光刻机产能的庞大吞噬。",
+      "reason": "高度契合AI硬件主题，具有极强的新颖性和行业宏观洞察力。",
+      "tags": [
+        "AI",
+        "半导体",
+        "Nvidia",
+        "硬件"
+      ]
+    },
+    {
+      "title": "Japan's word of the year is 'gyurareru', a term for losing your job to AI",
+      "link": "https://www.nippon.com/en/articles/-/58275",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T09:16:39.000Z",
+      "summary": "Article URL: https://www.nippon.com/en/articles/-/58275\nComments URL: https://news.ycombinator.com/item?id=51072023\nPoints: 438\n# Comments: 228",
+      "id": "eff8738410548677860a159258e8c3340b1443f83de4860e2aa95db269d7e420",
+      "ref_id": "2",
+      "recommendationScore": 85,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "日本年度热词反映了 AI 浪潮下人类面临的就业冲击与社会思考。",
+      "reason": "高度契合 AI 优先主题，兼具社会议题热度与读者共鸣，适合科技博客泛读。",
+      "tags": [
+        "AI",
+        "社会影响",
+        "行业趋势"
+      ]
+    },
+    {
+      "title": "Intel GPU D270: Software Ready for Evolving AI Models",
+      "link": "https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T04:46:00.000Z",
+      "summary": "Article URL: https://www.intel.com/content/www/us/en/newsroom/news/artificial-intelligence/gpu-d270-frontier-ai-models.html\nComments URL: https://news.ycombinator.com/item?id=51070459\nPoints: 131\n# Comments: 66",
+      "id": "5233420ebe3f11ceed25f80130593653bd0522001cbd09588fcf906f6dd846ea",
+      "ref_id": "4",
+      "recommendationScore": 80,
+      "popularityScore": 65,
+      "priority": "high",
+      "comment": "英特尔推出针对前沿 AI 模型优化的 GPU 软件栈。",
+      "reason": "紧扣 AI 主题，硬件与软件栈的结合对开发者和行业观察者具有较高实用价值。",
+      "tags": [
+        "AI",
+        "硬件",
+        "Intel"
+      ]
+    },
+    {
+      "title": "AI debt insurance cost surges to record level",
+      "link": "https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T19:28:49.000Z",
+      "summary": "Article URL: https://www.ft.com/content/919bc3ef-13a5-41d0-8871-afe4666240de\nComments URL: https://news.ycombinator.com/item?id=51077249\nPoints: 14\n# Comments: 1",
+      "id": "3cfe295f23021aa834e6fae876695410ce719f7ec3e12bd2c26b1baf95b1959d",
+      "ref_id": "1",
+      "recommendationScore": 75,
+      "popularityScore": 55,
+      "priority": "medium",
+      "comment": "AI行业泡沫与风险的金融视角观察，债务保险成本创新高。",
+      "reason": "从金融和商业角度审视AI热潮，拓宽了科技博客的宏观视野。",
+      "tags": [
+        "AI商业",
+        "风险投资",
+        "行业趋势"
+      ]
+    },
+    {
+      "title": "Ask HN: What is your favorite deep, elegant, or beautiful explanation?",
+      "link": "https://news.ycombinator.com/item?id=51073273",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T12:48:39.000Z",
+      "summary": "Intro:\nEvery once in a while, you encounter an explanation that fundamentally changes how you see something. A seemingly complicated phenomenon suddenly makes sense, several unrelated observations fall into place, or something you've taken for granted becomes profoundly interesting.\nIt could be an explanation from mathematics, physics, biology, computer science, economics, human behaviour or any other discipline.\nWhat's your favourite explanation of this kind?\nWhat makes it particularly beautiful to you? And what do you see differently as a consequence of understanding it?\n- John Brockman\nI’m trying to do a Brockman/edge.org (https://www.edge.org/annual-questions) style annual question series on HN.\nLink to the question on [edge.org](https://edge.org/annual-question/what-is-your-favorite-deep-elegant-or-beautiful-explanation)\nPrevious entries in the series:\n- December 13th, 2026 | What are you optimistic about? (https://news.ycombinator.com/item?id=50872798)\n- December 14th, 2026 | What questions are you asking yourself? (https://news.ycombinator.com/item?id=50890738)\n- December 15th, 2026 | What is the most important invention in the past 2000 years? (https://news.ycombinator.com/item?id=50901285)\n- December 16th, 2026 | What is today's most important unreported story? (https://news.ycombinator.com/item?id=50918296)\n- December 17th, 2026 | What Questions Have Dissapeared? (https://news.ycombinator.com/item?id=50937460)\n- December 18th, 2026 | What Now? (https://news.ycombinator.com/item?id=50951492)\n- December 19th, 2026 | What is your question? Why? (https://news.ycombinator.com/item?id=50965661)\n- December 20th, 2026 | What are the most pressing scientific issues facing the world today? (https://news.ycombinator.com/item?id=50976013)\n- December 21st, 2026 | What's Your Law? (https://news.ycombinator.com/item?id=50988927)\n- December 22nd, 2026 | What do you believe is true even though you can't prove it? (https://news.ycombinator.com/item?id=51005919)\n- December 23rd, 2026 | What's Your Dangerous Idea? (https://news.ycombinator.com/item?id=51022680)\n- December 24th, 2026 | What have you changed your mind about? Why? (https://news.ycombinator.com/item?id=51037542)\n- December 25th, 2026 | What Will Change Everything? (https://news.ycombinator.com/item?id=51049608)\n- December 26th, 2026 | What scientific concept would improve everybody's cognitive toolkit? (https://news.ycombinator.com/item?id=51060009)\nUpcoming:\n- December 28th, 2026 | What should we be worried about?\n- December 29th, 2026 | What scientific idea is ready for retirement?\n- December 30th, 2026 | What do you think about machines that think?\n- December 31st, 2026 | What scientific term or concept ought to be more widely known?\n- January   1st, 2027 | What is the last question?\nComments URL: https://news.ycombinator.com/item?id=51073273\nPoints: 269\n# Comments: 288",
+      "id": "dbca27bd2e6470b2816346b0f4916307b274fb182aaca3b9103f4ccd8fa8648c",
+      "ref_id": "2",
+      "recommendationScore": 75,
+      "popularityScore": 85,
+      "priority": "medium",
+      "comment": "探讨那些改变认知的深刻、优雅且美丽的科学解释。",
+      "reason": "信息密度和启发性高，能引发广泛的极客讨论与深度思考。",
+      "tags": [
+        "计算机科学",
+        "科普",
+        "哲学",
+        "思维"
+      ]
+    },
+    {
+      "title": "Model_Citizens: 40th Chaos Communication Congress",
+      "link": "https://events.ccc.de/congress/2026/infos/startpage.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T15:05:27.000Z",
+      "summary": "Article URL: https://events.ccc.de/congress/2026/infos/startpage.html\nComments URL: https://news.ycombinator.com/item?id=51074580\nPoints: 139\n# Comments: 71",
+      "id": "00cb2bc15e54cf8681f1293298331a477327caebf6d0c16e2952a2988dd10f1c",
+      "ref_id": "2",
+      "recommendationScore": 70,
+      "popularityScore": 75,
+      "priority": "medium",
+      "comment": "第40届混沌通信大会（37C3/40C3）相关议题，黑客文化浓厚。",
+      "reason": "欧洲黑客大会背景，适合关注网络安全与开源生态的读者。",
+      "tags": [
+        "开源",
+        "黑客文化",
+        "安全"
+      ]
+    },
+    {
+      "title": "The anime girl blocking bots from websites",
+      "link": "https://www.keyspace.blog/p/the-anime-girl-protecting-websites",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T19:34:00.000Z",
+      "summary": "Article URL: https://www.keyspace.blog/p/the-anime-girl-protecting-websites\nComments URL: https://news.ycombinator.com/item?id=51077295\nPoints: 24\n# Comments: 14",
+      "id": "b13631e82767af6c4855af07df8f167a6235395f041d59855998f9c758b8f47a",
+      "ref_id": "0",
+      "recommendationScore": 65,
+      "popularityScore": 60,
+      "priority": "medium",
+      "comment": "探讨了用动漫美少女形象来做网站反爬虫机制的有趣实践。",
+      "reason": "结合了前端趣味性与网络安全概念，适合轻松的科技杂谈栏目。",
+      "tags": [
+        "Web安全",
+        "反爬虫",
+        "趣味科技"
+      ]
+    },
+    {
+      "title": "Pulling Up the Ladder, Locking Down the Future",
+      "link": "https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T15:02:38.000Z",
+      "summary": "Article URL: https://joshstrange.com/2026/12/27/pulling-up-the-ladder-locking-down-the-future/\nComments URL: https://news.ycombinator.com/item?id=51074546\nPoints: 378\n# Comments: 164",
+      "id": "eee27f571bfeb08a2bf421e891ffca3cb93f2151eee5f30d159ebba79af95ce2",
+      "ref_id": "3",
+      "recommendationScore": 65,
+      "popularityScore": 90,
+      "priority": "medium",
+      "comment": "社区热议的深度思考类文章，讨论技术封闭与未来的发展。",
+      "reason": "引发社区广泛讨论，信息密度较高，但缺乏具体的技术实现细节。",
+      "tags": [
+        "行业观察",
+        "技术趋势",
+        "独立思考"
+      ]
+    },
+    {
+      "title": "Asahi Linux Progress Linux 7.4",
+      "link": "https://asahilinux.org/2026/12/progress-report-7-4/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T10:13:54.000Z",
+      "summary": "Article URL: https://asahilinux.org/2026/12/progress-report-7-4/\nComments URL: https://news.ycombinator.com/item?id=51072336\nPoints: 374\n# Comments: 154",
+      "id": "36dccc3a1760037e5e6ae8174e690cf95823161b318c85e47643aa36b83bd660",
+      "ref_id": "0",
+      "recommendationScore": 65,
+      "popularityScore": 75,
+      "priority": "medium",
+      "comment": "Asahi Linux 项目持续推进，完善了 Apple Silicon 平台支持。",
+      "reason": "虽然属于 Apple 生态及底层系统，但对于一般科技读者偏向专业垂直领域。",
+      "tags": [
+        "Apple 生态",
+        "Linux",
+        "硬件逆向"
+      ]
+    },
+    {
+      "title": "\"Goodbye, World!\" A funeral for coding",
+      "link": "https://shkspr.mobi/blog/2026/12/goodbye-world-a-funeral-for-coding/",
+      "source": "shkspr.mobi",
+      "publishedAt": "2026-12-27T12:34:35.000Z",
+      "summary": "On the rain soaked banks of The Thames we gathered. Mourners, celebrants, witnesses, and a choir. Not to praise the future, but to bury it.      The programming community is almost devoid of rituals. The closest we get is solemnly invoking \"Hello, World!\" on any new language we try. A relic from the days when merely displaying text was a major accomplishment.  The choir chants. Each of us in The…",
+      "id": "97ffa512cd9bc88ba29ab89397d5c6cd3ff28b97f87044454cf41cb0cc1dd052",
+      "ref_id": "0",
+      "recommendationScore": 65,
+      "popularityScore": 70,
+      "priority": "medium",
+      "comment": "以葬礼仪式感为引子探讨编程未来的散文式文章，技术干货较少。",
+      "reason": "切入角度独特且带有情绪共鸣，适合引发关于AI时代程序员身份的哲学思考，但缺乏具体技术深度。",
+      "tags": [
+        "AI",
+        "编程工具",
+        "行业思考"
+      ]
+    },
+    {
+      "title": "Windows 3.1 source code leaked",
+      "link": "https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T16:58:30.000Z",
+      "summary": "Article URL: https://www.osnews.com/story/147188/windows-3-1-source-code-leaked/\nComments URL: https://news.ycombinator.com/item?id=51075782\nPoints: 58\n# Comments: 7",
+      "id": "300ef1fc27d4d3254660d083281980144b1a3d514faa56ac54a20bf44a39a63f",
+      "ref_id": "4",
+      "recommendationScore": 60,
+      "popularityScore": 60,
+      "priority": "low",
+      "comment": "上古操作系统 Windows 3.1 源代码遭泄露。",
+      "reason": "具有一定的极客情怀和历史回顾价值，但实用性较低。",
+      "tags": [
+        "操作系统",
+        "源码泄露",
+        "极客历史"
+      ]
+    },
+    {
+      "title": "Jucheware: The Everyday Software of North Korean IT Workers [video]",
+      "link": "https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T16:16:26.000Z",
+      "summary": "Article URL: https://media.ccc.de/v/40c3-3595-jucheware-inside-the-everyday-software-of-north-korean-it-workers\nComments URL: https://news.ycombinator.com/item?id=51075346\nPoints: 31\n# Comments: 3",
+      "id": "09821482d1c7be4db714bc83617ea34ed64db68fc037ffe8bbaa9aaff01af09b",
+      "ref_id": "1",
+      "recommendationScore": 60,
+      "popularityScore": 40,
+      "priority": "low",
+      "comment": "探讨朝鲜IT工作者的日常软件生态，猎奇属性大于技术价值。",
+      "reason": "内容偏向安全和地缘科技观察，与核心科技主题关联较弱。",
+      "tags": [
+        "安全",
+        "极客文化",
+        "软件生态"
+      ]
+    },
+    {
+      "title": "Tinyapps.org: catalog of <1.44MB software for Windows and Mac",
+      "link": "https://tinyapps.org/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T13:45:12.000Z",
+      "summary": "Article URL: https://tinyapps.org/\nComments URL: https://news.ycombinator.com/item?id=51073734\nPoints: 234\n# Comments: 36",
+      "id": "4802b0d1fa08ce70e24e5be0a19024e2bce99cead5c3e1428c6f8006788d135c",
+      "ref_id": "0",
+      "recommendationScore": 60,
+      "popularityScore": 65,
+      "priority": "low",
+      "comment": "收集超小体积软件的怀旧向目录网站。",
+      "reason": "实用性一般，主要面向复古软件爱好者或特定极客群体。",
+      "tags": [
+        "软件",
+        "Windows",
+        "Mac",
+        "独立开发"
+      ]
+    },
+    {
+      "title": "Dav1d 1.6.0 Concorde",
+      "link": "https://jbkempf.com/blog/2026/dav1d-1.6.0/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T06:48:48.000Z",
+      "summary": "Article URL: https://jbkempf.com/blog/2026/dav1d-1.6.0/\nComments URL: https://news.ycombinator.com/item?id=51071146\nPoints: 241\n# Comments: 47",
+      "id": "6d5c5738df8658e4610824d7992d6ae9f6dc7469823e9ee8adbd7b54850f381b",
+      "ref_id": "3",
+      "recommendationScore": 55,
+      "popularityScore": 60,
+      "priority": "low",
+      "comment": "多媒体解码器 Dav1d 发布 1.6.0 版本。",
+      "reason": "属于偏底层的编解码技术更新，受众相对小众，实用性一般。",
+      "tags": [
+        "编程工具",
+        "音视频",
+        "开源"
+      ]
+    },
+    {
+      "title": "New stool test detects 90% of colorectal cancer cases",
+      "link": "https://www.sciencedaily.com/releases/2026/12/261220230524.htm",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T18:46:34.000Z",
+      "summary": "Article URL: https://www.sciencedaily.com/releases/2026/12/261220230524.htm\nComments URL: https://news.ycombinator.com/item?id=51076855\nPoints: 69\n# Comments: 16",
+      "id": "7daf4610eadb4a1442d63b88807edc56e84aaff5c3785d88175c99b3c276331f",
+      "ref_id": "3",
+      "recommendationScore": 50,
+      "popularityScore": 65,
+      "priority": "low",
+      "comment": "新型粪便检测技术可高精度筛查结直肠癌。",
+      "reason": "虽然属于前沿科技和生物医疗突破，但偏离了核心科技博客的数码与AI主题。",
+      "tags": [
+        "生物医疗",
+        "科技前沿",
+        "健康"
+      ]
+    },
+    {
+      "title": "He was one of the world’s most wanted men, so he bought a west African country",
+      "link": "https://pulitzercenter.org/stories/he-was-one-worlds-most-wanted-men-so-he-bought-west-african-country",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-27T10:48:46.000Z",
+      "summary": "https://www.economist.com/interactive/1843/2026/09/18/cocain...\nComments URL: https://news.ycombinator.com/item?id=51072509\nPoints: 225\n# Comments: 103",
+      "id": "e2284213c3e091ae31f85a89f873726bad0ea6cda1fa766676ac87a26587f8cc",
+      "ref_id": "4",
+      "recommendationScore": 40,
+      "popularityScore": 70,
+      "priority": "low",
+      "comment": "通缉犯购买西非国家的纪实长文。",
+      "reason": "偏向社会纪实与犯罪新闻，与科技博客的核心主题关联较弱。",
+      "tags": [
+        "纪实",
+        "故事",
+        "国际"
+      ]
+    },
+    {
+      "title": "Publishing Git repos with a static site generator",
+      "link": "https://simonwillison.net/2026/Dec/27/git-repos-static/",
+      "source": "simonwillison.net",
+      "publishedAt": "2026-12-27T12:25:25.000Z",
+      "summary": "",
+      "id": "58cf9baac8631fedf298285166e5715072b45f69550212929d5ff95f11cd273b",
+      "recommendationScore": 0,
+      "priority": "low",
+      "comment": "Score mapping failed",
+      "status": "score_failed"
+    },
+    {
+      "title": "Endings and Beginnings",
+      "link": "https://simonwillison.net/2026/Dec/27/endings-and-beginnings/",
+      "source": "simonwillison.net",
+      "publishedAt": "2026-12-27T11:54:04.000Z",
+      "summary": "",
+      "id": "0a8fe079a7b55dc6bffacd89eced856be7f8c5a637dd254e828746cccb42a767",
+      "recommendationScore": 0,
+      "priority": "low",
+      "comment": "Score mapping failed",
+      "status": "score_failed"
+    },
+    {
+      "title": "You Can't Force People to Fix Things: An Interview with Colin Percival",
+      "link": "https://simonwillison.net/2026/Dec/27/hn-51072289/",
+      "source": "simonwillison.net",
+      "publishedAt": "2026-12-27T10:05:56.000Z",
+      "summary": "",
+      "id": "447b87e5e785ae3e965bd87c3d3c6fb670e8860c1ba69891b834c56572faee39",
+      "recommendationScore": 0,
+      "priority": "low",
+      "comment": "Score mapping failed",
+      "status": "score_failed"
+    },
+    {
+      "title": "Managers, here's why you should still hire human engineers",
+      "link": "https://seangoedecke.com/managers-heres-why-you-should-still-hire-human-engineers/",
+      "source": "seangoedecke.com",
+      "publishedAt": "2026-12-27T00:00:00.000Z",
+      "summary": "",
+      "id": "aa4cbdc80b1e299c85950b4392fca206c213003ec8e1bfb708e1658126122ccb",
+      "recommendationScore": 0,
+      "priority": "low",
+      "comment": "Score mapping failed",
+      "status": "score_failed"
+    },
+    {
+      "title": "★ Textism, Retooled and Rejoiced",
+      "link": "https://daringfireball.net/2026/12/textism_retooled_and_rejoiced",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-26T23:08:16.000Z",
+      "summary": "How to Get What One Wants and the World Deserves, Without Really Doing a Damn Thing to Make It Happen, in 18 Easy Steps\nWrite a eulogy for Dean Allen, a friend and inspiration, upon his gut-punch of a death in 2018.\n\n\nBemoan the fact that, on top of everyfuckingthing else involved in this profound tragedy, he’d allowed his seminal website, Textism — in yours truly’s opinion, the apex of the weblog form; best-conceived, best-designed, maybe even, it pains to admit, the best-written — to fall off the Internet. For years, the site had been on hiatus, teasing only the lone word “Retooling”. Then, at some point circa 2014 or thereabouts, brooding in a yearslong fit of pique (and, let’s face it, bouts of depression), he’d allowed even the domain name registration to lapse, whereupon of course it was snatched by shitbag squatters.\n\n\nCommiserate with other of Dean’s grieving friends, peers, and colleagues to conspire to bring Textism back.\n\n\nGet lost in a myriad of details. E.g., how much data could be salvaged from Dean’s actual server instance vs. how much would need to be scraped from the Internet Archive (which, praise be, seemingly had snapshots of most of it). Or, harder, the question of how to present it. The sidebar, to name just one design detail, was on the left of the main text column from 2001–2002, but moved to the right by 2003. Then by the end of 2003, there were both left and right sidebars, and a new masthead graphic at the top. Then, after only posting thrice in 2005, twice in 2006, and not once in all of 2007, the site sprang back to life in 2008 but with an altogether different, starkly minimal, all-Helvetica design that, dare I say, was fine for what it was (of course) but was utterly (spitefully?) devoid of that je ne sais quoi Textism flavor. Which design to use?\n\n\nDo nothing and merely think, occasionally but hard, about these problems. Take solace in the fact that Top Men dispatched to procure back the Textism.com domain name have nothing to show for their efforts either.\n\n\nLife goes on.\n\n\nOccasionally reignite the idea of resuscitating Textism, often, if not always, upon reuniting in person with co-conspirator Om Malik, who was much closer to Dean than yours truly ever was.\n\n\nWait.\n\n\nWrite a eulogy for Om, upon his passing, just this year. Take solace in the fact that Om’s own website is preserved and in good hands, but be reminded that Textism remained unplugged, and this state of affairs never sat well with Om.\n\n\nSo it goes.\n\n\nReceive a short note, a few days ago, from a like-minded reader directing your attention to one Mr. Joel Dueck’s announcement on 21 December: \nI’m very excited to announce that I’ve resurrected Dean Allen’s\nblog Textism and his Cardigan Industries site, with the kind\npermission of Gail Armstrong, Dean’s longtime partner.\nYou can see them live now at textism.org. You can read\nabout the nutty details behind the project at its GitHub\nrepo.\n\n\nSpelunk the new archive. Note, with joy, that it’s almost all there, more complete than one could hope. Appreciate that Dueck’s substitution of textism.org in place of the still-stolen textism.com domain name is a fine substitution indeed, and, perhaps, even more fitting as an archival home, like moving the work into a museum. Further note the cleverness with which Dueck presents Textism visually, cutting the Gordian knot of how, exactly, the archive should look. Each individual post, by default, is presented with the design that was current upon its original publication. The homepage, in turn, has begun updating “live” — minus 25 years. That is to say, today, 26 December 2026, the front page of Textism.org appears as it did at Textism.com on 26 December 2001. Throughout 2027, visitors will see new posts appear as they did in 2002, arguably the best year of Textism’s run. This will repeat in five-year cycles in perpetuity. Perfect.\n\n\nNote that the current topmost post on the homepage, written just after midnight as Christmas Eve turned to Christmas Day 2001, is as apt for the moment as apt can get. That last sentence ... man.\n\n\nBegin pondering how to write about this remarkable gift Dueck has bestowed upon the world. Decide to do the dumb clumsy obvious thing, which you are currently reading. (Best rejected headline: “He Put the ‘Bembo’ in ‘Inscrutable’”.)\n\n\nTake note with some surprise that you had in fact interacted with Dueck himself, personally, regarding the idea of resurrecting Textism, all the way back in 2018, in a brief exchange on Twitter, when the whole thing was still an open wound on the heart.\n\n\nSearch your email to make sure Dueck hadn’t reached out again in the intervening years, and you’d missed it, as you miss so many good emails, making it look, perhaps, as though you’d ignored it. Sigh with relief that there was no such email to miss.\n\n\nLose time re-reading random bits from the archive. Sit gobsmacked at how good it was. How good — how deft — Dean was. How good Textism not was but is. It all feels uncannily recent to me, despite the passage of an entire quarter century. The prose, the style, the pacing — the way it all still feels fresh brings to mind very specifically Jason Kottke’s tale of Dean Allen’s leftover soup. Dean’s lesson to Jason was that he needn’t worry about the soup. Just leave it out. Heat it back up and it’ll be good. That is what Dueck has proven here. It was clearly a lot more work than just reigniting a burner and stirring a pot, but he’s done it. He’s heated Textism back up, and sonofabitch, it’s still great.\n\n\nAnd none of this to end, ever.",
+      "id": "015ce18847de63388e53526c9e7e463329f2a1827c1bb234e392e1f24f4317d8",
+      "recommendationScore": 0,
+      "priority": "low",
+      "comment": "Score mapping failed",
+      "status": "score_failed"
+    }
+  ]
+}
