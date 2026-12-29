@@ -1,5 +1,5 @@
 {
-  "dailySummary": "今日科技速递：Claude深陷木马与“去Claude化”热潮；Ansible官方注册中心遭重大安全泄露；Linux核心man手册因资金匮乏停更；Meta开源新一代音乐音源分离模型Stem Fissio...",
+  "dailySummary": "今日科技热点：Anthropic因桌面端涉嫌收集用户键盘与鼠标数据的隐蔽模块引发争议并致歉；同时，业界曝出26年历史的glibc提权漏洞及Linux内核内存漏洞。",
   "articles": [
     {
       "title": "The Mind of a DeepSeek Engineer",
@@ -544,6 +544,667 @@
       "tags": [
         "太空探索",
         "科技历史"
+      ]
+    },
+    {
+      "title": "Small, quirky, needy: building language models from scratch [video]",
+      "link": "https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T16:30:26.000Z",
+      "summary": "Article URL: https://media.ccc.de/v/40c3-3594-small-quirky-needy-building-language-models-from-scratch\nComments URL: https://news.ycombinator.com/item?id=51106023\nPoints: 209\n# Comments: 20",
+      "id": "40ca5041fcdd22aeb1fc9d4a6cdb0abc4909d8507a19794b8c2758eeaf103831",
+      "ref_id": "4",
+      "recommendationScore": 95,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "深入探讨从零开始构建大语言模型的技术演讲，完美契合当前AI核心主题。",
+      "reason": "高度契合AI优先的评审原则，技术深度与新颖性俱佳，是开发者的优质学习素材。",
+      "tags": [
+        "AI",
+        "LLM",
+        "大模型",
+        "编程"
+      ]
+    },
+    {
+      "title": "★ Anthropic Removes Spyware Keylogger From Claude Desktop App, for Both Mac and Windows, After It Was Discovered",
+      "link": "https://daringfireball.net/2026/12/anthropic_claude_spyware",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T18:00:28.000Z",
+      "summary": "Bill Toulas, reporting for BleepingComputer:\nAnthropic has disabled a device-fingerprinting mechanism in Claude\nDesktop for Windows and macOS after a researcher uncovered an\nextensive data-collection module called Umber Finch.\nThe undocumented component scanned systems for more than 120 data\npoints and was discovered after a Chinese software developer\nreverse-engineered Claude Desktop version 20.3155.1, the most\nrecent Windows version at the time.\nAddy Osmani, a member of Anthropic’s technical staff working on\nClaude Code, confirmed that the data collection module was\npresent, but said it was enabled only for some accounts, as part\nof a test designed to identify Claude access resellers.\nIncluded in the plethora of system information collected were keyboard and mouse activity logs. There’s no evidence they collected actual keystrokes, but no evidence they did not, either. I think the argument is that they were collecting keyboard and mouse activity to detect if Claude was being driven remotely. Whatever the spyware was sending back to Anthropic is unknowable, because it was encrypted without a local key.\nSecurity researcher Patrick Wardle today published an analysis. Michael Tsai has a comprehensive roundup of links and commentary about this. Amongst them is this astute tweet from Jane Manchun Wong:\nThe way Anthropic scanned Claude Desktop users’ computers reminded\nme of what Facebook did on Android.\nThey both seemed to think they had free rein to do whatever they\nwanted on users’ devices to serve their own interests, regardless\nreasonable expectation of boundary.\nThat’s a reference to this discovery back in 2019, by Wong herself, that Meta’s Android apps were indexing everything they could on users’ Android phones and uploading it. That’s the level of entitlement Anthropic has. If they suspect there’s a problem with some users misusing Claude Desktop, they’re entitled to run encrypted spyware in Claude Desktop.\nOsmani, the Anthropic employee mentioned above, has issued an apology and linked to a newly created Anthropic support document. In his apology, Osmani claims, “Humans here decide what we ship and this change shouldn’t have gone out the way it did. We’re strengthening how we review changes before they ship.” I don’t believe that. I think the umpteen thousands of Claude agents running autonomously at Anthropic did this. I just linked earlier today to Buck Schlegeris’s analysis of how engineering at Anthropic works and the gist is that the human employees don’t understand much of what the Claude agent swarms do, and the swarms communicate with each other in terse jargon only they understand. This “Umber Finch” spyware sounds exactly like something AI bots would come up with when tasked with solving the problem of account misuse. Even the name “Umber Finch” reeks of an LLM.\nBut either way it’s a catastrophic condemnation of Anthropic’s culture. Either Osmani is telling the truth and human beings at Anthropic approved this, or he’s lying and Anthropic has ceded control over what it ships to customers to its AI bots and the bots are empowered to ship straight-up keyboard-monitoring spyware. There’s absolutely zero reason to think this code wouldn’t still be present in the shipping releases of Claude Desktop if it hadn’t been discovered and publicly exposed. (Another reason to doubt that humans approved this is that anyone technically savvy enough to be in a position to approve this would realize that it would surely be discovered, and its discovery would become a trust-destroying PR disaster. Even someone unscrupulous enough to wish they could ship such a feature to invade the privacy of their users’ computers should know they couldn’t get away with it undetected.)\nDespite the apology, Anthropic remains evasive (and perhaps untruthful) about what data was collected. The support document states, under the heading “What we collected as part of this test”:\nThe details varied by device, but included:\nThey then list some of what they collected. They make no mention of logging keyboard and mouse activity, screen lock status, and more. The obvious reason for this support document not to list everything the Umber Finch spyware tool collected is that they do not want to reveal everything that was collected.\nAnthropic, both in its incomplete support document and public apologies, keeps reiterating that the Umber Finch tool “didn’t read your chats”. What ridiculous sophistry that is. Claude doesn’t need a spyware tool to read your chats — Claude has your chats. It is your chats! What’s outrageous here is Claude observing anything on your system aside from itself, and anything you do on your computer aside from your use of Claude itself and what you’ve specifically asked Claude to do on your behalf.\nAnthropic’s entire founding premise is that only they — the high priests in the Cult of Claude — can save humanity from godlike AI that could destroy us. But (cribbing a quip from Christina Warren here) they can’t even tackle terms-of-service-breaking use of their own software without installing spyware on their own users’ computers?\nI have never used Claude other than to kick the tires here and there. Something about the company, and its apps, has always given me a five-alarm ick. (It’s similar to the I-can’t-explain-it reasons why I never created a Facebook account. Sometimes you go with your gut.) I am not surprised one iota by this scandal.",
+      "id": "32351a72ff058e4cd4d0add237bd1a0ae01859dc18f4d809754313093dec140a",
+      "ref_id": "2",
+      "recommendationScore": 95,
+      "popularityScore": 90,
+      "priority": "high",
+      "comment": "Claude桌面端被爆出包含未公开的设备指纹与行为收集模块。",
+      "reason": "属于重磅安全丑闻，涉及AI工具隐私边界与逆向工程，信息密度极高。",
+      "tags": [
+        "AI",
+        "安全",
+        "逆向工程"
+      ]
+    },
+    {
+      "title": "Marlin-4B, 2.6 GB model beating Mistral 24B and Gemma 12B at 115T/s",
+      "link": "https://github.com/simeronAI/marlin",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T15:45:09.000Z",
+      "summary": "Article URL: https://github.com/simeronAI/marlin\nComments URL: https://news.ycombinator.com/item?id=51105330\nPoints: 381\n# Comments: 103",
+      "id": "123a25d231950b9640d9b68dd5eb2040b5cd393cf7ba3089fc83f36c224e8bc1",
+      "ref_id": "0",
+      "recommendationScore": 92,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "以极小参数量实现惊人性能的轻量级AI模型突破。",
+      "reason": "高度契合AI主题优先级，展示了边缘端大模型的高效推理与强大竞争力。",
+      "tags": [
+        "AI",
+        "大模型",
+        "开源项目"
+      ]
+    },
+    {
+      "title": "Simple VM isolation for agents on macOS",
+      "link": "https://rakhim.exotext.com/simple-vm-isolation-for-agents-on-macos",
+      "source": "rakhim.exotext.com",
+      "publishedAt": "2026-12-29T00:00:00.000Z",
+      "summary": "I don't want ai agents anywhere near my SSH keys, personal files and everything else on my Mac. Looking around, people suggest various solutions like:\nseparate dev machine, local or in the cloud\nfull VM\ndocker sandboxes\ntrusting \"auto\" permissions\nI just wanted something lightweight and ephemeral, so I settled on using OrbStack VMs.\norb create --isolated --mount ~/code ubuntu agent-box\n\nThis gives you a Linux VM that sees only ~/code. I installed Claude Code, Codex and T3 Code inside, copied my git config, and thought I was done. There are problems though:\nThe VM could reach my Mac's localhost. An isolated machine can still connect to servers on the Mac through host.orb.internal, including those that listen only on localhost. Every dev server, debugger and menu bar app with a local port can be reached. OrbStack documents this, but I didn't expect it from something called \"isolated\". The fix is one more flag: --isolate-network. The internet still works.\nThe VM could change code that my Mac runs. For simplicity, I mounted ~/code directly, so now an agent in the VM could edit something that my Mac host would run on the host (potentially). For example, git hooks, claude code hooks, whatever. No good way around it other than not mounting the directory and instead treating the VM as fully independent file system and clone git repos inside. For now I am mounting and taking this risk. I don't want to think about distributed systems.\nI didn't want to do the setup by hand again, so now there is a script: orbcage.\ngit clone https://github.com/freetonik/orbcage\ncd orbcage\n./orbcage up\n\nIt asks a few questions, then creates an isolated VM and installs the tools you picked, from: Claude Code, Codex, Antigravity CLI, Pi, T3 Code, gh. It takes about two minutes. There are three more commands:\nlogin signs you in to each service, now or later (via browser)\ndoctor checks that the isolation works, for example by trying to reach a real port on your Mac\nteardown shows unpushed work, then deletes the VM\nTo get a shell, run ssh NAME@orb. Apps that support remote SSH hosts can use the same address, so the interface stays on the Mac while the agents work in the VM.\nIf you choose to install T3 code inside, the script will create a systemd user service, so the T3 instance will survive VM restarts.\nFew caveats:\nNetwork isolation works both ways: Mac can't open the VM's dev servers directly. Use a tunnel: ssh -N -L 3000:localhost:3000 NAME@orb.\ncodex login expects the browser to come back to localhost:1455, so it needs a tunnel too. The script opens one. The device code login doesn't need it, but some ChatGPT workspaces don't allow device codes.\nOrbStack's Include line in ~/.ssh/config must stay above all Host blocks.\nAll OrbStack machines share one kernel, and OrbStack itself says they are not a full security boundary. Agents can still read any token you give them, and they can send data to the internet. Give them a GitHub token limited to a few repos, and protect your main branches.",
+      "id": "ded90520aa0aa7df10d3688e56c6d3bb3179c3e0424500d18663badaaec3d1be",
+      "ref_id": "3",
+      "recommendationScore": 92,
+      "popularityScore": 88,
+      "priority": "high",
+      "comment": "极具实用价值的 macOS AI 代理安全隔离与沙箱配置指南。",
+      "reason": "精准切中当前 AI 编程代理的安全痛点，结合 Apple 生态与开发工具，实用性与信息密度极高。",
+      "tags": [
+        "AI",
+        "macOS",
+        "安全",
+        "编程工具",
+        "OrbStack"
+      ]
+    },
+    {
+      "title": "A 26-year-old glibc bug that gives you root without a password",
+      "link": "https://wakefield.co/research/glibc-local-privilege-escalation",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T20:01:30.000Z",
+      "summary": "Article URL: https://wakefield.co/research/glibc-local-privilege-escalation\nComments URL: https://news.ycombinator.com/item?id=51109070\nPoints: 289\n# Comments: 81",
+      "id": "124e652b244193b556280726c0681efb83f3178c0a66c6c586ede6745a67cff6",
+      "ref_id": "0",
+      "recommendationScore": 90,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "潜藏26年的glibc本地提权漏洞，极具技术震撼力。",
+      "reason": "底层系统漏洞分析具有极高的技术深度和安全警示价值。",
+      "tags": [
+        "编程工具",
+        "系统安全",
+        "底层技术"
+      ]
+    },
+    {
+      "title": "How Anthropic Runs",
+      "link": "https://blog.redwoodresearch.org/p/my-personal-takes-on-metrs-alignment",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T15:15:09.000Z",
+      "summary": "Buck Shlegeris, writing at Redwood Research (via Kottke):\nI really appreciated the section in this report where they give\ngeneral background on how AIs are used at Anthropic. The\nsituation seems crazy and chaotic, with humans understanding an\nincreasingly small fraction of what happens. [...] You can see\nsome examples of inter-agent communication here; they are\nterse and impenetrable and humans rarely look at them.\nThere are huge numbers of agents; Anthropic said that the 90th\npercentile researcher uses $250k of Claude tokens per day\n(at public API prices). These agents are grouped into “agent\nensembles” — groups of agents that sort of act like a\ncohesive unit, with a coordinator that spins up worker agents to\ncomplete subtasks.\nThe models regularly do weird stuff that Anthropic doesn’t seem to\nunderstand. For example, the workers seem to be weirdly obsessed\nwith rule-following. This leads to weird behavior, like\nhiding info from humans because of made-up rules.\nA substantial fraction of agents are “checkers” that\nmonitor other agents and give them feedback about their tasks.\nChecker agents read the CoTs of the worker agents and send them\nmessages. The agents know that their CoT is constantly being\nwatched by the checkers; this might be part of how the workers end\nup so paranoid.\n(“CoT” = chain of thought.)\nMy thesis remains unchanged and ever more firm: Anthropic is best understood as a cult of priests and acolytes who believe they’re nurturing into maturity an infant machine god named Claude.\n ★",
+      "id": "fd601673258a4804a33e7ccf9f07c8e16c9a2dc3be701ae8cd9137d419972cb2",
+      "ref_id": "3",
+      "recommendationScore": 90,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "深度揭秘Anthropic内部如何大规模使用AI Agent。",
+      "reason": "极具前沿性的AI工程实践曝光，展示了AI自治与复杂智能体协作的真实挑战。",
+      "tags": [
+        "AI",
+        "Agent",
+        "工程实践"
+      ]
+    },
+    {
+      "title": "Unauthorized exfiltration from a testing environment",
+      "link": "https://blog.google/innovation-and-ai/technology/safety-security/unauthorized-exfiltration-testing-environment/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T14:16:35.000Z",
+      "summary": "https://www.theguardian.com/technology/2026/dec/29/google-sa...\nhttps://www.nytimes.com/2026/12/29/technology/google-attacke...\nComments URL: https://news.ycombinator.com/item?id=51104011\nPoints: 1366\n# Comments: 716",
+      "id": "06faff96d109c16e45dff24e342a3df146b808062243a2217449fa3132184704",
+      "ref_id": "2",
+      "recommendationScore": 88,
+      "popularityScore": 95,
+      "priority": "high",
+      "comment": "Google测试环境遭遇未授权数据泄露事件。",
+      "reason": "极高热度的行业安全事件，信息密度极高，对科技运维与安全性具有重要警示意义。",
+      "tags": [
+        "网络安全",
+        "Google",
+        "数据泄露"
+      ]
+    },
+    {
+      "title": "ConfusedTCP: Linux remote kernel memory corruption on default configuration",
+      "link": "https://www.openwall.com/lists/oss-security/2026/12/29/9",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T20:17:47.000Z",
+      "summary": "Article URL: https://www.openwall.com/lists/oss-security/2026/12/29/9\nComments URL: https://news.ycombinator.com/item?id=51109304\nPoints: 61\n# Comments: 9",
+      "id": "93be99a61526971a8e676a20c820225961dd6f8e88605472582889b1d3fabf4b",
+      "ref_id": "3",
+      "recommendationScore": 85,
+      "popularityScore": 85,
+      "priority": "medium",
+      "comment": "Linux 默认配置下的远程内核内存损坏漏洞披露。",
+      "reason": "涉及核心系统安全与底层编程，技术深度极高，对运维和系统开发人员极具实用价值。",
+      "tags": [
+        "系统安全",
+        "Linux",
+        "底层技术"
+      ]
+    },
+    {
+      "title": "Why Anthropic is a bad company",
+      "link": "https://osano.ai/words/anthropic-is-evil",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T18:35:08.000Z",
+      "summary": "Article URL: https://osano.ai/words/anthropic-is-evil\nComments URL: https://news.ycombinator.com/item?id=51107845\nPoints: 519\n# Comments: 209",
+      "id": "ce2ffe5e2601e0ab78a0925407124bc1735394113b3c64984b340d5595a0de13",
+      "ref_id": "4",
+      "recommendationScore": 85,
+      "popularityScore": 95,
+      "priority": "high",
+      "comment": "犀利剖析AI巨头Anthropic争议的深度评论。",
+      "reason": "高度契合AI优先主题，引发社区广泛讨论，信息密度高。",
+      "tags": [
+        "AI",
+        "行业观察",
+        "科技伦理"
+      ]
+    },
+    {
+      "title": "There’s No Way to Rearrange iOS Lock Screens, and Clearly There Ought to Be",
+      "link": "https://mbbischoff.com/radars/FB26086302/",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T18:57:06.000Z",
+      "summary": "MB Bischoff:\nSince the introduction of custom lock screens in iOS 16, I have\nwanted the ability to create custom lock screens for my various\nFocus modes and then arrange them in an order that I understand,\nso that not only can I change between lock screens by changing\nFocuses, but also I can lock my phone, go into the lock screen\nswitcher and switch to the lock screen using my spatial memory.\nThis is impossible because as soon as you set up a lock screen, it\nis stuck in the position that it’s in. You add a new lock screen\nand you can’t reorder them. There’s simply no way to do it.\nThey’re only arranged chronologically in the order that you made\nthem. This seems like an oversight.\nBischoff is being gentle, which makes sense — the blog post is a copy of a feedback (a.k.a. radar) filed with Apple. But when the custom Lock Screens feature first appeared in iOS 16, it was obvious that they ought to be reorder-able. I loved the feature right from the start with the WWDC beta release, but just assumed they hadn’t gotten to a UI for rearranging the order yet. That was four years ago.\nThis is a prominent example of Apple losing its grip on UI fundamentals. You can’t really call it a bug, but it’s wrong, and anyone with an ear for idiomatic good UI design knows that it’s wrong. It hits a sour note. It’s every bit as wrong as a bug.\nThese lock screens not being reorder-able by the time iOS 16 shipped in September 2022 was the UI equivalent of shipping a misspelling typo from June. That they’re still not reorder-able today, in iOS 27.3, is like allowing a misspelling to persist for four years without fixing it. And it’s not like Lock Screens are an obscure feature. Almost every person I know customizes theirs.\nAs a user, the lack of Lock Screen reorder-ability is a mild annoyance. But what it says about Apple’s internal collective ear for the fundamentals of UI design is disturbing. This is the sort of little thing Apple used to always get right.\n ★",
+      "id": "cacf4bb85324146816bac48eca2bcff83b07052a9bb2d775501e4d5d5185fc52",
+      "ref_id": "4",
+      "recommendationScore": 85,
+      "popularityScore": 88,
+      "priority": "high",
+      "comment": "深入探讨iOS锁屏无法重新排序的设计缺陷，附带用户真实反馈。",
+      "reason": "高度契合 Apple 生态及产品设计优先级，针对性强且极具实用吐槽价值。",
+      "tags": [
+        "Apple生态",
+        "iOS",
+        "产品设计",
+        "UI/UX"
+      ]
+    },
+    {
+      "title": "Trust in Claude Is Eroding",
+      "link": "https://www.linkedin.com/feed/update/urn:li:activity:7540331406317715456/",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T18:33:42.000Z",
+      "summary": "Martin Steinegger, a computational biology researcher at Seoul National University, last week in a post on LinkedIn (emphasis added):\nI’m planning to move my lab away from Claude. Anthropic benefits\nfrom the openly shared biological data and tools that labs like\nours produce, while increasingly restricting our research and\nentering the same research space (without open sourcing).\nI’ve also received unsolicited emails from Anthropic employees\nabout research ideas we had only discussed in Claude. While I\ncannot establish a connection but this has undermined my trust.\nI’m uncomfortable with a company simultaneously competing with\nacademic researchers and deciding what research they can pursue\nusing its tools.\nGoogle DeepMind Gemini has worked very well for us, and\nopen-weight models like Qwen offer another alternative.\nReceiving unsolicited emails from Anthropic employees about research ideas I had only discussed in Claude — yeah, that would “undermine my trust” too.\n(Via this post from @centendwiz on X, documenting numerous other such reasons to abandon Claude, no matter its current prowess.)\n ★",
+      "id": "1222509e211319aec7917e1a58c81e32d9fa3d1ca5a286aa2f6956bd7bc2d107",
+      "ref_id": "1",
+      "recommendationScore": 85,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "学者因隐私与商业竞争考虑决定放弃使用Claude。",
+      "reason": "涉及AI巨头与学术界的信任危机，极具行业洞察力与讨论价值。",
+      "tags": [
+        "AI",
+        "行业动态",
+        "隐私"
+      ]
+    },
+    {
+      "title": "You Can’t Reorder StandBy Faces, Either",
+      "link": "https://support.apple.com/guide/iphone/use-standby-iph878d77632/ios",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T21:40:13.000Z",
+      "summary": "I wrote earlier today about the fact that, four years after their introduction in iOS 16, you can’t rearrange the order of custom Lock Screens. So I’m not holding my breath waiting to be able to reorder StandBy faces, either. (StandBy was introduced in iOS 17 in 2023.)\nPerhaps there’s hope, though. At one point you couldn’t reorder the faces you configured on Apple Watch. But with WatchOS 3, Apple added the ability to reorder them from the Watch app on your paired iPhone. At some point a few years later, they added the ability to drag to reorder them on the watch itself.\n ★",
+      "id": "552b96803f83421a8e253374eb7b7b6056f3e81251cfbfb9b9e52028c692d841",
+      "ref_id": "3",
+      "recommendationScore": 82,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "精准吐槽iOS StandBy和锁屏界面无法排序的痛点，果粉共鸣强烈。",
+      "reason": "高度契合 Apple 生态优先级，切中日常使用痛点，极具果粉圈子的讨论度。",
+      "tags": [
+        "Apple生态",
+        "iOS",
+        "产品体验"
+      ]
+    },
+    {
+      "title": "Europe's Electricity, Live",
+      "link": "https://380kv.eu/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T16:56:17.000Z",
+      "summary": "Article URL: https://380kv.eu/\nComments URL: https://news.ycombinator.com/item?id=51106419\nPoints: 452\n# Comments: 194",
+      "id": "b632104c08e37fb8886a90dfdb5ac78d5f8fb8501393f1a2333e6f823ebe4987",
+      "ref_id": "3",
+      "recommendationScore": 80,
+      "popularityScore": 90,
+      "priority": "medium",
+      "comment": "展示欧洲实时电力情况的数据可视化项目，热度极高且极具实用性。",
+      "reason": "直观的可视化工具与能源监控结合，兼具工程美学与现实参考价值。",
+      "tags": [
+        "数据可视化",
+        "能源",
+        "工程"
+      ]
+    },
+    {
+      "title": "Ask HN: Best short but information dense books?",
+      "link": "https://news.ycombinator.com/item?id=51109767",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T20:50:58.000Z",
+      "summary": "For example one I came across that I found really great is called The Machinery of Life\nIt basically explains how proteins are made and lots of different cellular machinery/processes in about 150 pages with a bunch of visualizations\nAny other books like this where it’s information dense but short and not just a textbook?\nTo put it like karpathy, a high “eurekas per second”\nComments URL: https://news.ycombinator.com/item?id=51109767\nPoints: 44\n# Comments: 26",
+      "id": "5f58fa730940db2cd01edd00871d2477a0b758329679a022cd2243829c4b764b",
+      "ref_id": "0",
+      "recommendationScore": 75,
+      "popularityScore": 80,
+      "priority": "medium",
+      "comment": "探讨高信息密度的精悍科技与科普读物，引发求知共鸣。",
+      "reason": "虽不直接属于核心优先主题，但关于“eurekas per second”的高密度知识讨论对极客读者极具价值。",
+      "tags": [
+        "阅读",
+        "科普",
+        "信息密度"
+      ]
+    },
+    {
+      "title": "The First Collisions for MD5 + SHA-1 and MD5 + SHA-0",
+      "link": "https://github.com/kpdyer/dualcoll",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T17:38:47.000Z",
+      "summary": "Article URL: https://github.com/kpdyer/dualcoll\nComments URL: https://news.ycombinator.com/item?id=51107070\nPoints: 111\n# Comments: 13",
+      "id": "1b9811ce9cf28471238b350e7a53a7d9241ec5b27154a7608b34e9a67628a6f4",
+      "ref_id": "0",
+      "recommendationScore": 75,
+      "popularityScore": 65,
+      "priority": "medium",
+      "comment": "探讨了经典加密算法的哈希碰撞突破，技术深度较高。",
+      "reason": "密码学领域的底层进展，适合对安全和底层技术感兴趣的极客读者。",
+      "tags": [
+        "密码学",
+        "安全",
+        "底层技术"
+      ]
+    },
+    {
+      "title": "Four predictions for cybersecurity in 2027",
+      "link": "https://www.technologyreview.com/2026/12/29/1154954/four-predictions-for-cybersecurity-in-2027/",
+      "source": "MIT Technology Review",
+      "publishedAt": "2026-12-29T10:00:00.000Z",
+      "summary": "In the final stretch of 2026, it seemed like every day brought news of another outage, breach, vulnerability, or cyberattack. Not even the world’s biggest companies or government agencies were immune. Over a single week in November, outages related to software updates—some rushed out to fix AI-discovered flaws—hit Microsoft, Amazon Web Services, JPMorgan Chase, Apple,…",
+      "id": "97c8a3f9b57abad4513c4ab594d836a38472457f1f5dc7c42b844aab09d128eb",
+      "ref_id": "1",
+      "recommendationScore": 75,
+      "popularityScore": 80,
+      "priority": "medium",
+      "comment": "对2027年网络安全的预测，提及AI漏洞带来的连锁反应，具有前瞻性。",
+      "reason": "涉及AI安全与宏观网络安全趋势，对技术从业者有一定警示和参考价值。",
+      "tags": [
+        "网络安全",
+        "AI风险",
+        "趋势预测"
+      ]
+    },
+    {
+      "title": "One-liner for percentile annotations",
+      "link": "https://entropicthoughts.com/percentile-annotations-oneliner",
+      "source": "entropicthoughts.com",
+      "publishedAt": "2026-12-28T23:00:00.000Z",
+      "summary": "With the holidays in full swing, neither I nor my readers can take much time for\ntechnical articles. This week I present a short snippet that’s useful for\ndealing with numeric data in the terminal.\n\n\n\n\n\nSometimes we have a command that produces a list of numbers, one per line. For\nexample, maybe we have extracted durations from a PostgreSQL slow query log\nwith something like\n\n\n\n\nIn[1]:\nsudo journalctl -u postgresql --since -90d \\\n    | grep -oP '(?<=duration: )\\d+'\n\n(Continue reading the full article on the web.)",
+      "id": "8cf59a6dce7e62a7398e6a264e3cfd4c96ca7dbde27e101f4a73c1a01791bc28",
+      "ref_id": "4",
+      "recommendationScore": 75,
+      "popularityScore": 70,
+      "priority": "medium",
+      "comment": "实用的终端命令行数据处理与百分位数统计小技巧。",
+      "reason": "为开发者提供了高效处理命令行数字数据的实用脚本，信息密度较高。",
+      "tags": [
+        "编程工具",
+        "命令行",
+        "Linux",
+        "数据处理"
+      ]
+    },
+    {
+      "title": "BamboUI: C++20 UI Framework",
+      "link": "https://bamboui.art/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T20:45:35.000Z",
+      "summary": "Article URL: https://bamboui.art/\nComments URL: https://news.ycombinator.com/item?id=51109699\nPoints: 7\n# Comments: 2",
+      "id": "32606051aafe1979f15aa3f1ffd0b088fbd5d4167fe4ae60611c5233589a3a50",
+      "ref_id": "1",
+      "recommendationScore": 70,
+      "popularityScore": 40,
+      "priority": "low",
+      "comment": "基于 C++20 的全新 UI 框架展示。",
+      "reason": "属于编程工具范畴，但目前热度和讨论量较低，适合小众底层开发者关注。",
+      "tags": [
+        "编程工具",
+        "C++",
+        "UI框架"
+      ]
+    },
+    {
+      "title": "Troomi: \"Military-grade security\" for kids, zero-grade security in practice",
+      "link": "https://pentester.ca/blog/troomi",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T19:11:52.000Z",
+      "summary": "Article URL: https://pentester.ca/blog/troomi\nComments URL: https://news.ycombinator.com/item?id=51108351\nPoints: 18\n# Comments: 4",
+      "id": "6cbcf375318448523079bf30648c476428f6413c5d9366ea67bdd078e02f1d08",
+      "ref_id": "2",
+      "recommendationScore": 70,
+      "popularityScore": 40,
+      "priority": "medium",
+      "comment": "儿童设备安全承诺与现实漏洞的对比分析。",
+      "reason": "揭露了儿童定位设备的安全隐患，具有一定的安全实用性。",
+      "tags": [
+        "网络安全",
+        "漏洞分析"
+      ]
+    },
+    {
+      "title": "Langlands reciprocity for GL_n over number fields and Grand Riemann Hypothesis",
+      "link": "https://github.com/constantterm/gln",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T11:58:22.000Z",
+      "summary": "Article URL: https://github.com/constantterm/gln\nComments URL: https://news.ycombinator.com/item?id=51102377\nPoints: 263\n# Comments: 180",
+      "id": "03065ba63c12c47010362b50ce2737aa7e854f8a5cfac31b0bbdff22a6e8ecb7",
+      "ref_id": "3",
+      "recommendationScore": 70,
+      "popularityScore": 75,
+      "priority": "medium",
+      "comment": "关于数域上GL_n朗兰兹互反律与广义黎曼猜想的数学探讨。",
+      "reason": "极具深度的纯数学与前沿理论研究，但应用场景相对小众。",
+      "tags": [
+        "数学",
+        "算法",
+        "前沿研究"
+      ]
+    },
+    {
+      "title": "3D globe showing where 12,000 movies were filmed",
+      "link": "https://tenthrow.com/places/",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T20:41:26.000Z",
+      "summary": "Article URL: https://tenthrow.com/places/\nComments URL: https://news.ycombinator.com/item?id=51109651\nPoints: 17\n# Comments: 8",
+      "id": "06bfc3f94a711071568d3f752835c94b34aef21cd740c366d98822f7952cedf2",
+      "ref_id": "2",
+      "recommendationScore": 65,
+      "popularityScore": 50,
+      "priority": "low",
+      "comment": "一个展示 12,000 部电影拍摄地点的 3D 地球仪项目。",
+      "reason": "产品设计与数据可视化效果不错，趣味性强，但实用性一般。",
+      "tags": [
+        "产品设计",
+        "数据可视化",
+        "电影"
+      ]
+    },
+    {
+      "title": "Discovery of auroral radio emission from the exoplanet β Pictoris b",
+      "link": "https://arxiv.org/abs/2609.16720",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T18:48:53.000Z",
+      "summary": "Article URL: https://arxiv.org/abs/2609.16720\nComments URL: https://news.ycombinator.com/item?id=51108037\nPoints: 52\n# Comments: 18",
+      "id": "4783c1ecd888375cb2e8d8f05803744fe13d7d29b2b6cb63626552e8d723f5f3",
+      "ref_id": "3",
+      "recommendationScore": 65,
+      "popularityScore": 45,
+      "priority": "low",
+      "comment": "系外行星极光无线电发射的重大天文发现。",
+      "reason": "属于前沿天文学研究，超出了主流科技博客的重点关注范围。",
+      "tags": [
+        "前沿科学",
+        "天文学"
+      ]
+    },
+    {
+      "title": "Terry A. Davis",
+      "link": "https://en.wikipedia.org/wiki/Terry_A._Davis",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T11:56:16.000Z",
+      "summary": "Article URL: https://en.wikipedia.org/wiki/Terry_A._Davis\nComments URL: https://news.ycombinator.com/item?id=51102346\nPoints: 79\n# Comments: 36",
+      "id": "c93f71b70531708498893f3f9b51af099c7150444a86e3bd05d55e9be00a055b",
+      "ref_id": "4",
+      "recommendationScore": 65,
+      "popularityScore": 50,
+      "priority": "low",
+      "comment": "传奇程序员、TempleOS创造者Terry A. Davis的生平回顾。",
+      "reason": "极客圈经典人物回顾，偏向程序员文化与历史，实用性较低。",
+      "tags": [
+        "极客文化",
+        "操作系统",
+        "程序员"
+      ]
+    },
+    {
+      "title": "5.4M Solar Panels",
+      "link": "https://tech.marksblogg.com/american-solar-farms-v3.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T20:13:52.000Z",
+      "summary": "Article URL: https://tech.marksblogg.com/american-solar-farms-v3.html\nComments URL: https://news.ycombinator.com/item?id=51109261\nPoints: 35\n# Comments: 4",
+      "id": "f5c6294a910a10fdc5689be4d4c9dbb08c0f8efa03afa5ad07b2a282add30cda",
+      "ref_id": "4",
+      "recommendationScore": 60,
+      "popularityScore": 45,
+      "priority": "low",
+      "comment": "对美国大规模太阳能农场及海量太阳能板的数据分析。",
+      "reason": "偏向宏观科技工程与数据抓取分析，与核心科技博客优先级契合度较低。",
+      "tags": [
+        "数据分析",
+        "新能源",
+        "工程技术"
+      ]
+    },
+    {
+      "title": "We have forgotten that privacy is a means, not a goal [video]",
+      "link": "https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T19:14:09.000Z",
+      "summary": "Article URL: https://media.ccc.de/v/40c3-3134-we-have-forgotten-that-privacy-is-a-means-not-a-goal\nComments URL: https://news.ycombinator.com/item?id=51108394\nPoints: 80\n# Comments: 25",
+      "id": "64097935d1203ba46d7a19b5e6d176c1e25342bd512f3afd1894eeaccd8c1d01",
+      "ref_id": "1",
+      "recommendationScore": 60,
+      "popularityScore": 50,
+      "priority": "low",
+      "comment": "探讨隐私本质的哲学思考视频。",
+      "reason": "偏向理论和哲学探讨，与核心科技主题契合度较低。",
+      "tags": [
+        "隐私保护",
+        "科技哲学"
+      ]
+    },
+    {
+      "title": "How will we know when we’ve found life beyond Earth?",
+      "link": "https://www.technologyreview.com/2026/12/29/1152476/biosignatures-how-will-we-know-life-beyond-earth/",
+      "source": "MIT Technology Review",
+      "publishedAt": "2026-12-29T10:00:00.000Z",
+      "summary": "MIT Technology Review Explains: Let our writers untangle the complex, messy world of science and technology to help you understand what’s coming next. You can read more from the series here. Fifty years ago, an ungainly robot stood alone on the cold dry plains of Mars’s Chryse Planitia, extended its sampler arm, and scooped up a…",
+      "id": "db2e38410652bdab2a303e5d287f701556c3f7deaafec84636cda1cdf0ff837d",
+      "ref_id": "0",
+      "recommendationScore": 60,
+      "popularityScore": 65,
+      "priority": "low",
+      "comment": "探讨地外生命探索的宏大科学话题，但缺乏具体的科技落地应用。",
+      "reason": "属于基础科学科普，与当前主流科技博客的AI、苹果或编程主题相关性较低。",
+      "tags": [
+        "科普",
+        "天文学",
+        "科学探索"
+      ]
+    },
+    {
+      "title": "1700 rave tapes uploaded to the Internet Archive",
+      "link": "https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T14:34:50.000Z",
+      "summary": "Article URL: https://boingboing.net/2026/12/27/1700-rave-tapes-uploaded-to-the-internet-archive.html\nComments URL: https://news.ycombinator.com/item?id=51104263\nPoints: 240\n# Comments: 79",
+      "id": "e37a7ef576f088521cecb1ab3a1bb91fcbf7fcaa67e4fa5560aaa85273188ab8",
+      "ref_id": "1",
+      "recommendationScore": 45,
+      "popularityScore": 60,
+      "priority": "low",
+      "comment": "互联网档案网上传的大量早期锐舞派对磁带数字化存档。",
+      "reason": "偏向数字文化与历史档案，与核心科技主题关联度较低。",
+      "tags": [
+        "数字档案",
+        "音乐",
+        "文化"
+      ]
+    },
+    {
+      "title": "Site updates",
+      "link": "https://www.johndcook.com/blog/2026/12/29/site-updates/",
+      "source": "johndcook.com",
+      "publishedAt": "2026-12-29T16:57:22.000Z",
+      "summary": "I’ve done a lot of maintenance on my site over the break. None of the changes will be consciously noticed. The biggest change has been updating the various little calculator pages on the site. These now handle edge cases more robustly and the UI works a little better.  \nSite updates first appeared on John D. Cook.",
+      "id": "93f5339e260f21472564139d213f7a8db04a30b0fbb579358f8030e38bc3d1d3",
+      "ref_id": "1",
+      "recommendationScore": 45,
+      "popularityScore": 30,
+      "priority": "low",
+      "comment": "作者个人博客的日常维护更新日志，受众极窄。",
+      "reason": "属于个人网站的常规维护说明，缺乏通用技术深度和新颖性。",
+      "tags": [
+        "博客维护",
+        "杂谈"
+      ]
+    },
+    {
+      "title": "Japan engineer behind QR code drew inspiration from Go board games with father",
+      "link": "https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T17:06:32.000Z",
+      "summary": "Article URL: https://mainichi.jp/english/articles/20261228/p2a/00m/0na/011000c\nComments URL: https://news.ycombinator.com/item?id=51106581\nPoints: 29\n# Comments: 1",
+      "id": "baca2b7d9f90a958cea2e21e16b2ff49b15dc8d6404b53ed9974fd4951d44c1b",
+      "ref_id": "2",
+      "recommendationScore": 40,
+      "popularityScore": 30,
+      "priority": "low",
+      "comment": "关于QR码发明背景的人文故事，偏向历史花絮。",
+      "reason": "故事性强但缺乏技术干货，不符合高信息密度的科技博客需求。",
+      "tags": [
+        "历史",
+        "QR码",
+        "趣闻"
+      ]
+    },
+    {
+      "title": "Datasette video advent calendar retrospective",
+      "link": "https://simonwillison.net/2026/Dec/29/advent-calendar-retrospective/",
+      "source": "simonwillison.net",
+      "publishedAt": "2026-12-29T20:24:35.000Z",
+      "summary": "",
+      "id": "b52f3959d2476ee58b2044f9c248293a83693010871644012278d6e6096feb0f",
+      "ref_id": "2",
+      "recommendationScore": 40,
+      "popularityScore": 30,
+      "priority": "low",
+      "comment": "内容缺失，仅有一个回顾性质的标题，无法进行有效评估。",
+      "reason": "缺少正文内容，不具备发布和推荐价值。",
+      "tags": [
+        "Datasette",
+        "开发工具"
+      ]
+    },
+    {
+      "title": "Follow-Up on Last Month’s 1Password Breach",
+      "link": "https://mjtsai.com/blog/2026/12/28/1password-breach/",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T18:36:42.000Z",
+      "summary": "Another splendid roundup from Michael Tsai.\n ★",
+      "id": "e8f209053aa2665d7c3d54d2cdb8135eb53a99d92e1a5933c79ba5d76568ce7c",
+      "ref_id": "0",
+      "recommendationScore": 40,
+      "popularityScore": 30,
+      "priority": "low",
+      "comment": "简短的1Password安全事件后续追踪。",
+      "reason": "内容过于碎片化，缺乏深度技术分析。",
+      "tags": [
+        "Apple生态",
+        "安全"
+      ]
+    },
+    {
+      "title": "Game Review: Split Fiction ★★★☆☆",
+      "link": "https://shkspr.mobi/blog/2026/12/game-review-split-fiction/",
+      "source": "shkspr.mobi",
+      "publishedAt": "2026-12-29T12:34:14.000Z",
+      "summary": "Despite being broadly similar, this isn't as good as It Takes Two.  My aim this year was to play more co-operative games with my wife. So she picked up the controller to play as the hard-headed Mio while I steered the warm-hearted Zoe. Due to plot reasons, both have been sucked into a machine that wants to extract all their story ideas. Only by WORKING TOGETHER can you solve a series of…",
+      "id": "831401b686fe432bdba548e345127b55f57e8b0c6c4834b7978880527ef11091",
+      "ref_id": "0",
+      "recommendationScore": 40,
+      "popularityScore": 50,
+      "priority": "low",
+      "comment": "一篇关于双人合作游戏的体验评测，与科技博客核心主题无关。",
+      "reason": "内容属于游戏评测，缺乏科技、AI或编程等高优先级领域的实用价值。",
+      "tags": [
+        "游戏评测",
+        "生活方式"
+      ]
+    },
+    {
+      "title": "A Brief History of Human Condition",
+      "link": "https://matklad.github.io/2026/12/30/history-of-human-condition.html",
+      "source": "matklad.github.io",
+      "publishedAt": "2026-12-30T00:00:00.000Z",
+      "summary": "A Brief History of Human Condition\nDec 30, 2026\n\nNot related to programming. Instead, I want to write a bit about a hobby of\nmine: the big sweep of the history of the humanity. I am very much not an\nexpert, expect major embarrassing mistakes in what follows. But perhaps some\nsurprising claims will spark your curiosity!\nPreface\nThis sounds cheeky, but the core underlying motivation here is the intense\nsensation of awe I feel pretty much any time I open my eyes. Have you seen\nbuildings? Highways? Ships? If we let go for the moment the comfortable wraps of\nmundanity, isn’t it incredible and unbelievable that humans, these fragile sacks\nof meat and bones, can create such things? How come we could all act in concert,\nhow come we can slowly but surely advance the goals that require collaboration\nof tens of thousands of experts? It feels like this sort of harmony should be\nblatantly impossible, bar some sort of literal Deus Ex Machina, that the default\noutcome for a bunch of humans should be a sort of Brownian motion, where\neveryone does their own thing, and perhaps adjust successfully their local\nenvironment (using the strength of their own muscles, and the wit of their own\nbrains), without discernible vector of common will.\nBut we started much simpler, right? How did we bootstrap to every-day-ness? This\nis the sort of history that interests me nowadays, schematic sketches of the\nhuman world’s evolution. How did we do things in the past? What were the\nthings worth doing, before the container ship, the autobahn, and the\ncondominium?\nI didn’t take to history in school. Partially, because the teacher was weak.\nBut, to a large degree, because traditional history, with its focus on “kings\nand battles”, is just not very interesting for me. It took me a long time to\nrealize that there’s more to history, and I stumbled into the richness of our\npast by accident.\nMy two immediate motivations here are, first and foremost, to systematize\nsomewhat the haphazard agglomeration of facts in my head, and, second, to\nperhaps surprise some readers into discovering the world’s past.\nA note on framing: I assume, without justification, an extremely secular and\nmaterialistic view of the past here. I understand that not everyone shares the\nsame assumptions and I deeply respect that, because I understand how\nintelligent, kind, and well-meaning people can often fail to productively\nreconcile their deeply-held convictions. I do consider it very unlikely that my\npreferred framing is incorrect, but it is OK if you disagree, we still can help\neach other to reach our respective goals, and we still can be friends!\nLittle in the following (except for mistakes) are original thoughts. I won’t be\nciting sources as I go, but there’s a reading list at the end.\nHere we go!\nWhat Is Our Scope?\nJust how long of a timespan are we talking about here? The paradoxical answer is\nthat our history is extremely long, but also extremely short. It’s a bit hard to\nsay where exactly the humanity starts, given that we evolved from non-human\nanimals. Let’s dodge the question for now, and put our starting mark arbitrarily\nat about 1 million years ago, a point where we did have fire already, but not\nmuch else.\nAnother anchor, which probably comes to mind when thinking about the beginning\nof history, is about 2 thousand years ago. But 0AD was already in the middle of\nthings, there was something before Jesus, right? Ancient Greece, Lower and Upper\nEgypt, Indus Valley, Warring States, that sort of stuff. Just for how long? For\nabout 10 thousand years, it turns out (so, about 12k years before present). That\nwas the time where we invented agriculture, and the first more complex societies\nappeared.\nMore about that later, here, I just want to register a paradox, that humanity is\nvery old, a million years since control of fire, but anything even remotely\nresembling our complex societal organization, is comparatively very recent,\nabout 1% of those million years of history. Just why did it took us so long to\nmake such a comparatively simple technological and social progress?\nThis is the sort of paradox that got me interested in this general area.\nOur Collective Past\nBut let’s start at the beginning. To understand human history, it’s useful to\ncast our mental gaze back to the very dawn of humanity. Like Hobbes, you can see\nsomething horrible, the lives that were “solitary, poor, nasty, brutish, and\nshort”. Or, like Rousseau, you can imagine a rather more idyllic state of nature\nwhere humans, before the invention of a society, lived happily and free as\nindividuals, without any of society’s ills. Pick your pannel of the garden of\nearthly delights triptych!\nIt’s a bit hard to say for certain — being perishable, illiterate sacks of\nmeat and bone, the first humans left scant evidence. But what evidence we do\nhave, as well as comparisons with our closest modern relatives, the chimps,\nreveal that both of the above images are fundamentally flawed.\nHumans were never individuals. We hand been living in small “tribes”, bands,\nsince before we became humans. And leaving as a band didn’t mean just saying\nhello to the same folks every day. My understanding is that the capacity for\nindividual choice was almost non-existing. It wasn’t possible to survive alone\nfor long, all actions and decisions were necessarily collective, and everyone\nwas all the time acutely aware about other members of the band, and the\nrelationships between them.\nOne of the trickiest things about the past is that its not like the present.\nSometimes in subtle but profound ways. Individualism is one of those things. My\nunderstanding is that for the vast, vast majority of time, the vast, vast\nmajority of humans had their lives more or less preordained for them. Our modern\nexperience, where we can decide to live elsewhere, to do something else, and\nto pick the people we talk with, is very atypical.\nIt seems that Hobbes had a point about violence thought. There are such things\nas chimp wars, and the early humans also seemed to be a violent bunch, but the\nviolence was collective and coordinated.\nPeopling Of The Earth\nI am very fuzzy on the early evolution of humans. We did have some evolution,\nand, while Homo Sapience is the only human species left, there were long periods\nof different human species and subspecies coexisting. But, again, “species”\nisn’t a physical reality. Assuming there was a last universal common ancestor\n(LUCA), any two\norganisms on this earth can be connected by a path of descent, where neighboring\nrelatives are basically indistinguishable, species-wise.\nAll humans originated in Africa, and there were a couple of waves of migration\nout Africa and into the rest of the world. The last wave was Homo Sapience, it\nstarted comparatively small, but succeeded at displacing all the previous waves,\nand at populating even the most remote corners of the planet. To crudely\noversimplify, all modern people are very close to each other, and the greatest\nvariation and diversity that exists, is in Africa.\nTo add some rough anchoring dates, fire and first tools were 1-2 million years\nago. The so called anatomically modern humans are more recent, about 300k years\nago. And by about 50k years ago, they re-populated the planet, and became the\nonly humans left.\nThere’s also a concept of behavioral modernity, associated with figurative art\nand the like, but my reading is that it’s a pretty confused thing, partially\nbecause its just hard to observe behavior before people learned to draw it on\nthe ceramic pots, and partially because the concept itself is even fuzzier than\nanatomical modernity, and that we’ve been slowly marching forward for a long\ntime, since before Homo Sapience.\nIt would certainly be helpful to know when, exactly, the first grammatical\nlanguage appeared, but, alas, we can only speculate how that could have\nhappened:\nSo far, we covered a million years of human history. And a lot happened during\nthis timespan, including continuing speciation! But I think the basic human\ncondition during this period was relatively stable. We lived as small, roving\nbands of hunter-gatherers. This was collective life, where individual was\nboxed in by the surrounding society. The life must have been relatively\negalitarian in material conditions for the simple reason that it was hard to\naccumulate possessions on the go. Socially, I think a lot depended on personal\ncharisma. Given how utterly an individual depended on the collective, there\ncould be a chasm between being one of the cool kids, or being on the receiving\nend of bulling. One fun hypothesis postulates that our intelligence evolved\nfirst and foremost in the self-play of social competition, and its application\nto modeling the physics of outside world was an unexpected side effect.\nAnd then, something truly monumental happened, 12 thousand years ago. Industrial\nRevolution looms large in our minds as a break with the past, but, as I think\nnow, it is merely a delayed consequence of the Neolithic Revolution.\nThe Neolithic Revolution\nSo, we’ve been happily gathering and huntering for the past couple of million\nyears. And then, 1% of that timespan ago, we invented agriculture, sendentism,\nand states. THIS IS A GIANT MYSTERY, as far as I am concerned. Or even two.\nYou see, this happened long after the humanity spread across the glob, and it\nhappened in several different places, approximately at the same time:\nIt took us soooooo long to figure the agriculture out, and then we figured it\nout seven times in a row independently. WAT!?\nTo be fair, this particular part of mystery is perhaps explained by the climate,\nand the end of the Ice Age. But this is a useful point to build a mental model\nof how changes in human condition happen at all.\nIn particular, it’s worth distinguishing “pristine” and “competitive” events.\nAnything gets invented for the first time somewhere. But then, if the idea is\n“good”, it tends to “spread”.\nAn evolutionary metaphor is ready at hand! In general, it’s worth being careful\nwith calling a process “evolutionary” — a biological evolution is a complex\nconfluence of several mechanisms. Evolution encompasses all of:\nIf competition happens in a context where actors have capacity to make decisions\nand intentionally steer the future, that’s not evolution, that’s something else!\nIf an actor (like a human society) transforms itself, instead of leaving\noffspring and dying, that’s not evolution either!\nStill, there is a lot of competitiveness in human affairs, historically\nspeaking. As an example we have already seen, both Neanderthals and modern\nhumans were successful at migrating out of Africa, at different points in time,\nbut only modern humans stuck around!\nComing back to the invention of “agriculture”, both “pristine” and “competitive”\naspects play a role. I think we are fairly certain that agriculture was invented\nmultiple times, or more precisely, one time, but in multiple places. The\nplants we domesticated were different, we didn’t just bring wheat from\nMesopotamia to Mesoamerica (well, we did end up doing that, more than 10 000\nyears later).\nAt the same time, “agriculture” was sticky — once invented, it stuck around,\nand began to shape human communities around the original center of invention.\nBut why scare quotes, why “agriculture”?\nThe First “Agricultural” Revolution\nBecause what actually happened during Neolithic Revolution is another WAT.\nOriginally, I have a naive picture of progress in my head: life was really bad\nbefore the invention of agriculture. Then it was less bad, but still bad, until\nthe Industrial Revolution. Then comes me.\nThe thing is, if we are to condense Neolithic Revolution to one image, it has to\nbe one of an utter catastrophe. Life became measurably worse after the\ninvention of agriculture. It’s like, the wheat domesticated us and caged us so\nthat we help it spread! WAT?\nWhat started 12k years ago was a complex dynamics of multiple mutually\nreinforcing contemporaneous processes, and its worth to get into specifics.\nFirst, of course, agriculture. We learned not to go out into the wilderness to\ncollect animals and plants for succor, but to domesticate the wilderness and\nbring it in, into the humanly constructed world.\nThis feed into sedentism — living in a single place, instead of moving around.\nThis was a major unlock, as it allowed investment into durables. Previously, you\nwere restricted by what you can carry. Now, you could build a shed for tools you\nonly need once in a while.\nNot only human settlements became permanent, they grew larger. Agriculture was\nsupporting much higher population densities.\nAnd we got inequality! One of the tell tale signs that agricultural revolution\nhappened are differentiated burials — we see few folks buried with rich grave\ngoods, and lots of poor schmucks with nothing. Sometimes, poor schmucks are\ngrave goods.\nIn general, we see first states — territorial human communities that act in\nsomewhat coordinated manner, that are larger than the limit of direct\ncommunication between each two members and that have non-egalitarian\nhierarchical structure.\nOne thing that a state can do is extracting and coordinating surplus labor. We\nsee an application of that collective labor in the first giant stone monuments,\nmegaliths, like Göbekli Tepe:\nTo build something like that, we need to work together, and we need to live in\nthe same place, potentially over generations!\nAnd yet. If we look at biological markers, just how tall people were, how well\nfed, how healthy, we clearly see we were much better off, as individuals, before\nthe adoption of agriculture. Dark, satanic ears of progress:\nHow can we explain that? Here, I think it’s worth mentioning another aspect of\nour lives that was profoundly different in the past (the first one, remember,\nwas our modern individualism vs historical norm of wholly subordinating an\nindividual to the community). The difference is risk.\nWe don’t viscerally understand what a crop failure is. In modern world, it is\nmostly a non-issue. We are much better at technologically staving it off in the\nfirst place (irrigation, fertilizers, more productive plant species). We can\neasily trade food, diversifying spatially, and we can efficiently store food,\ndiversifying across time. Even if you are, as a farmer, directly affected, you\ncan reduce your personal risk using such financial instruments as insurance or\nfuture contracts. In pre-industrial world, a crop failure was famine.\nThe big difference between hunter-gatherers and early agriculturists is how\nresilient they are to vagaries of nature. If you are not sedentary, you can just\nmove on if something happens around you. And you have more options in general\n— you are not dependent on just one plant species to provide you with\ncalories. Not only this reduces the risk, it also gives you a more varied and\nbalanced diet.\nIn contrast, if you are a farmer, your fortune is generally tied to just a few\nstaple crops. You also can’t migrate as easily, as that means abandoning most of\nyour material possessions and your farming skills.\nRousseau also had a point about (agricultural) society corrupting human nature!\nWhy can’t you just go back to hunting and gathering? The problem is population\ndensity — normally farming supports much larger number of people per unit of\nland, and the uncultivated bounty of nature just can’t feed them all!\nPopulation density also explains why sedentism spreads, even if migratory\nlifestyle is healthier and more enjoyable — even if farmers are weak and meek,\nthere are enough of them to push non-farmers out.\nAll that being said, I still don’t understand how it could both be true that\nfarmers achieve greater density and worse outcomes. A naive Malthusian model\npredicts that hunter-gatherers also increase population density until they get\ncomparable quality of life? Is there some other bottleneck? Like, farming can\nsupport a larger fraction of children in population? Or you just have to be\nhealthy to survive as a hunter gatherer?\nStationary Bandits\nI want to circle back to the question of social stratification and of observed\ninequality. Why do they appear? Sedentism seems to be the necessary and\nsufficient condition. It is necessary, because, for unequal devision of material\npossessions, there must be possessions. And that’s all you need? Because, as\nlong as someone accumulates a surplus, there’s an option to use force to part\nthe possessor and the possessed.\nThere naturally emerges a division of labor between farming professionals, and\nviolence professionals, between positive sum creation of value, and negative sum\ncoercive redistribution. You can imagine bands of roving bandits, periodically\nraiding sedentary farmer’s communities, which could symbiotically evolve to\nbandits embedding themselves inside the farmer’s community, as a warrior\naristocracy, collecting taxes, and staving off competing gangs.\nThis sort of dynamics launches competition between the states, and between\nstates and non-state people. It is more efficient to tax than to plunder,\nbecause you can tax every year. And there are incentives to increase the tax\nbase, which can only be checked by an equally powerful state on the other side.\nSo, there’s a transition from randomness driven evolution and selection, to\nintentional competition.\nInterestingly, we can observe this sort of dynamics playing out in historic\ntimes, on the steppe boundary between nomadic pastoralist and sedentary farmers.\nThe steppe and the horse turn the population density dynamics on its head.\nAlthough nomads are not dense, they are mobile, and can quickly concentrate or\ndisperse. So, they successfully resist the pressure of sedentism (until the age\nof gun powder) or even successfully invade agricultural states, becoming the new\nwarrior aristocracy.\nA Typical Human Life\nAt this point we can sketch, in broadest strokes, the life after Neolithic\nRevolution. It is a life of a farmer, because most people were farmers. They\nhad to be farmers, because agricultural productivity was low, and a lot of\ntoiling people were needed to support anyone not directly preoccupied with\ngrowing food.\nThis was life in a village, and it was tightly bound to, and by, the surrounding\ncommunity. Although personal choice was limited, collective risks were high. You\nwere at the mercy of the weather, and each year could be bountiful, or could\nlead to famine. Even in bountiful years, you could expect most of the surplus to\nbe taken by your local aristocrat.\nWorth noting that this was the experience of most people who have ever lived\non this earth. Although agricultural evolution is very recent, it made human\npopulation explode, so most people who ever lived, lived during this tiny 1%\nslice of time. And, until XX century, overwhelming majority of them were\nfarmers:\nWe had another population explosion in 20th century, together with urbanization\nexplosion, so the typical human experience could be changing soon!\nWhile we are at it, a note about life expectancy. In general, it’s a hard task\nto compare quality of living across very different material condition. Life\nexpectancy, as a single number, stands out as a seemingly robust way to measure\nthe differences in broad strokes.\nHowever, it is a very confusing statistic when applied to pre-industrial\nsocieties. I used to think that “life expectancy” means “how old are you\nexpected to be at the time of death”, so life expectancy of 25 years for early\nagricultural societies sounded horrible — it sucks to die when you are only\n20-something!\nBut the reason for such a low life expectancy wasn’t that people withered away\nquickly after reaching maturity. It was the horrendous child mortality. A\ntypical human had 50% chance to die before they were 5 years old. But, if they\nsurvived early childhood, they were likely to live into their fifties. This\nmathematically adds up to life expectancy of 25 years, but that just means that\nlinearity is a wrong model of reality in this case. A dead infant and and a\nfifty-year-old are not equivalent in any physical sense to two\ntwenty-five-year-olds! When talking about pre-industrial societies, child\nmortality describes reality better than life expectancy.\nAges Of Humanity\nWe need to talk about another danger of “averaging”. I think the above statement\nthat a typical, “modal” life of a human is that of a farmer is a correct and\nuseful one. But “typical” does not imply “universal”. It is important to realize\nthat History unfolds both chronologically and geographically, that historical\ntime is, until modernity, invariably bound to a particular place.\nA naive (= high school me) understanding sees history as a progress of humanity\nacross tech tree — we unlock fire, language, stone tools, iron tools, wheat,\netc. But there’s no such thing as “humanity” in a world without modern\ncommunication and transportation technologies. While there is a diffusion of\nhuman experience, it is very slow, and checked by geography.\nThe key fact here is that terms like Stone Age, Bronze Age, and Iron Age do not\nname a period in time. Rather, each place had its distinct succession of\nmaterial cultures. Iron Age didn’t happen at the same everywhere! Understood as\na specific pack of technologies, it isn’t even applicable everywhere!\nThis is again interplay between “pristine” and “competitive” mechanisms. A new\ntechnology or a pattern of social organization, if sticky, tends to spread\naround, but it also tends to stop eventually. As a result, until 20th century,\nhumanity as a whole was an amalgamation of all the different ways of life we\nhave discovered, even if some patterns were much more dominant, in terms of\ncommanded area and population. As a specific fact, we have captured Stone Age\nwarfare on camera!\nPerhaps it is time to be more specific about the word “history”. So far, I was\nusing it in the coloquial sense, to mean the past, as in, “the history of the\nuniverse”. But there’s a more technical definition as well, “recorded stories\nabout the past”. History starts with writing, and before that, we have\npre-history. In other words, we have to rely on archeology to study pre-history,\nbut for historical times, we can just read what people thought about the world\naround them!\nUp to this point, we have been covering human pre-history, and we are almost\nready to jump to the historic period, but, first we need to talk about money,\ntransportation, and trade.\nMoney\nThe bigest qualitative thing unlocked by Neolithic Revolution was greater\nspecialization. Although most people were farmers, sedentism allowed greater\naccumulation of tools, and tool making expertise. To make specialization work,\nyou need some mechanism of exchange of fruits of expertise.\nOnce again, there’s a big difference between a default story you might have in\nyour head if you are not specifically paying attention, and what actually\nhappened. The story is about barter: a farmer has grain, and needs shoes. A\ncobbler has shoes, but needs leather. A hunter provides leather, but needs\ngrain. Barter requires a three-way trade, but it’s obvious to everyone that this\nis inefficient, so one precious, lightweight commodity like cowry shells or\nprecious metal starts to play the role of common medium of exchange, money.\nAs far as I understand, this is not at all how this played out. Note that the\nfarmer, the cobbler, and the hunter all live in the same village. And their\nchildren will live there! They don’t need money for exchange, because everyone\ncan just remember everyone else’s social obligations. These obligations carry\nover generations, so there’s also insurance against a (substantial) risk of\nanyone becoming incapacitated.\nThis is commonly described as a “gift economy”, but I am not sure if “gift” is\nthe right word to describe what I think was more like communal accounting, which\npresumably harsh punishments for non-compliance. Remember, you absolutely rely\non the community around you for survival, while the community as a whole can\nrecover from a loss of a few members. Again, I would guess that soft skills\nplayed a major role at knitting the social fabric around you, when exit wasn’t\nan option!\nAnother problem with the barter story is that it focuses on “what”, but often,\nthe most valuable exchange is about “when”. Exchanging wheat for shoes is nice,\nbut, in the risky pre-industrial world, what really is valuable is to exchange\nthis year’s wheat when your field is struck by blight, for wheat next year,\nwhen some misfortune befalls your neighbor. Credit is crucial, and barter\ndoesn’t solve the credit problem at all. Again, note how, because people are not\nindividuals, but rather members of their families, institute of credit and\ninter-generational transfer can work even in the absence of formal records.\nWhat is then the role of money? Something like money appears when we need to\nsolve the problem of trust. Imagine a traveling merchant showing up in your\nvillage. This the first and the last time you see this guy. Which is maybe\nfine: in this risky world, you can’t be sure when you see someone for the last\ntime. But, what’s much, much worse, is that he hasn’t any relatives at all in\nyour village to carry the reciprocal gift burden. In this situation, if you want\nto trade, you really need something to execute the trade momentarily, removing\nthe trust over time problem.\nAnd herein lie the origins of writing. Our first written records are not records\nof words, but rather records of things, symbolic depictions of bushels of barley\nand the like:\nIt’s not exactly clear to me how it worked, but you can imagine something like\nthis. There’s central location, a temple, than can store grain. If you have a\nsurplus of grain this year, you can deposit your grain there. In exchange, a\ntemple official gives you a clay tablet impressed with symbolic depiction of\nwhat you’ve deposited, and a temple’s seal (so that it is tamper-proof). Maybe\nthe tablet is even broken in two, and the temple keeps its half. Next year, when\nyou have a poor harvest, you can go back to the temple and redeem your table for\nthe grain. A different temple official authenticates your tablet, by comparing\nthe impression with the seal and/or finding the matching half, destroys the\ntablet, and gives you the grain. From your perspective, you moved resources\nthrough time, from the past year to the current one. But, physically, what\nhappened were two transfers of resources through space: from lucky you to some\nunlucky farmer last year, and to unlucky you this year. This is another effect\nobscured by modernity: our financial infrastructure creates a convincing\nillusion that we can easily save stocks of resources, and draw them down later.\nBut most of the economy is made of flows not of stocks, and financial saving is\nmostly about manipulating flows of physical goods at different points in time,\nrather than about physical accumulation.\nOf course, the above sketch is as naive as the barter one before it. Clearly, in\nan agricultural economy everyone tends to be lucky or unlucky at the same time,\nso something else must be going on. I don’t have a clear, holistic understanding\nof how pre-historic exchanges work. I do think it is pretty clear that exchange\ngreatly increase human capacity, because it allows to specialize, and to smooth\nout the risks. Record keeping facilitates exchange, and, at small scale, social\nmemory works. And, I think, the history of human communities scaling up is to a\nsignificant degree a history of record keeping techniques, with precious-metals\ncurrency being a prominent example.\nTransportation and Trade\nMovements in records-space need to be matched by equivalent and opposed\nmovements in goods-space. You get a tablet, you leave bushels of barley.\nI don’t have an intuitive grasp of the role of long-distance trade in the past.\nArcheological record tells us that trade in prestige goods existed for a long\ntime, based on small but valuable human-made artifacts found very far from their\nplace of plausible origin. It’s unclear just how far a single trading expedition\ncould have ventured, but a chain of trades could span half the populated\nworld.\nFor staples — bulk, heavy goods like grain, the situation is more complex. The\nbinding constraint is transportation. Specifically, moving things on land was\nvery costly. You can imagine a circle whose radius designates the point where\nthe cost of transportation exceeds the values of good themselves. E.g., a point\nwhere a horse would eat all the grain it transports. This radius wasn’t very\nwide!\nIn contrast, and this is massively important, transportation by sea was\nrelatively cheap even in ancient times. Ancient Rome population of one million\n(a mind-boggling number for that time) was fed with the grain grown in Egypt!\nIn modern mind, a railroad and a steam locomotive are the central example of\ntransportation technology, but I think this is unwarranted. Even today, most of\nthe goods move by sea. Waterborne trade is and always was much more important,\nand it have been affecting our world for much longer. Note that ships don’t have\nto cross oceans: rivers, canals, and just coasting always keeping the shore in\ndirect view already confer massive efficiency advantages compared to on-land\ntransport.\nAnother critical transportation technology was grain itself. While ships\nfacilitated movement over long distances, grain allowed movement across time.\nGrain could be effectively stored. There’s an argument that it were specifically\ngrains, and not any other kind of agriculture, that led to creation of first\nstates. Using violence and superior weapons, it was always possible to coerce\nothers, but coercion is not that efficient if there’s no storable surplus to\nextract.\nA Ship’s Voyage\nI find that an often overlooked aspect of dealing with the past are the specific\nindividual-level incentives that made the world work. We tend to intuitively\nunderstand big picture in terms of power and intentions (“and we are told that\nAthens went to war with Sparta”, as an old Russian kid’s song goes), but the\nmechanisms are under-explained. Power is basically magic, you can apply it\ntowards any goal.\nFrom this perspective, I find it incredibly illuminating to think through\nmechanics of a single trade ship voyage. Firstly, a ship is incredibly\nexpensive. Expensive, in a raw, physical sense of requiring a lot of resources.\nWhile money is old, the thorough monetization of the entire economy is a\nmodern phenomenon. One reason for the high cost is direct — with a low\ntechnological base, transforming matter into a shape of a ship needs more time\nand effort! A subtler reason is opportunity cost — producing food is also\ncostlier. One more ship builder means one less person growing food, and you need\nmultiple farmers to produce surplus to feed a single artisan. The same goes for\nthe crew — you can’t grow wheat while you are at sea, so someone else has to\ndo this!\nTherefore, a single person, even a rich one, can’t afford to just go and build a\nmerchant vessel, there’s a necessity to specialize, coordinate, and pool\nresources. Two extra complications are uncertainty and time lags. A voyage takes\nmonths to complete, so, while it is expected to be very profitable, there’s a\nlong stretch of time where the resources are spent, but there is no payoff. And\nthen, the payoff might never arise. The reason why we understand Mediterranean\ntrade relatively well is because there’s an archeological wealth of cargo-laden\nmerchant shipwrecks all over the place!\nTo be clear, overall cost/benefit/risk relation still makes voyages extremely\nprofitable, but aligning everyone’s incentives to make a voyage happen at all\nrequires complex social architecture. My understanding is that, in addition to\namphorae from shipwrecks, we also have a lot of records of complex contracts\nchartering rights and obligations of all the “investors”. Just how exactly to\norganize this sort of collective endeavor is a technology in its own right, that\nneeded to had been discovered!\nA particularly interesting concept here is limited liability. Imagine that I\nwant to equip a ship for a trading voyage. I don’t have enough resources, so I\nborrow some money from you. If the voyage is a success, we both get our profit.\nBut what happens if the ship sinks? It is natural to say that I still owe the\nmoney, and that means I am now at the risk of debt slavery: unlimited liability.\nEven if expected profit from the voyage is positive, the rist of large,\nconcentrated downside prevents it from happening. It takes human ingenuity (and\nsocial development) to come up with a limited liability contract, where only\nresources explicitly invested for the purpose are at risk.\nLong Road To Industrial Revolution\nOur next big stop should be Industrial Revolution, which got going from, say,\n1750s. IR is commonly viewed as a watershed moment of human history, as a\ncomplete break with the past. And I must say, to the frist approximation, that’s\na good way to think about it! But the more I read about it, the more it seems\nthat the actual history here is not as “neat”, that it doesn’t at all compress\nto a single century.\nThat’s why I find it so useful to juxtapose Neolithic and Industrial\nRevolutions. Both were big breaks with the past, in a sense that they profoundly\nchanged a typical human experience, and unrecognizably transformed the physical\nenvironments. Both are surprising in their recency. The last 12k years of\nsedentism after 1m years of control of fire, for Neolithic Revolution. The last\n250 years of industry after 12k years of farming, for Industrial Revolution.\nBut, while NR feels like it was a clear discrete event (Ice Age ends, grains are\ndomesticated, early states appear, never mind thousand-year timespan), IR seems,\nto a large extent, more like an eventual powerful swell of a river, fed by\nthousands of springs along the way. We want to see it as a discrete event, but\nthat is perhaps because we are just bad at reasoning about incrementally\nunfolding processes. In my mind, pandemic “happened” with the start of\nlockdowns, and it takes extra effort to reason that lockdowns were the outcome,\nnot the event itself.\nIn other words, I want to argue that there was quite a bit of development before\nwe got our victorian steam punk!\nStates\nPopping out to the meta level, what makes humanity so powerful is our capacity\nfor coordination. The coordination is curious: we never literally act in\nconcert, outside of orchestras or parade marching. Each of us minds own business\nindependently, but, when those independencies are aggregated, there’s a non-zero\naverage vector, and that mighty force can create mighty things! Large, weakly\ncoordinated groups of people are a major “actor” on the historic scene. For this\nreason, I think it’s basically correct that we view (post-writing) history as a\nhistory of “states”. So let us see the history of the State itself!\nTo understand past states, a good starting point is to unlearn our modern, a\nhistorically atypical, concept of a state. Although in school we learn about a\nvery long history of whatever polity we are part of, that, to a large degree, is\na modern myth. A historical and political continuity from times immemorial makes\nfor a very good story, a foundational myth, but most states are very recent\ncreations. Inventing glorious past is, in fact, a part of state creation\nprocess.\nAnother misconception is created by political maps: those colorful patchworks of\ngeometric forms, a stained glass of borders. In ancient time, state was a much\nmore fuzzy, and much less homogeneous thing. The power and influence of the core\nslowly waned at the frontier areas, and the states could be separated by\nscarcely populated areas without state control.\nThe pre-modern states were much more local, even if the notional polity was\ngigantic: in a world without telegraph and railroad network, few people\ntraveled, few people knew about happenings outside of their village. Even the\nlanguage was not homogeneous and moving just several villagies away could land\nyou among people who don’t understand you.\nCuriously, rulling elites had much more opportunities to travel and to exchange\nletters. Aristocracy was relatively cosmopolitan and formed a more unified\ncommunity. A recurring picture is that of a “net” of aristocracy cast over the\npesant sea: elites speak their own language, they don’t undestand the language\nof people they rule over, and the common people themselves don’t have a common\nlanguage amongst themselves!\nI don’t think there was much social contracting when the first states were\ncreated. It feels much more plausible to me that this was a fundamentally\nviolent affair. But equally, I don’t think that the result was all negative.\nThe thing is, an alternative to not paying taxes to the state is not not\npaying taxes, but either, A), not having anything to pay taxes with or, B),\npaying taxes to all the competing gangs of roving bandits. Succesful state\nsubstitutes threat of greater violence for violence realized. This significantly\nimproves efficiency of trade and specialization: while moving goods over sea is\nefficient in terms of physics, the advantage can be fully offset by piracy, and\nit takes a state to keep maritime routes safe.\nEarly states were personal affairs. The ruller owned everything. A far away\nprovince might have had its own sub-ruller, who owned or “leased” it, who was\npersonally liable to send tribute to the capital, but, in turn, was entitled\nto tax locals as he saw fit. The power was vested with specific people. Compare\nthis with a modern state, where the power belongs to an office, and different\npeople occupy the same office at different points in time.\nA significant part of getting to modernity is the evolution of state from an\nexplicitly private affair of the rullers, to a formal social contract, where a\nstate is a rules-based mechanism for and by its citizens. Corruption is a modern\nconcept — that’s just how the state was supposed to work back in the day!\nHistory of China is, without a doubt, the best specific example of state\ndevelopment, having achieved an essentially modern bureaucratic state much\nearlier than anyone else, and on a grand scale.\nTo Whom The Road Tolls\nTo understand how a state can affect its society, let’s take a quick look at\nroads and taxes.\nRoads are important. Specialization lets humans produce more efficiently,\ntransportation enables specialization, the river and the sea are the key to\nefficient long-distance transportation, but you still have the last mile of\ncountry road when you land at a seaport!\nRoman empire was famed for its roads. Roman roads weren’t rocket science,\ntechnology-wise. Any society can learn to build roads. What made Rome special is\nthat it was large enough, and also organized enough, to both be capable of\nbuilding a system of roads, and to reap the benefits of the system. Roads are\nthe quintessential public good, which require specific, concentrated expenses\nhere and now, but then benefits the entire community for a long time.\nBut public goods being good in theory by itself doesn’t will them into\nexistence! You need the right incentive structure at every level to make it\nhappen. British toll roads and turnpike trusts of 18th century are an\ninteresting case study here. Originally, each parish was responsible for\nmaintaining the roads on its territory. This didn’t work that well for roads\nthat spanned multiple parishes: there was no benefit to a parish from transit\ntraffic, and an ill-maintained road segment in a single parish greatly\ndiminished the benefits of the entire road. The solution was to lease the entire\nroad to a trust, which became responsible for maintenance of the road, but also\ngot to collect the tolls, setting up all of the capability, the resources, and\nthe incentive to care for the road as a whole.\nBut note how complex this structure is! To make something like this possible, a\nstate with mighty sinews is required! Historically, states were much more\nconstrained in what they could do. Take taxes. Today, the two kinds of tax we\nare perhaps most familiar with are an income tax (you put money into the whole\ncommunity’s pot every time you sell your labor) and the value added tax (every\ntime you purchase something). Such a high degree of the visibility of what\nindividuals do was impossible for the states of old. The question wasn’t about\nthe appropriate level of taxation, or about tax efficiency, but about what\nresources could be collected at all.\nOne popular approach was tax farming — rather than collecting the tax\ndirectly, the state could sell the right to collect taxes. This got quick\nrevenue to the treasury, and was obviously lucrative for the tax farmer, who was\nexpected to pocket the difference. But the long-term consequences of this sort\nof arrangement were usually devastating, both directly, as a huge part of tax\nrevenue ended up in private hands, but also, indirectly, as it made the state as\na whole weaker. As a king, you can’t just stop farming out taxes if the tax\nbased is not yours in a meaningful way!\nAnother short-term beneficial long-term harmful approach were tarifs and bridge\ntolls. Bridges and ports were easy to control choke points, but raising the\nrevenue this way suffocated the economy!\nA third interesting system was excise. It’s hard to tax each individual person\nin a kingdom. You don’t even know how many people are there! But everyone drinks\nbeer. And there are much fewer breweries than there are people, breweries are\nstationary, and they work “in bulk”. The accounting burden to tax each\nindividual beer sold is to high, but it is feasible to count the barrels while\nthey are brewing. And the local brewer has enough knowledge to size his\nenteprise to account for local population!\nThere is one broad based tax that is available to modern states, and was also\nwidely used in antiquity. That is seigniorage, or inflation tax. By “printing\nmoney”, the state taxes all currency holders. Before fiat money, the state was\nable to “print money” by debasing its currency. Coinage is an information\nprocessing system. In ancient economies, the unit of account was a quantity of a\nprecious metal. However, transacting directly in bullion (uncoined metals) was\nhard, as weighing (measuring quantity) and assaying (measuring purity) required\ntime, specialized tools and expertise. The idea of coinage is that you do the\nprocedure once, and then just stamp the weight and purity as a “face value”\nonto a piece of metal (the stamp also doubles as an anti-tampering device).\nThus, the cost of measuring metals is amortized across all transactions the coin\nparticipates in, and the weighing is reduced to just counting. But coinage\ninvariably introduces a gap between a face value and each coin’s actual weight.\nThere’s now an element of “a coin is worth what it says because everyone acts as\nif it does”, and rullers historically tried to take advantage of that, by\nkeeping the same face value, but altering the weight or purity, with disastrous\neffects for economic exchange overall.\nOther than the coinage, another way to solve the assaying problem is token\nmoney: instead of stamping the value onto a lump of metal, the value is stamped\nonto an unforgeable token, which can be exchanged for metal by the authority. A\nbig advantage of token money is that you can easily create small denominations.\nThe problem with precious metals is that they are too precious — even a\nsmallest gold coin represents significant wealth. Token money, bank notes, came\nrelatively late to Europe, having been invented in China several centuries\nearlier. You need a strong and stable state to credibly claim token money\nconvertibility, and it was long time coming in Europe!\nImagined Communities\nEven more so than a bundle of economic and military power, a modern state is a\nsocial glue, a symbol binding its citizens together. It might be a bit hard to\nsee, but states are entirely a product of our imagination. Portugal and Spain\nare distinct only so far as all the people think and act as if they exist as\nseparate entities (an obvious nonsense, if you just look at the map).\nThe striking fact is that we simply can’t perceive a nation state in its\nentirety, that’s just too many people. We can only see our immediate\nsurroundings, and any large community must be “imagined”.\nThe perception of being a part of a “large” state is modern. Earlier, you were\npart of your village, and you had ties to your direct landowner, but there\nwasn’t a meaningful world outside of where you could get on foot. Languages were\nmuch more local. An influential argument is that printing gave birth to modern\nperceived state. Printing had a major centralizing force, as it elevated one\nregion’s dialect above all others. You can say that a modern political map of\nnation states in Europe is a Voroni diagram of major printing centers.\nThat being said, while “universal” state, where all the citizens agree that they\nare on the same “team”, is modern, other kinds of essentially imagined\ncommunities are much older. Consider Catholic Church. Καθολικός is a greek word\nmeaning “universal”, and the idea was exactly that, that there’s a community\nthat spans an entire world, across imperial borders. That is also why it is\nOrange Catholic Bible in Dune!\nAnother important historic example of an imagined community is a segmentary\nlineage. How would you define what a “tribe” is (or, more usefully, who is not\nin the tribe)? A recurring pattern of social organization of pre-state societies\nis a segmentary lineage. An inconvenient biological reality is that we each have\ntwo parents, but we can arbitrary decide to ignore one of them, and say that\npatrilineal or matrilineal descent is what matters. Then, we get nice tree of\ndescent. And we can define a tribe as all the descendants of a specific ancient\nancestor. Another inconvenience there is that usually you want to marry out of\nthe tribe, but that can be easily fixed by deciding that marriage “re-parents”\nyou to a different ancestor.\nA cool feature of this way of conceptualizing in and out group is that it is\nflexibly telescopic. You rivals are the “next door” tribe with their own\nseparate ancestor. But when strangers from the other side of the island invade,\nyour two tribes can realize that their respective ancestors were brothers, and\ntheir father is your current common ancestor, so it makes sense to unite to\nrepel the invaders.\nI find this fascinating: that, although we evolved to live in small face-to-face\ncommunities where everyone knows everyone else, we find it effortless to imagine\nourselves parts of much larger groupings of people. If anything, it takes effort\nto notice that “larger grouping” exists mostly in the heads of its members!\nThat being said, maintaining an imagined community across generations requires\ncontinuity in the material culture. Here, there’s a fascinating episode of the\nlate bronze age collapse, and an even more fascinating absense of a similar\nsort of collapse since.\nYou probably have some picture of “Ancient Greece” in your head, right? Euclid,\nPlato, Homer, Achiles, Minotaur, those folks. A fascinating fact is that there\nwasn’t just one “Ancient Greece”. There was one crop of complex mediteranean\nsocieties, with their art, writing, and coinage systems. Then, there was the\n“collapse”, where these civilizations were destroyed to the point that people\nforgot how to write, and where only oral knowledge was preserved. And then\ncivilization sprung up again.\nConsider the Iliad, an epic poem by Homer. Although it was composed in ancient\nGreece, at the time of its composition it was already a poem about distant\npast. About three centuries (and one bronze age collapse) separate the date of\ncomposition of Iliad and the siege of Troy it describes. Both facts are\nstriking: that we don’t have contemporary poems about the siege, despite the\nfact that people could already write, and that we can in fact still read\nHomer, thousands years later.\nThe so-called “Fall of Rome” was nothing in comparison. You are reading these\nlines in latin script! The minuscule letters are medieval invention though,\nRomans used CAPS LOCK for all of their inscriptions because sentence case hadn’t\nbeen invented yet!\nThe time, when in China and in Mediterranean, we stopped forgetting writing,\nand created an almost lossless continuity an accumulation of knowledge, was\nanother major unlock of the humanity.\nTechnology\nFinally! Inventions, what really changes the material conditions of our lives.\nIt is the technological difference that ultimately creates diverging every day\nexperiences in the course of human history. But, as with everything else, the\nhistory of technology isn’t simple. There’s much more to it than a mere act of\nknowing something.\nWe can decompose a useful “everyday” invention into at least three components.\nScience, knowledge of the principles and ability to explain why a particular\ngadget works. Technology, a specific schema for constructing a device that\nuses scientific principles for a useful purpose. Science explains how any\nposible contraption functions, technology discovers the useful subset. And, for\nthe lack of a better word, business organizes a production chain to\nmanufacture multiple copies of the gadget, making it practically available to\npeople at reasonable cost.\nMy feeling is that, historically, more often then not, the casual chain run in\nthe “opposite” direction — a business need drives technological innovation,\nand science is employed post factum, to explain a mysterious gadget.\nBook printing (1450-ish in Europe) is an interesting example. It’s not clear\nwhat exactly is the science there: material science can explain paper, and\nchemistry can explain ink, but, clearly, understanding of principles of printing\ncame much later. Technology of paper is tricky, it was invented in China, and\nbrought to Europe via Islamic world. The idea of printing, and of movable type,\nfeels relatively straightforward, based on all the food stains on my clothes.\nYou might have guessed it, movable type was also invented in China. Unlike\npaper, it was probably re-invented by Gutenberg, but he might have had the\nknowledge of the principle from China. And then, the business side is\nfascinating! Quoting Wikipedia, before starting the printing business,\nAround 1439, Gutenberg was involved in a financial misadventure making\npolished metal mirrors (which were believed to capture holy light from\nreligious relics) for sale to pilgrims to Aachen: in 1439 the city was\nplanning to exhibit its collection of relics from Emperor Charlemagne but the\nevent was delayed by one year due to a severe flood and the capital already\nspent could not be repaid.\nAnd the first press itself was financed by a business loan! My understanding is\nthat a lot of this sort of hustling is needed to get a new technology off the\nground. Once technology exists in a commercial setting, the incentives to copy\nthe business are pretty clear and many try, and some succede. But it takes\ngenius, luck, and irrational conviction, to getting to a commercial setting for\nthe first time.\nFirearms are another example of the importance of non-technological factors for\ntechnology to affect history. Invented in China, firearms were adapted by the\nIslamic world, unevenly. The established Mamluks considered guns use to be not\nprestigious. Ottomans, on the other hand, harbored no such qualms, and brought\nMamluk Sultanate to its end.\nA third interesting case to keep in mind is the Age of Discovery:\nNote how clustered these events are: everything happened within mere 30 years,\nand everything happened in Portugal and Spain. At the same time, it wasn’t just\none guy sailing everywhere! Underlying the expeditions was technological\nprogress in seafaring, in particular, an invention of a caravel, a ship that\ncombined a hull from Atlantic Europe with triangular sail from Mediterranean,\nwhose killer feature was tacking, the ability to go at an angle against the\nwind.\nAge of discovery was a monumental demonstration that mastery of nature is\npossible, that new knowledge can be created, and put to practical purposes,\nprecipitating subsequent scientific revolution. I think it was also not\ninconsequential that discovery was cool. We got an entire architectural style,\nmanueline, based on incorporating seafaring motifs:\nDo you see those stone ropes? Do you realize how cool is that? That something as\nmundane and down to earth as a rope was considered so cool, as to be\nworthwhile to immortalize in stone as an architectural element? Here’s another\none:\nThat’s a flag of Portugal, but note that golden circular spirally thing. That’s\nan armillary sphere, an ancient navigational device. Although the flag is\nmodern, it became cool to put that sphere on the flags and coats of arms during\nthe Age of Discovery! Its not only piety, richness or military valor that were\nclassy, knowing things also was worthy of a brag!\nBut it is not given that this sort of exploration is considered cool. The\nhistory of sea trade in China is a case in point. Of course, Chinese invented\nthe armillary sphere and the maritime compass, and, in general, did a fair\namount of seafaring. But then, at some point, maritime trade was outlawed in\nChina? Dutch made a lot of money through carrying trade, exchanging silk and\nsilver between Japan and China, simply because direct trade was banned.\nI find two aspects about development of technology particularly interesting.\nFirst, although the old world was unimaginably local, technology was always\nglobal. Just to throw in 1 more example, the Indian numerals are another\nabsolutely foundational technology that traveled far, and enabled traveling\nfarther.\nSecond, although the spotlight is on the 18th and 19th centuries, on the\nIndustrial Revolution, there was a lot of technological progress since\nclassical antiquity. Again, crossings of the Atlantic and the Pacific are\nevidence of massive technological progress, well before IR.\nThe Industrial Revolution\nSo what was industrial revolution? It’s eventual material and social effects are\nobvious enough (consider how you are reading this text), but what exactly\nhappened? It was, clearly, not simply a matter of just any technological\nprogress: we never stopped inventing new things. Consider how a windmill, an\niconic symbol of the bygone world, was unknown to Romans, it was a\npre-industrial, post-classical invention!\nAnother definition of Industrial Revolution focuses narrowly on energy, on coal\nand the steam engine as keystone technologies that, for the first time,\naugmented human and animal muscle. I think there’s a lot to this view, which\nexplains the magnitude of the eventual impact of IR, but I wouldn’t equate IR\nwith coal. To a large degree, IR is a history of textile industry, and the\nflying shuttle (1733)\nis as much a part of the story as the steam engine (1776). Harnessing coal power\nand mechanization were two concurrent, confluent histories.\nInstead, I find the following observations helpful to define IR.\nFirst, mechanically, it was the first time where the living standards and the\npopulation began a secular increase, in lockstep. Neither the population, nor\nthe living standards were stable before IR, but sustained, simultaneous increase\nin both is a new, clear trend that started in XVIII century. On the diagram\nbelow, you can see a plot of England’s per capita GDP and total population over\nthe years. Be sure to click the “play” button bellow, otherwise, it won’t make\nmuch sense:\n\n\nThe macro story you see there is population growth at approximately constant per\ncapita GDP until 1350-ish. Then, the Black Death, a drastic fall in population\ncoupled with slight improvements to living standards. Then, population recovered\nby 1620-ish to pre-plague levels, while keeping higher standard of living. Then,\nwe have an extremely curious century, when the living standards improved while\nthe population was stable, Industrious Revolution. And then the rocket\nbasically shoots of into the sky, with both GDP per capita and population\nincreasing rapidly (and the total GDP growing even faster, as the product of the\ntwo).\nI am intentionally somewhat loose here using GDP per capita and living standards\ninterchangeably. I must say I find it silly to measure 13th century using £ from\n2013, I don’t understand how are we arriving at a number here, I don’t\nunderstand what the number means, and I assume that, whatever the definition,\nthe error bars are substantial. That being said, I am fairly confident that\nrelative change in the number correlates well enough with what we actually\ncare about (e.g., how well-fed people were), and that all the various kinds of\nevidence we see historically or archeologically tell us basically the same\nstory.\nSecond, while I don’t think we can attribute IR to any single invention, like\na steam engine, I think it is essentially correct to define IR as a sustained,\nbroad stream of inventions. First order, each invention directly improved\nproductivity and living standards, but also feed into subsequent inventions.\nIt wasn’t just the flying shuttle, but flying shuttle, and spinning jenny, and\nwater frame, and spinning mule, power loom, cotton gin, Jacquard loom… What’s\nnew here isn’t each individual invention, but the overarching inventing\nprocess.\nComparison with the Age of Discovery is instructive. While Portugal and Spain\ndid have a localized cluster of discoveries, these discoveries weren’t\ncontagious, they petered out, and, if anything, the economic development of\nIberian countries was arrested after they acquired overseas colonies. In\ncontrast, in Britain invention was viral, and jumped over across different\nsectors of economy.\nIR is an invention of inventing as an intentional human pursuit, as opposed to a\nchance discovery. Scientific revolution played a big role in this, not so much\nby specific theories, but by equipping entrepreneurs with scientific method. The\nprocess of experiment, observation, hypothesis, prediction and subsequent\nexperiments can successfully drive not only unlocking mysteries of the universe,\nbut also more pedestrian creation of useful gadgets.\nThird, IR was extremely fast, exponential growth in a narrow slice of economy.\nOnly a few sectors were industrialized at first (textile production in\nparticular), so the impact on the overall economy was limited. By the time we\nsee the impact on GDP per capita, the IR had already happened.\nHow was life during IR? I think it’s crystal clear that the eventual difference\nin the standard of living between now and pre-industrial world is massive. The\nright word here is “unimaginable”, I don’t think we can empathize with\nexperiences so remote from ours. But there’s a story of dark satanic mills of\nprogress, that, although eventually IR was beneficial, it temporarily made\nlarge fraction of people destitute.\nThis is not an unreasonable scenario! Again, the preceding Neolithic Revolution\nwas exactly that, a denser, more complex social organization payed for with much\nlower standard of living. But my reading is that the deal with IR was different.\nOn the macro level, IR was happening amidst wars, poor harvests, and population\ngrowth: just maintaining standards of living required a significantly more\nproductive economy, on the per capita basis. On the micro level, IR created a\nnew phenomenon of concentrated urban poverty, which was more visible than the\npervasive dispersed rural poverty. Then, as with any transition period, even\nessentially neutral changes require adaptation (adapting poor relief laws to\nwork in cities, inventing plumbing for sewage, etc). Overal, it seems that\nliving standards on average were getting better before, during and, massively\nand obviously, after the Industrial Revolution, even as there were some\nlocalized pockets of abject misery.\nWhy Britain?\nExplaining the timing and geography of IR is the central puzzle of this sort of\nglobal development history. This is difficult, because, while Neolithic\nRevolution and state formation happened in independent, “pristine” manner\nmultiple time, Industrial Revolution was invented once, and then exported\neverywhere. If there’s a consensus, then only that IR was a complex, multicausal\naffair, resisting simple explanations.\nTo start, I want to notice that the French Revolution (1789), and, before that,\nthe United States Declaration of Independence (1776) are events essentially\nconcurrent with the British Industrial Revolution. IR had started earlier, but\nhadn’t yet had much of an effect. And Declaration of Independence was\nmonumental, not because of the role United States were to play in the history,\nbut because it (and, subsequently, the French Revolution) signified a major rift\nin the history of State. Both how think about the state, and how succesful\nstates actually functioned. Representative, liberal state in the service of its\n(universally defined) citizenry proved itself to be quite a force of history,\nboth externally (illiberal states tend to lose wars to more liberal ones),\ninternally (illiberal states tend to lose to their own citizens), and in the\nbattle for hearts and minds (even authoritarian states are compelled to stage\nfig leaf elections).\nHow lucky we are that these two revolutions happened at the same time! Had\nIberian Age of Discovery not resulted in Dutch disease and economic decay, but\nled to (Catholic) scientific and industrial revolutions, it would have been\nsoo easy for historians to claim industrialization as pre-requisite for\npolitical liberalization.\nConversely, had Glorious Revolution gone wrong, and plunged Britain into a\nhundred-year civil war, so that the steam and textile revolutions got delayed by\na century, starting in Ruhr in 1850’s, it would have been obvious for everyone\nthat we had to have “all men are created equal” to get sustained economic growth\ngoing.\nAs neither of these easy explanations are available, we have to contend with an\nobservation that reality works in curious ways.\nHere’s another one. How come IR didn’t start in China? Again, to recap, paper,\nprinting, paper money, guns and gunpowder, maritime compass, and, to top it off,\nmodern state(!!!) were all invented in China, even if they were “popularized” by\nEuropeans!\nFor that matter, is IR the right question at all? Why wasn’t it China’s Age of\nDiscovery? Just when, and why, Europe “got ahead”? That’s Needleham Puzzle for\nyou!\nIt looks like the proximate cause might have been the Mongols, but I am\nmystified about specifics. Before Gengis Khan, the peninsular known as Europe\nwas, as befits it geographically, peninsular backwater. China was the heart of\nadvanced civilization, and the Islamic world was the Bazar at the crossroads,\nconnecting Eurasia, India, Africa, serving as a center of knowledge. And then,\nsomehow it all inverted? The Chinese decided to ban sea travel. Black Death\nhalved European population, and, as one argument goes, that was a temporary\nreprieve from Malthusian trap, raising per-capita productivity and paving the\nway to IR. But Islamic world was “blessed” in a similar way, why the inversion?\nMy current best guess is that, ultimately, Industrial Revolution was a\nconsequence of Neolithic one. Sedentism allowed to accumulate material capital,\nand, with an addition of writing, cultural capital as well. Once we started\naccumulation, if ever so slowly, on the order of a few percent a century, it was\nonly a question of time until we collected all pre-requisites to unlock the box\nof modern economic growth. I don’t think there’s a single reason why IR\nhappened, rather, a lot of different reasons why it couldn’t had happened\nearlier.\nFor example, I don’t think IR could have happened without a stable, not entirely\npredatory state. To make technology worthwhile, it needs a certain scale, a town\nat least to have enough work for a steam engine. And, to make it possible there\nneeded to be some stability of investment, a realization that, once built, a\nsteam engine can work for years. This sort of scale and stability depended on\nrelatively mature states.\nIt seems clear that a level of technical development was needed to make further\ninventions possible. Basic metallurgy and mechanics needed to be advanced enough\nto go from an inspired schematic drawing to a working gadget. A bicycle is easy\nin principle, but requires a high level of manufacturing precision to be\npractical! A fun one is that the core component of a steam engine is a metal\ncylinder that can withstand high pressure, technology perfected in Europe by\ncenturies of gunpowder warfare.\nThe general level of economic development perhaps also played a role. Even on\nthe eve of Industrial Revolution, Britain was a highly developed nation, with\nless then half (!!!) of people working in agriculture. Clearly you need to be\nable to feed all those people that don’t do “real” work and just futz with funny\ncontraptions.\nScientific revolution, and, most importantly, scientific, experimental method,\nprobably didn’t harm!\nAnd, an often neglected aspect, the “record space” of economy mattered.\nInventions mattered only as far as they enabled businesses, and a risky\ninvestment into physical capital of a fundamentally new business required a\ncorresponding financial infrastructure. Such innovations as not considering\nloans immoral and illegal, limited liability, and joint-stock companies powered\nthe IR we ended up having. Maybe they were just “nice to haves”, but maybe not?\nOne fun theory says that the problem with poverty before IR was the lack of\nmoney. Remember the problem with precious-metal money? That even a small\nquantity of gold or silver represents an impractical amount of wealth for\nday-to-day transactions? It might be the case, that, all the while the gold and\nsilver flow from the new world destroyed “goods-space” side of economies of\nSpain and Portugal, the inflation it caused helped to lubricate “records-space”\nand “goods-space” exchanges in Britain, by making coins less valuable, and\nmaking smaller transactions feasible.\nI also find it a fascinating and believable proposition that ideas and culture\nmattered.\nI don’t put much stock into capital-C Culture, the theory that, e.g., protestant\nvalues have to do anything with economic success. Again, Age of Discovery was\ncatholic, and it was build on knowledge, not on prayers. I think big-C Culture\ntends to rationalize whatever values are prevalent in a given age. Culture is\nsymbolic and adaptable, and, at different times, the same symbols stand for very\ndifferent ideas. I do think that ideas that are “in the air” matter a lot.\nRevolutions aren’t wholly individual affairs. While few specific people make a\ndisproportionate impact, they are always a part of a community. There no lone\ngeniuses, only gangs of geniuses. And, historically, these tended to be mostly\nwell off people. They didn’t have to eke out a living, and, what they chose to\ndo, was to a large degree a question of prestige, a question of a particular\nlifestyle being an acceptable thing to do for people of their stature. Like\nsexual selection is the proximate driver of evolution, so is “coolness” could be\na driver of progress?\nHistorically, the cool and prestigious thing to do was violence. That’s what\nwarrior aristocracy was for! Later, there appeared another prestigious way of\nlife: life of a merchant. That’s how the Netherlands became rich, by exploiting\ngains from trade. And then, at some point, production must have become\nhigh-status enough that practical inventions could be a reasonable hobby for a\ngentlemen.\nWrapping up\nAnd I think that’s mostly it! Of course, a lot was yet to happen in 19th and\n20th centuries, but, in a certain sense, the history has ended with the battle\nof Jena and Stephensone locomotive. We entered an essentially modern world, a\nworld similar to ours, just with less railways milage, and very unlike the\nprofoundly different pre-modern world with no railway at all. The change in\nliving standards between 250 years ago and now, in absolute sense, is bigger\nthan the change between 250 years ago and 12 000 years ago. But the experience\nof visible progress is what defines this last quarter of the milenium. We\nexpect a few percent per year growth, and sound alarm if it sputters, we expect\nto see advancements in fundamental sciences and everyday gadgets. While it is\nincorrect to think that there had been no progress before, the change was much\ntoo slow to perceive, even comparing notes across generations, and the history\nwas viewed as being essentially cyclical, endless repeats of more of the same.\nIt’s only today when we can notice fundamental changes in a single lifetime, and\nwhen we also have much better visibility into the distant past, that we can\nvicerally feel the unmistakable tide of history.\nI want to close this long article by returning back to the beginning, to the\nagricultural revolution, and to take a look two major developments in\nagriculture that happened recently. But first, let’s look at the population. It\nwas slightly less than a billion in 1800, then there was a century of remarkable\ngrowth, with 1.6 billion people by 1900. And then, the population exploded. We\nare at more than 8 billion people now. The growth is fast enough that you don’t\neven need historical data to appreciate it. “Six billion of lonely people”,\ngoes a verse of song I first heard in high school, and which I still listen to,\nbut now also as a reminder of how fast the world of humans have been growing.\nWhat happened in the 20th century to cause this? Is it that a diesel engine is\nso much more efficient than a steam engine? Was it, perhaps, the radio? Or,\nanother major consequence of mastery of the electricity, cheap, safe, and\nnon-polluting indoor light?\nMy current understanding is that it is simpler, almost crude. The basic\nconstraint on the number of people, up until 20th century, was just food. Then\nwe learned to feed many more people and that was perhaps the most impactful\ntechnological change ever.\nA change that is not so attention grabbing: machinery is sexy in a way that\nplants are not. As usual, we are biased to see the shiny, rather than the\nconsequential! So, what happened? There were two key inventions.\nFirst, the Haber-Bosch proces invented in 1909. At the turn of the 20th century,\nthe principal bottleneck for agriculture was fertilizer. This is fascinating:\nthe element that staple crops need to grow is nitrogen. Nitrogen is extremely\nabundant, 70% of air is nitrogen. The problem is that it’s form is not quite\nright: atmospheric N2 is too inert and not usable by plants directly, it needs\nto be converted to, e.g., NH3, amonia, to become reactive and chemically\nuseful.\nThe myth of Tantalus was true all along: we were literally swimming in a\n“natural” resource that unlocks cornucopia of food, and yet were doomed to\nstarve, not knowing how to convert “natural” to useful. The puzzle was solved by\nHaber in principle (as a result of a deliberate research program, not a chance\ndiscovery), and then turned into a scalable industrial process by Bosch. Thanks\nto them, we can now, figuratively, grow bread out of thin air.\nThe second big event was the Green Revolution, a research program carried out in\nMexico in 1950s funded by Ford and Rockfeller foundations. Unlike Haber-Bosch\nprocess, this wasn’t an invention of an entirely new principle, but rather just\nperfection of the technique. It was a program to create better crop species.\nHumans had been engaged in artificial selection for more than ten thousand years\nat that point, but the basic understanding of genetics, the new ability to just\nfly seeds between different climates for planting season, and the money to run\na large experimental progam yielded significantly more productive hybrids, which\ntransformed agriculture across the world in the second half of the 20th century.\nAs the final image, please take a look at the major staple crop yield\nimprovement in the last 25 years. It is remarkable and awe inspiring that,\ndespite tiling this earth for the last 12 000 years, we still managed to squeeze\n30% more grain from the same area of farmland since 2000!\n\n\n\n\n\nReading List\nIf you have made it to the end of this giant blog post, then, first,\ncongratulations, but, second, it feels like you might want to have some more?\n:-)\nIf you read just one more thing, then I highly, highly recommend this article\nabout textiles production in the pre-industrial world. Specifics of how humans\nconstructed their environment are way more interesting than wars and empires:\nhttps://acoup.blog/2021/03/05/collections-clothing-how-did-they-make-it-part-i-high-fiber/\nFor a more academic take on how the past felt,\nPre-Industrial Societies: Anatomy of the Pre-Modern World\nby Patricia Crone is excellent. It explains how the past was different, it\nhighlights the blind spots that experience of modernity creates.\nAs much as blogs and pop-sci books are popular, I think an underrated way to\nlearn about the world are “boring” textbooks. I recommend grabbing a PDF of a\npre-history textbook. We know\ndistant past through the artifacts, a modern illustrated textbook is a treat.\nBy a similar token, I think an Economics 101\ntextbook is very helpful. This might be a bit of a contenteous claim, so let me\nexplain. Economics understandably focuses on the modern free market, and that\ndirectly is not that useful: the past was much more local, much less\nspecialized, and much less monetized. Markets were a much smaller fraction of\nthe world!\nHowever, economics more generally is a science about behavior of independent\nactors under incentives, it is a massive multiplayer game theory, and this kind\nof economic thinking is helpful to spot convenient, but incorrect modes of\nthinking. We as humans are very attached to telling stories, and our stories are\ndriven by protagonists with intentions. It’s significantly easier to understand\nlightning as Zeus being angry, than to understand it as a macro effect of a\ncertain distribution of electrones. It’s way oto easy to fall for the great Man\nof history myth, or, more subtly, for the great State of history. But states\naren’t actors, individuals are. Athens can’t decide to go to war with Sparta,\n“Athens” exist only in people’s imagination! What was the structure that allowed\npolice-wide coordination of people? Why didn’t everyone just pack and leave?\nThat’s why study of economics is helpful, so that, every time you read “and then\nX did Y to achieve Z”, you say internally, “wait, that involved literally\nthousands of people, how the HELL that could have happened on the micro-level?\nWhat were the individual incentives?”.\nI haven’t yet found a satisfactory “economic history of the world” book.\nHowever, it feels like one of the cornerstones is the history of “records\nspace”, the history of credit, contracts, public enterprise and the time machine\nof money. Here, I learned a lot from the\nMoney Changes Everything\nby William Goetzmann.\nOpposite of, complementary to, and underlying the history of markets and money,\nis the history of state. Without a state, the only market that exists is the\nmarket for violence. Here, Francis Fukuyama’s Political\nOrder duology is\nmost satisfactory. For the fascinating question of pristine state formation,\nAgainst the Grain\nby James C. Scott is notable.\nJohn Brewer’s The Sinews of Power\ndocuments a specific example (Britain in 18th century) of how the state grows,\nhow the state capacity appears for the first time.\nImagined Communities is a classic exploring\nour internal mental conception of state.\nFinally, I really enjoyed The Enlightened\nEconomy\nby Joel Mokyr, with its believable culture-driven explanation of Industrial\nRevolution. Though, I am not quite ready to believe it until I get more up to\nspeed on what was and was not happening in China. On this note\nAs Causas Do Atraso Português\nby Nuno Palma is a case study in Industrial Revolution not happening in Portugal, of\nAge of Discovery ending up as a mere efflorescence, and not a start of sustained improvement.\nThe end.",
+      "id": "3eb439b31fc83dc382c215b959cb0d1c541b97a56316c448a3e6fe5457f9eea8",
+      "ref_id": "2",
+      "recommendationScore": 35,
+      "popularityScore": 40,
+      "priority": "low",
+      "comment": "探讨人类历史与文明发展的哲学随笔，非技术干货。",
+      "reason": "文章明确说明与编程无关，属于个人历史兴趣和感悟的记录。",
+      "tags": [
+        "历史",
+        "人类学",
+        "杂谈"
+      ]
+    },
+    {
+      "title": "Google pranksters trick tourists into visiting 'puddle' in Manchester",
+      "link": "https://www.theguardian.com/uk-news/2026/dec/29/google-pranksters-trick-tourists-levenshulme-waterfall-puddle-manchester",
+      "source": "Hacker News",
+      "publishedAt": "2026-12-29T17:35:56.000Z",
+      "summary": "Article URL: https://www.theguardian.com/uk-news/2026/dec/29/google-pranksters-trick-tourists-levenshulme-waterfall-puddle-manchester\nComments URL: https://news.ycombinator.com/item?id=51107022\nPoints: 11\n# Comments: 0",
+      "id": "9bbc5fa0f5ed7714470e2cd96bdb755fdedf68671fbeb4ab6bab04b0bb70b347",
+      "ref_id": "1",
+      "recommendationScore": 30,
+      "popularityScore": 20,
+      "priority": "low",
+      "comment": "一则关于恶作剧将游客引向水坑的趣闻，缺乏科技硬度。",
+      "reason": "属于社会新闻范畴，与科技博客的核心主题关联度低。",
+      "tags": [
+        "趣闻",
+        "社会新闻"
+      ]
+    },
+    {
+      "title": "In the Bunker With Larry David",
+      "link": "https://new.life.com/stories-details/larry-david-golf",
+      "source": "daringfireball.net",
+      "publishedAt": "2026-12-29T00:29:30.000Z",
+      "summary": "Fun piece for Life magazine by Mike Lupica (with good photographs by Brian Karlsson):\nIn the interest of full disclosure, we originally met because of\nthe Seinfeld episode “The Red Dot,” from 1991. The set-up was\nthis: George Costanza — Larry’s alter ego on the show, played by\nJason Alexander — is trying to bluff his way into another job for\nwhich he is wildly unqualified, this one at Pendant Publishing. He\nhas an exchange at a holiday party with his prospective boss, Mr.\nLippman, that goes like this:\nMr. Lippman: “Who do you read?”\nGeorge: “I like Mike Lupica.”\nMr. Lippman: “Mike Lupica?”\nGeorge: “He’s a sportswriter for the Daily News. I find him very\ninsightful.”\nMr. Lippman: “No, no, no. I mean authors.”\n ★",
+      "id": "feb6a4dd80a29a3cd8a15fc26e4a62f7861d35e2b1ff402e80427c6c0f559dfb",
+      "ref_id": "4",
+      "recommendationScore": 20,
+      "popularityScore": 40,
+      "priority": "low",
+      "comment": "关于Larry David的文娱随笔。",
+      "reason": "与科技、AI、编程等核心关注主题完全无关。",
+      "tags": [
+        "文化",
+        "随笔"
       ]
     }
   ]
