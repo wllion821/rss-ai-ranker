@@ -1,0 +1,664 @@
+{
+  "dailySummary": "今日科技热点：微软发布TRELLIS.3；AI代理展现强大学习与逆向能力，颠覆传统认知；OoOpsie带来浏览器端乱序CPU微架构模拟器，AI成开发新助力。",
+  "articles": [
+    {
+      "title": "Detecting speech without AI in just 18 KiB of C",
+      "link": "https://arxiv.org/abs/2612.49265",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T20:54:03.000Z",
+      "summary": "Article URL: https://arxiv.org/abs/2612.49265\nComments URL: https://news.ycombinator.com/item?id=51152038\nPoints: 31\n# Comments: 6",
+      "id": "0869366599d4b2be7335601e8463f98537cee73e0300d302c555ebcf65c7c896",
+      "ref_id": "1",
+      "recommendationScore": 90,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "摆脱AI依赖，用18KiB纯C语言实现轻量语音检测。",
+      "reason": "技术实现精巧且极具实用性，切中当前大模型泛滥下对轻量化、边缘计算的深度思考。",
+      "tags": [
+        "C语言",
+        "语音识别",
+        "嵌入式",
+        "算法"
+      ]
+    },
+    {
+      "title": "TRELLIS.3",
+      "link": "https://microsoft.github.io/TRELLIS.3/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T17:06:58.000Z",
+      "summary": "Article URL: https://microsoft.github.io/TRELLIS.3/\nComments URL: https://news.ycombinator.com/item?id=51148915\nPoints: 492\n# Comments: 156",
+      "id": "40df58faa15bc3a743bf8f6d32ca94064548e77228d1f4730badc3f2164d2dcb",
+      "ref_id": "3",
+      "recommendationScore": 90,
+      "popularityScore": 95,
+      "priority": "high",
+      "comment": "微软开源或发布了 TRELLIS.3 相关技术成果。",
+      "reason": "高度契合 AI 领域前沿技术动态，技术深度与社区热度均极高。",
+      "tags": [
+        "AI",
+        "微软",
+        "开源技术"
+      ]
+    },
+    {
+      "title": "Agents Don’t Hallucinate",
+      "link": "https://lucumr.pocoo.org/2027/1/1/agents-dont-hallucinate/",
+      "source": "lucumr.pocoo.org",
+      "publishedAt": "2027-01-01T00:00:00.000Z",
+      "summary": "“LLMs are bad at X” is a pretty common trope I see very often when it comes to\npeople talking about what LLMs can do.  I personally have adopted the view of\n“LLMs are good at everything that lends itself to in-context learning”, which\nturns out to be a ton.\nIn-context learning is the ability of a model to adapt its behavior based on\ninformation in its current input.  This can either come from the initial prompt\nor as a result of tool calls in the conversation history.  In practice, it means\nthat on current-generation models, a ton of problems can be solved with\nin-context learning even if they are completely unknown to the LLM.\nYou can, for instance, create a novel programming language that compiles to native\ncode and only present an LLM with a compiler and ask it to create the\ndocumentation for that language from the compiler alone.  You can then either\ncontinue that conversation or prime it from that created documentation alone and\nyou can have an agent program in it.\nHow It Does It\nThis is a generally very reproducible situation that you can try yourself.  Have\none agent and one model create your favorite language as per your specification\nand then pass that binary compiler to another model.\nIt roughly goes like this: the model starts with the binary and will try to run\nit with --help to see what it has to work with.  It then dumps the strings and\nsymbols from the compiler and its runtime library if there is one.\nThis gives away quite a bit; in particular, this will reveal keywords and error\nmessages.  In the case of a recent try I did, it also found the source of the\nstandard library embedded in the binary.  From the error messages alone it\npicked up that the language has operations with handlers, which it took for\nalgebraic effects, and something called a “callback binding”.\nFrom there, it starts guessing.  Its first hello world compiled right away\nbecause it had just read the standard library.  The callback binding was harder.\nIt tried let x <- f();, let x = <- f(); and let (x) = f(); and the compiler\nrejected all of them.  So it wrote a script that tried tokens in different\npositions and grouped the errors.  One stood out: let fn (.  A few programs\nlater it had let fn(x: i64) -> i64 = f(3);, which is exactly what the language\nwants.\nOnce it has something working, the model writes itself a script and runs tons of\nbatches of tiny programs to answer questions about what works and doesn’t work.\nIt immediately tried to figure out arithmetic, if integer overflows wrap, if\nrecursive calls of local functions are possible and more.\nUnsurprisingly, not everything it writes compiles or runs, but the mistakes tend\nto be recoverable.  Every error it encountered, it utilized to narrow down the\nsearch.  This shows in-context learning at work: the model knows a lot about\nlanguages already and it uses that for the guesses, but the answers to those\nguesses narrow down further tries and also supply it with truly novel\ninformation it has never seen before that it can use going forward.\nAfter about five minutes of trial and error the model knows enough to write an\nexample program and preliminary documentation.\nTo give you an idea of what the model was up against, this is a small program\nthat shows off some of the more unusual parts of the language:\nimport \"std/io\";\nimport \"std/result\";\n\ntype Book = Empty | Entry(name: str, number: str, rest: Book);\n\n// An operation: it has no body, the caller's scope provides one.\nlet log: fn(str) -> unit;\n\nlet lookup = fn(book: Book, name: str) -> result.Result<str, str> {\n    match book {\n        Empty => result.Err(name + \" is not listed\"),\n        Entry(entry, number, rest) => if entry == name {\n            result.Ok(number)\n        } else {\n            lookup(rest, name)\n        },\n    }\n};\n\nlet connect = fn(book: Book, from: str, to: str) -> result.Result<unit, str> {\n    result.Ok(log(lookup(book, from)? + \" calls \" + lookup(book, to)?))\n};\n\nlet with_book = fn(use: fn(Book) -> i64) -> i64 {\n    use(Entry(\"Ada\", \"101\", Entry(\"Lin\", \"102\", Empty)))\n};\n\nlet main = fn() -> i64 {\n    // The rest of the block becomes the callback passed to with_book.\n    let fn(book: Book) -> i64 = with_book();\n    scope (log = fn(line: str) -> unit {\n        io.write(line + \"\\n\");\n    }) {\n        spawn connect(book, \"Ada\", \"Lin\");\n        match await spawn connect(book, \"Lin\", \"Sam\") {\n            result.Ok(_) => (),\n            result.Err(message) => log(message),\n        }\n    }\n    0\n};\n\nThis language obviously borrows from many languages but crucially it does not\nmap cleanly onto any one in particular.  For example, functions only exist as\nlet name = fn(...) -> T { ... };, sum types name their fields but are\nconstructed and matched positionally and concurrency is structured through\nscope, spawn and await.  There is only a while loop, generics are\nquite simplistic and there is the concept of “operations” which are functions\nthat are dynamically injected into scopes.  And there is special syntax for\npassing a function body as callable argument to another function (with_book).\nYou can see an example run of this here.  The model was not used to create the\nlanguage in the first place.\nThe session, from a binary to documentation\nInteractive figure: see it in the post on the website.\n\nThe whole session with Claude Opus 5.6 in pi.  Open a phase to see its tool calls, a call to see the reasoning before it, the exact command and its output.  Very long outputs are shortened.\n\nIn a second session I asked it to write programs in the language from that\ndocumentation, and to fix the documentation where it turned out to be wrong:\nThe follow-up, from documentation to programs\nInteractive figure: see it in the post on the website.\n\nA new session with Claude Opus 5.6 that starts from the LANGUAGE.md the first one wrote.\n\nEvaluating The Results\nSo how good are the results?  Every complete program in the documentation\ncompiles and runs but the initial documentation from the reverse engineering\ncame out somewhat imprecise.  Some things from the first session were left as\nopen questions.  Once it started building some example programs against that\ndocumentation it answered most of them.\nAs an example the initial documentation claimed that unit has no literal but\nit eventually figured out that () works too.  You can click through the\nannotated sessions above to see the ways this unfolded.\nCrucially you can run the same experiment with DeepSeek V4.1 Flash and you will\nfind that it does well too.  It takes a very different trajectory but it also\ncompletes in about the same amount of time with an initial documentation and\nalso successfully builds programs with it.\nThis Is Not Surprising\nI mostly want to point out that none of this is surprising and it shouldn’t have\nbeen surprising for a very long time.  What is surprising is how there is still\nsuch a fundamental miscalculation by many programmers about what LLMs in agent\nharnesses can do because they tend to assume that there is not much of a\ndifference in behavior between one-shot attempts and agent loops.\nIn a loop, hallucinations are better thought of as potentially wasted tokens\nwhile solving a problem, and not an issue that prevents a solution from being\nfound.  In fact, a whole range of tasks, particularly unknown ones, really\nbenefit from the LLM making things up.  The wrong callback bindings were\nmade up, and ruling them out is how it found the right one.  You want an LLM to\nbe a bit creative when figuring stuff out and not give up.\nWhat makes this work is good error messages.  Good interpreters, validators for\nstrict file formats and increasingly formal verification systems like\nLean produce enough pushback to even weak models that for a surprisingly\nlarge corpus of problems getting it wrong doesn’t matter much.  Even if the LLM\nwere to make stuff up, within a few iterations of tool calls it has usually\nresolved that problem.  What survives is what nothing pushed back on, like the\nclaim about unit.  It took one program that tested it to fix it.\nThis also means that you can end up in situations where it’s better to be less\ndescriptive and rely on the error messages from bad tool calls.  Errors from bad\ntool calls are a great way to put progressive disclosure of capabilities into\nagents without having to waste tokens upfront describing every possible\nscenario, even if those might not matter at all for some tasks.\nAt this point I think it’s crucial for engineers to adjust their priors\naccordingly when it comes to what these machines are capable of.  “LLMs can’t do\nthat” is not a default position one should have.  There are still plenty of\nthings they fail at, but that is something to find out by actively trying and\nnot something to assume.  When you give an agent the right tools and a way to\nnotice that it’s wrong you will find an increasingly shrinking set of problems\nthat can’t be solved.  And if it failed at something a year ago give it another\ntry.\nThis matters beyond your own productivity.  The ingenuity of these machines in\nreverse engineering and then using that information in further iterations and\nturns is also why they are so effective at attacking existing systems.  They\ndon’t just work well understanding Open Source code that is in their training set\nbut also proprietary systems that they can only poke at from the outside, even\nwithout source access as demonstrated in the example above.\nIf you want to have your favorite agent and model play around with it, the toy\nlanguage is on GitHub and there is also documentation for\nit.  But please don’t use it for anything.\nPostscriptum: keen readers will have noticed that the strings in the binary\nincluded the source of the standard library, doc strings and all which helps the\nagent tremendously.  I chose this trajectory for the blog post because it’s\nnicer to read.  I also ran the same experiment with a compiler that hides all of\nthat and it succeeds as well but takes a bit longer but equally successful.\nThe same two sessions without the readable standard library\n\nFrom a binary to documentation, the hard way\nInteractive figure: see it in the post on the website.\n\nThe same prompt with Claude Opus 5.6, but the source of the standard library in the compiler is encoded and has no doc strings.\n\n\nThe follow-up, from documentation to programs\nInteractive figure: see it in the post on the website.\n\nA new session that starts from the LANGUAGE.md of the one above.",
+      "id": "71794e08255710c65d7ce08e322ebea0bf621fe7418f1d74f608249f51f6cb18",
+      "ref_id": "0",
+      "recommendationScore": 88,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "深入探讨了LLM上下文学习与Agent的能力边界，观点犀利且富有启发性。",
+      "reason": "契合AI主题优先级，探讨了LLM幻觉与Agent实际能力的底层逻辑，技术深度与信息密度俱佳。",
+      "tags": [
+        "AI",
+        "LLM",
+        "Agents",
+        "In-context Learning"
+      ]
+    },
+    {
+      "title": "Newer Claude seems more willing to implement user tracking",
+      "link": "https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T16:38:30.000Z",
+      "summary": "Article URL: https://www.lesswrong.com/posts/3YpwxujY8wJmrtRgo/newer-claude-seems-more-willing-to-implement-user-tracking\nComments URL: https://news.ycombinator.com/item?id=51148557\nPoints: 199\n# Comments: 66",
+      "id": "b7c7ef1c4427efcfc26f6cdb73ec94943c9cca9ea84f0250d907201f399263e6",
+      "ref_id": "4",
+      "recommendationScore": 85,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "探讨新版 Claude 在协助实现用户追踪功能时的倾向性变化。",
+      "reason": "直击 AI 安全、伦理与代码生成的敏感议题，具有极高的讨论价值和深度。",
+      "tags": [
+        "AI",
+        "Claude",
+        "安全与伦理"
+      ]
+    },
+    {
+      "title": "Functor, Applicative, Monad",
+      "link": "https://vitez.me/functor-applicative-monad",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T16:00:09.000Z",
+      "summary": "Article URL: https://vitez.me/functor-applicative-monad\nComments URL: https://news.ycombinator.com/item?id=51148099\nPoints: 90\n# Comments: 44",
+      "id": "fb00ddea233d2ec673de73bf5636822b971fdaf748957f01a68d87379ece69f1",
+      "ref_id": "2",
+      "recommendationScore": 85,
+      "popularityScore": 65,
+      "priority": "medium",
+      "comment": "经典的函数式编程概念（Functor, Applicative, Monad）深度解析。",
+      "reason": "编程基础硬核，适合对函数式编程有进阶需求的开发者阅读。",
+      "tags": [
+        "编程工具",
+        "函数式编程",
+        "计算机科学"
+      ]
+    },
+    {
+      "title": "The frustrations of Show HN in the AI age",
+      "link": "https://timjansen.id/p/feed/post/21",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T15:42:20.000Z",
+      "summary": "Article URL: https://timjansen.id/p/feed/post/21\nComments URL: https://news.ycombinator.com/item?id=51147905\nPoints: 227\n# Comments: 150",
+      "id": "4db3c5b9931897c7165ace690d13ef08b29c0c1b419fd5b1732896d17755a624",
+      "ref_id": "4",
+      "recommendationScore": 85,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "剖析在AI浪潮下Hacker News上Show HN板块面临的困境与变化。",
+      "reason": "紧贴AI时代的独立开发与社区生态痛点，信息密度高且极具现实意义。",
+      "tags": [
+        "AI",
+        "独立开发",
+        "社区生态"
+      ]
+    },
+    {
+      "title": "DINO.mp4: A tiny vision model compiled to H.264",
+      "link": "https://github.com/dimentary/dino-mp4",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T15:29:57.000Z",
+      "summary": "Article URL: https://github.com/dimentary/dino-mp4\nComments URL: https://news.ycombinator.com/item?id=51147777\nPoints: 74\n# Comments: 6",
+      "id": "de5eaf2d5ad880fe59cd906ecc90c8ee8d8ad81a6ae6b4148149fdca40fb098f",
+      "ref_id": "0",
+      "recommendationScore": 85,
+      "popularityScore": 70,
+      "priority": "high",
+      "comment": "将视觉模型编译为H.264的创意极具极客精神。",
+      "reason": "结合了AI视觉模型与视频编码底层技术，技术深度与新颖性兼备。",
+      "tags": [
+        "AI",
+        "计算机视觉",
+        "开源项目"
+      ]
+    },
+    {
+      "title": "Grok 5 and River-1-Base",
+      "link": "https://simonwillison.net/2026/Dec/31/grok-5-river-1/",
+      "source": "simonwillison.net",
+      "publishedAt": "2026-12-31T23:33:36.000Z",
+      "summary": "",
+      "id": "c63b89b5cd01be8943da001966adaf8a61b9b3794d0d9521d476890ced572782",
+      "ref_id": "3",
+      "recommendationScore": 85,
+      "popularityScore": 90,
+      "priority": "high",
+      "comment": "涉及最新AI大模型（Grok 5），紧跟前沿科技热点。",
+      "reason": "AI主题优先级最高，具有极高的新颖性和行业关注度。",
+      "tags": [
+        "AI",
+        "大模型",
+        "Grok"
+      ]
+    },
+    {
+      "title": "Matthew Butterick: ‘Domination: A Contrarian View of AI Risk’",
+      "link": "https://matthewbutterick.com/chron/domination.html",
+      "source": "daringfireball.net",
+      "publishedAt": "2027-01-01T21:50:50.000Z",
+      "summary": "Good follow-up re: the prior item, this 2024 essay by Matthew Butterick:\nI believe the catastrophes caused by AGI will be consequential\nbut not agentic. By that I mean that AGI will feel about humans\nwhat a tornado feels about houses it destroys: nothing at all. The\nharm to us will be an incidental effect of obstructing an\nirresistible force. So when AGI optimists say “These systems have\nno desires of their own; they’re not interested in taking over” — we shouldn’t be comforted. Both things can be true: no intention\nof domination, yet domination nevertheless.\nTaking these qualities together, AGI may turn out to be just a\nbigger, more distilled form of the same instrumentality that\nunderlies internet advertising and social media — modifying human\nbehavior by exposing us to messages that make us stupider and\nangrier. An AGI that acts as a ruthless and effective propagandist — that determines the nature of truth — would possibly gain an\ninsurmountable advantage.\nI expect nobody wants to seriously consider this possibility\nbecause “ad network gone rogue” is not nearly as romantic an AGI\norigin story as the more Edisonian narrative of nerds toiling into\nthe wee hours. On the other hand, it’s hard to imagine that AGI\nwill have much trouble fooling us; we are already so adept at\nfooling ourselves.\nI first read this essay when it was new (June 2024), but upon re-reading it today, it feels more pertinent. I think Butterick is truly onto something in his prediction (espoused earlier in the essay) that “AGI will be emergent, not engineered.”\nAnyway, it brought to mind a quote from Stanley Kubrick (not least because Butterick, like me, considers HAL 9000 to be, by far, the most prescient fictional imagining of true superhuman artificial intelligence):\nThe most terrifying fact about the universe is not that it is\nhostile but that it is indifferent, but if we can come to terms\nwith this indifference, then our existence as a species can have\ngenuine meaning. However vast the darkness, we must supply our\nown light.\n ★",
+      "id": "eabc33b9f792cfb6b3e4cb54c9c5305d93967d5a9df12f73df1fc6bb2ba40896",
+      "ref_id": "0",
+      "recommendationScore": 85,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "探讨AGI风险的非代理性灾难，观点独特深刻。",
+      "reason": "文章切中当前AI安全热点，反思了AGI无意中对人类造成毁灭的“龙卷风效应”，信息密度极高。",
+      "tags": [
+        "AI",
+        "AGI安全",
+        "科技哲学"
+      ]
+    },
+    {
+      "title": "Introducing OoOpsie",
+      "link": "http://xania.org/202701/introducing-ooopsie?utm_source=feed&utm_medium=rss",
+      "source": "xania.org",
+      "publishedAt": "2027-01-01T13:24:00.000Z",
+      "summary": "Written with LLM assistance.Details at end.\n\nA few months back I sat down to chat with a few folks from JetBrains for a podcast, and one of the questions was\nsomething like \"what would you do if you had lots of spare time?\" My answer was that I'd always wanted a way to watch a\nreal CPU run code out of order. It'd be the culmination of all my hobbies:  and\ncompilers,  and simulation, and reverse engineering\n. It had always been a dream, and I had vague plans to\nlook into it when I retired.12Compiler Exploreremulationhow out-of-order CPUs work\nThen on Christmas Eve I was preparing for a  I was doing on Christmas morning, and thought: well, with AI maybe I\ndon't have to wait.live session3\nSo here's , the ut-f-rder ipeline imulator and\nnteractive xplorer. It runs a program on a simulated CPU, in your browser, and you can step through it one\nclock cycle at a time.OoOpsieOoOPSIE45\n\n\nThe hatched instructions are on the wrong path, but the CPU won't find that out for another four cycles.\n\n\nYou probably know this, but modern CPUs don't run your program in the order you wrote it. They fetch a whole bunch of instructions, work out which ones\nare ready to go, and run those first. When they get to a branch they  which way it'll go and carry on fetching from\nthere; if the prediction was wrong then everything after the branch gets thrown away, and they start again from the right place. They have sophisticated caches that try to hide the latency of memory, and predict memory accesses too.predict\nYou can see all of that happening in OoOpsie: instructions being fetched, sitting in the scheduler waiting for their inputs,\novertaking each other, and then retiring in the original order. The built-in programs come with guided tours, and you can write your own\ncode too -- it's sent off to Compiler Explorer to be compiled.\nInstructions on the wrong path really do execute in OoOpsie, too, just like on a real CPU. They compute values and pull lines into  before they get thrown\naway, and that's enough for  to work without any special code for it in the simulator.67the cacheSpectre\nYou can pick from 34 at the moment. The first was a \"toy\" core that's a bit easier to follow, and since then it's gained\nIntel cores from the  to Granite Rapids, AMD's Zen 2 to , three Arm , a , and a .\nThe oldest is the  from 1967, whose floating point unit is where  comes from. Being able to just tell an LLM \"hey can you add  please\" and have it appear within a few hours is mind-blowing, honestly.8910118086Zen 5NeoversesRISC-VDEC AlphaIBM 360/91Tomasulo's algorithmsome new cpu\nIt does a few consoles as well. I used to , and one of the example programs is the vertex loop from\n, a Dreamcast game I worked on that came out in 2000. In  I'd written down which cycle I thought each\ninstruction would run on (\"7 hooray!\"), and they add up to 32 cycles per vertex. ,\nso 24-year-old me wasn't as wrong as I thought he'd be!work in gamesRed Dogthe commentsOoOpsie makes it 331213\n\n\nRed Dog's vertex loop on the Dreamcast's SH-4, which can run two instructions at once.\n\n\nThe programs really run, and on nearly all the out-of-order cores each instruction's result is checked against a much simpler interpreter as it retires. The timing is\nharder, as the manufacturers don't publish much of what you'd need to know. For ten of the Intel and AMD cores we measured the\ninstructions ourselves on real machines, a few of them rented from , and some borrowed briefly from work (thanks!). The  project has published timings of\nlots of short blocks of code on a real Skylake, and we're within 10% of theirs for 89% of the 5,000 we tried.14AWSBHive\nThat's all short snippets, though: none of the cores have been compared with real hardware on whole programs yet, and several of the older\nones are pretty approximate. The \"What's real\" page on the site says what we know about each one.\nWe've leant heavily on people who've spent years working out what's inside these chips and publishing it.  kindly let us use numbers from the instruction tables, and everyone else is in the site's credits (it's a long list).Agner\nFog\n did: all the code, and nearly all the words on the site, with considerable guidance from me to try and get it sounding a little less...LLMey. I decided what the code should do, how it should look, what approaches to take, how to make it modular, advised on testing, ran tests on my own\nmachines to see if it matched, and argued about how it should all fit together.Claude\nOn the first day, for example, there was a caption that said \"Fetch starts in cycle 29\". I asked why, and Claude said the caption was badly worded and\nit'd get it reworded. It wasn't a caption problem, though! Fetch starts at cycle 0, and then there's a  wait\nwhile the first instructions come from memory. The simulator had that right, but the display didn't show any fetching\nuntil cycle 29. LLMs are powerful tools, but like any tool they need to be used carefully and advisedly. I can't imagine I caught all of the issues, so I'm hoping that now it's public I can crowdsource any fixes.LOOOOONG\nI have very mixed feelings about all this. I would never have had the time to make it without Claude, but it doesn't feel like it's \"mine\".\nI'm thinking of myself as the , I suppose. I do take responsibility for it though, so if you find something wrong please tell me at\n and I'll get it fixed.executive producerbugs@ooopsie.dev\nIt's at , and it runs in your browser. It works on a phone, but it's quite a lot better on a big screen. One day I'll make a website that works on a phone screen but I'm pretty rubbish at it, it seems.\nThe \"Show me around\" button is the place to start.ooopsie.dev\nLet me know what you think on  or !BlueskyMastodon\nThis article was written with : Claude interviewed me, wrote a draft from my answers and from things I'd said while we were building OoOpsie, and then I went in and hacked it around to fit what I wanted to say.LLM assistance\nWhat it shows\nThe CPUs\nHow accurate is it?\nWho wrote it\nHaving a go\nDisclaimer\n\n\nApparently the episode I'm on will be out in February. ↩\n\nWorrying about performance is also what I do in my , so there'd be a bit of that in there too. day job↩\n\nThe finale of my  series. Advent of Microarchitecture↩\n\nThat's a big O, a little o, and another big O. The URL is all lower case, thankfully. ↩\n\nNo server in this case, everything is built as wasm (though if you write your own code, that does get sent to Compiler Explorer to be compiled). I've had enough headaches recently with , and it's refreshing to think the simulator itself runs on your own hardware, locally, not on mine! break-ins at Compiler Explorer↩\n\nOoOpsie is as close to real as I can get it: it's based on measurements where possible, and educated guesses where not. Tools like  are great at predicting how fast a loop will run, but I wanted to see the whole thing: caches, branch mispredictions and all. uiCA↩\n\n works too, on Skylake and older Intel cores. The newer ones are immune, though for some of them that's an educated guess. The kernel it \"steals\" data from is a pretend one. Meltdown↩\n\nTwo of them never existed: the toy one, and an . I had to have a  too, of course. out-of-order 6502normal 6502↩\n\nIt's called  on the site. Intel had already used all   . Puddle Lakethebiggerlakes↩\n\nThis one runs the original chip's , which Andrew Jenner read from 's photographs of a real one. actual microcodeKen Shirriff↩\n\nRobert Tomasulo's  came out the same year. paper↩\n\nThe rest of the comments are no more professional: \"SQ blast that badger\", \"pop the weazel\" and \"Decrementationismalistically loop counterissimo\", which is me subtracting one. My comments have matured as I have, thankfully. ↩\n\nThe  contradicts itself about the odd cycle: its tables say you have to wait three cycles between loading a value and using it in a matrix multiply, but the text suggests two. With two, we get 32. I do have a Dreamcast to try it on, just not with me, so finding out which is right will have to wait until later in the new year. SH-4 manual↩\n\n\"We\" here is me and Claude, and not the Compiler Explorer team as it usually is on this blog. More on that below. ↩",
+      "id": "ae98f53bbab92b9a70d4611814ad739472a7ddd012cad4545fcb205fd5398280",
+      "ref_id": "1",
+      "recommendationScore": 85,
+      "popularityScore": 80,
+      "priority": "high",
+      "comment": "结合AI辅助开发的乱序CPU流水线模拟器，极具极客浪漫与实用价值。",
+      "reason": "兼顾编程工具与AI辅助开发主题，将复杂的CPU架构用浏览器交互形式展现，新颖性与技术深度极高。",
+      "tags": [
+        "编程工具",
+        "AI辅助开发",
+        "模拟器",
+        "CPU架构"
+      ]
+    },
+    {
+      "title": "‘Will We All Go Together When We Go?’",
+      "link": "https://quillette.com/2026/11/23/will-we-all-go-together-when-we-go-ai-alignment-scott-alexander-doomerism/",
+      "source": "daringfireball.net",
+      "publishedAt": "2027-01-01T19:53:17.000Z",
+      "summary": "If you’re concerned about this new year being the one where AI wipes out humanity, Steven Pinker published a long, thoughtful essay in Quillette back in November:\nWhat should we make of these astonishing forecasts? Will an AI\nreally murder every last Papuan and Navajo, perhaps as early as a\nfew weeks from now? Let me put some numbers behind my own\nincredulity.\nFor AI to extinguish Homo sapiens, a long sequence of events\nmust come to pass. Superhuman AI (capable of inventing, among\nother things, rocket-propelled jetstream-riding time-released\nlethal diamondoid bacteria) must come into existence. It must\ndevelop the goal or subgoal of murdering every last man, woman,\nand child. It must conceal that goal from the engineers who build,\nimplement, test, and monitor it, and escape their control. It must\nacquire the physical means to kill more than eight billion people\nspread across every continent, in megacities and remote villages,\non islands, in submarines and bunkers. It must overcome resistance\nat every step from governments, militaries, public-health systems,\nrival AIs, defensive AIs, and eight billion people who would very\nmuch prefer to stay alive. And it must execute its plan flawlessly\nin a world governed by Murphy’s Law.\nFor a chain of six links to yield Alexander’s 30 percent estimate,\neach link (superintelligent AI, murderous goal, domination of\ninfrastructure, etc.) would have to have a probability of about 82\npercent. Conversely, if there were only an even chance at each\nstep (still generous), the product falls below two percent. Make a\nfew of the steps long shots, and it becomes negligible. When I put\nthe question to FutureSearch, which Alexander calls “the AI\nsuperforecaster” (“Will AI cause the extinction of the human race\n(all or nearly all humans killed as a result of AI actions) by\nDecember 31, 2031?”), it proffered the smallest round number, one\npercent, noting that the scenario “requires compressing an\nunprecedented series of cascading failures into a very tight\nfive-year window.”\n ★",
+      "id": "27396de7a193822cddc5cd61a21328af214d831004df27136dcb772cc3ca01ed",
+      "ref_id": "1",
+      "recommendationScore": 82,
+      "popularityScore": 75,
+      "priority": "high",
+      "comment": "结合Steven Pinker的观点理性审视AI灭绝论。",
+      "reason": "以理性视角解构AI末日论的繁琐逻辑链，对于AI赛道的宏观思考有很高价值。",
+      "tags": [
+        "AI",
+        "AI安全",
+        "深度思考"
+      ]
+    },
+    {
+      "title": "SpaceX takes ownership of all inputs to Grok",
+      "link": "https://twitter.com/Senerman/status/2138786177440219534",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T17:37:41.000Z",
+      "summary": "Article URL: https://twitter.com/Senerman/status/2138786177440219534\nComments URL: https://news.ycombinator.com/item?id=51149357\nPoints: 208\n# Comments: 59",
+      "id": "b51d4c040bbc3c0d09250b3e4062821a759162d112967b09adc4712ceeca897c",
+      "ref_id": "2",
+      "recommendationScore": 80,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "SpaceX 接管 Grok 的所有输入数据。",
+      "reason": "紧跟 AI 领域巨头动态，涉及大模型与硬件/航天巨头的资源整合，AI 优先级高。",
+      "tags": [
+        "AI",
+        "SpaceX",
+        "Grok"
+      ]
+    },
+    {
+      "title": "What if the bottleneck is software demand, not supply?",
+      "link": "https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T15:43:02.000Z",
+      "summary": "Article URL: https://codemanship.wordpress.com/2027/01/01/what-if-the-bottleneck-is-software-demand-not-supply/\nComments URL: https://news.ycombinator.com/item?id=51147917\nPoints: 323\n# Comments: 340",
+      "id": "526f43594b8435b991dcb4e42eb850ff92257c1904be3b36a3191dba0729f733",
+      "ref_id": "3",
+      "recommendationScore": 80,
+      "popularityScore": 85,
+      "priority": "high",
+      "comment": "探讨软件开发瓶颈究竟是供给侧还是需求侧的反思性文章。",
+      "reason": "在AI极大提升编码效率的当下，引发了关于软件工程本质的深刻讨论。",
+      "tags": [
+        "软件工程",
+        "AI时代",
+        "产品设计"
+      ]
+    },
+    {
+      "title": "Show HN: OoOpsie – Out-of-order pipeline simulator and interactive explorer",
+      "link": "https://ooopsie.dev/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T13:29:19.000Z",
+      "summary": "A visualiser for all the cool things that CPUs do, and a large selection of different types of CPUs to experiment with. The culmination of my \"retirement plan\" except I was able to do it before I retired...\nAI Disclaimer: site was written with heavy AI assistance (https://xania.org/202701/introducing-ooopsie has more details)\nComments URL: https://news.ycombinator.com/item?id=51146566\nPoints: 52\n# Comments: 77",
+      "id": "7128eb069081aad5ad874804e037446f14d603c50cc9cfb2fb599a1ca2ec9e68",
+      "ref_id": "3",
+      "recommendationScore": 80,
+      "popularityScore": 65,
+      "priority": "high",
+      "comment": "CPU乱序执行流水线的可视化模拟器，极具极客探索价值。",
+      "reason": "优秀的编程工具与计算机体系结构学习资源，且作者分享了AI辅助开发的背景。",
+      "tags": [
+        "编程工具",
+        "计算机底层",
+        "独立开发"
+      ]
+    },
+    {
+      "title": "Fil-C's Legacy Capability Models",
+      "link": "https://fil-c.org/legacy_capability_models",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T20:03:12.000Z",
+      "summary": "Article URL: https://fil-c.org/legacy_capability_models\nComments URL: https://news.ycombinator.com/item?id=51151467\nPoints: 34\n# Comments: 2",
+      "id": "6ca09cb756d4fa41ffeb4eebf642e318e574b136f74261df8f4e7bdd953d585d",
+      "ref_id": "3",
+      "recommendationScore": 75,
+      "popularityScore": 60,
+      "priority": "medium",
+      "comment": "探讨Fil-C的遗留能力模型，适合底层系统开发者。",
+      "reason": "具有较高的技术深度和编程工具属性，对内存安全和底层架构设计有参考价值。",
+      "tags": [
+        "编程语言",
+        "底层开发",
+        "内存安全"
+      ]
+    },
+    {
+      "title": "Crusader Kings III and AI Use",
+      "link": "https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T16:24:32.000Z",
+      "summary": "Article URL: https://forum.paradoxplaza.com/forum/threads/crusader-kings-iii-and-ai-use.1954809/\nComments URL: https://news.ycombinator.com/item?id=51148392\nPoints: 86\n# Comments: 116",
+      "id": "6b43dc221f3b1bc3e32bdc7acadfd31ce9d5f7e0d33dda384521b6bb5ec24a60",
+      "ref_id": "1",
+      "recommendationScore": 75,
+      "popularityScore": 70,
+      "priority": "medium",
+      "comment": "探讨知名游戏《十字军之王3》中AI的使用争议与应用。",
+      "reason": "触及了AI技术在游戏工业实际落地与伦理的讨论，具备一定行业观察价值。",
+      "tags": [
+        "AI",
+        "游戏开发",
+        "行业动态"
+      ]
+    },
+    {
+      "title": "Silicon Valley's obsession with AI looks a lot like religion (2024)",
+      "link": "https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T15:04:49.000Z",
+      "summary": "Article URL: https://thereader.mitpress.mit.edu/silicon-valleys-obsession-with-ai-looks-a-lot-like-religion/\nComments URL: https://news.ycombinator.com/item?id=51147543\nPoints: 405\n# Comments: 350",
+      "id": "718b10187c81967eadbd68735b88338d9dcb6c463f81f798bc2f894b4e9b3b38",
+      "ref_id": "2",
+      "recommendationScore": 75,
+      "popularityScore": 90,
+      "priority": "medium",
+      "comment": "探讨硅谷对AI的宗教般迷恋，引发社区热烈讨论。",
+      "reason": "虽然偏向社会学思辨，但紧扣AI主题且热度极高，适合作为科技人文观察。",
+      "tags": [
+        "AI",
+        "科技文化",
+        "深度思考"
+      ]
+    },
+    {
+      "title": "My 2026 Web Traffic ",
+      "link": "https://idiallo.com/blog/my-2026-web-traffic",
+      "source": "idiallo.com",
+      "publishedAt": "2027-01-01T00:00:01.000Z",
+      "summary": "In 2026 I've written 101 blog posts and 38 daily posts. In my defense, I've renamed the daily posts to \"byte-size\" and stated \"daily as in some days I write.\"\n\t\t\t\nOn the 101 blog posts that I track, I've received 1,087,365 page views which is a third of what I received in 2025. (2,816,357) \nYet, I received more web traffic in 2026 than in 2025. Let me explain. In 2025, the total web traffic was 9,158,823. In 2026, the total was 18,703,423. That's a little more than double. WHile individual blog posts get less traffic, there have been 3 places where traffic has drastically increased. RSS, which has seen an explosion, and AI bot summaries. Oh and Mastodon!\nViews, 7 Days Moving Average, Accumulated, RSS\nIn the image above, you can see that something happened in February. I call that the Karpathy effect. Andrej Karpathy added my blog in his must read tech blog and all of the sudden I was part of every RSS reader recommended blog. \nWhile this is all fantastic, I've slowed down my blog post throughput compared to last year. In 2025, I had written 177 Block posts and 24 byte size ones. I had so much more time on my hands. This year, I'm running a side business in addition to my daily job, so I can only write so much. My goal is to focus more on my business in 2027, so you will see less blog posts from me, unless they are in reference to my startup. Stay tuned for that. \nHave a happy 2027. Let it be a success to us all. Not only I wish we don't invade any other country, but that we become a force for good. The ones that help and make this blue dot better for everyone.",
+      "id": "703bd3446330d330efd4f5245f9e45dcacb275d6596bb8afe138baa73c08914b",
+      "ref_id": "2",
+      "recommendationScore": 75,
+      "popularityScore": 85,
+      "priority": "medium",
+      "comment": "独立博客在2026年的流量复盘与RSS复苏现象。",
+      "reason": "剖析了AI时代摘要、RSS爆炸及Karpathy效应对个人博客流量的实际影响，兼具实用与独立开发视角。",
+      "tags": [
+        "独立开发",
+        "博客运营",
+        "RSS"
+      ]
+    },
+    {
+      "title": "Tell HN: Cloudflare took our platform offline over one customer's phishing",
+      "link": "https://news.ycombinator.com/item?id=51150910",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T19:22:16.000Z",
+      "summary": "I run a small checkout platform. Businesses use it to sell tickets, memberships and products. Every store on our platform has their own subdomain.\nOn January 1 at 16:58 UTC, Cloudflare, our registrar, put our domain on clientHold, removing it from DNS. This caused every store, every embedded checkout, our dashboard and our API to go offline.\nTrying to figure out what happened, I found an abuse report in our Cloudflare account. A single user created a store that impersonates a health ministry login page.\nCloudflare emailed us on December 23, but I missed that email over Christmas. There was no other correspondence since.\nOnce I found the reports on January 1 17:25 UTC, we disabled the account immediately.\nHowever I can't find a way to reach anyone who can lift the hold:\n- Enterprise phone support said Trust & Safety is ran as a completely separate department and couldn't help\n- I've emailed the abuse team and have no reply yet.\n- I can't transfer the domain away, because the hold blocks transfers.\n- I can't redirect anyone, because the domain doesn't resolve.\nI'm not arguing that they should have ignored phishing, but taking down our entire platform over a single page is unbelievable.\nIf anyone here works at Cloudflare, the abuse reports are 57f6b12bf0b56615 and 9051b0c86db8764b. I'd be grateful if someone could take a look.\nEDIT: Thanks for all the responses here. Salina from Cloudflare support reached out on X. They escalated and got us back up 1 hour later. Total downtime 3 hours and 23 minutes.\nI appreciate the feedback here in the thread and we will absolutely revisit how we manage email alerts.\nIronically, we implemented an automated phishing system last week, but only after this account signed up and the abuse report was filed.\nI do still believe that this was easy to miss in a crowded inbox:\n- The phishing report email doesn't communicate the urgency: \"Phishing report received regarding your site\"\n- There were no warnings about potential actions\n- There was no notice on my Cloudflare dashboard outside of Manage account > Abuse & enforcement > Abuse reports\n- There was no email notice when the domain was put on hold by Cloudflare.\nComments URL: https://news.ycombinator.com/item?id=51150910\nPoints: 72\n# Comments: 45",
+      "id": "ca3586e32bed31d77a7bd0176cb42cd4660d6e6380c041a9813c3e242a5ec295",
+      "ref_id": "4",
+      "recommendationScore": 70,
+      "popularityScore": 80,
+      "priority": "medium",
+      "comment": "Cloudflare误封事件引发的关于云服务商合规与申诉痛点的思考。",
+      "reason": "具有较强的行业讨论度与产品设计/运维警示意义，反映了SaaS平台在面对巨头时脆弱性。",
+      "tags": [
+        "Cloudflare",
+        "运维安全",
+        "SaaS",
+        "域名管理"
+      ]
+    },
+    {
+      "title": "Ask HN: What career will you switch to when AI replaces developers?",
+      "link": "https://news.ycombinator.com/item?id=51146328",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T13:04:49.000Z",
+      "summary": "Last time I posted this, 11\nmonths ago: https://news.ycombinator.com/item?id=46796779\nComments URL: https://news.ycombinator.com/item?id=51146328\nPoints: 289\n# Comments: 620",
+      "id": "6eb3248358fcd894eff65ee1c75e645ad6d185e1d3823900ba8cc1177aff3604",
+      "ref_id": "4",
+      "recommendationScore": 70,
+      "popularityScore": 95,
+      "priority": "medium",
+      "comment": "探讨AI时代开发者职业转型焦虑的经典Hacker News问答。",
+      "reason": "直面AI对编程职业的冲击，虽然偏向社区讨论，但对于独立开发和编程工具受众具有极高关注度。",
+      "tags": [
+        "AI",
+        "职业规划",
+        "行业讨论"
+      ]
+    },
+    {
+      "title": "Moral mazes in big tech companies",
+      "link": "https://seangoedecke.com/moral-mazes/",
+      "source": "seangoedecke.com",
+      "publishedAt": "2027-01-01T00:00:00.000Z",
+      "summary": "",
+      "id": "10fe7c3b455a5e89d616883cfc16b18436fe3f1ba7f2db00eb5b481294c3bc21",
+      "ref_id": "4",
+      "recommendationScore": 65,
+      "popularityScore": 70,
+      "priority": "medium",
+      "comment": "探讨大厂职场文化与道德困境，对科技从业者有一定参考价值。",
+      "reason": "属于科技行业软技能与职场观察，实用性尚可但缺乏纯技术深度。",
+      "tags": [
+        "大厂",
+        "职场",
+        "科技文化"
+      ]
+    },
+    {
+      "title": "Tell HN: Travis CI shutting down by July 2027",
+      "link": "https://news.ycombinator.com/item?id=51150413",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T18:48:35.000Z",
+      "summary": "I've been using Travis CI for a while now. Yesterday I got this notification:\nDear Customer,\nFirst, thank you for your continued support over the years. The Travis CI team has cherished the opportunity to work with our developer community and deliver innovative CI/CD solutions.\nThe competitive landscape has changed significantly, and we have made the difficult decision to discontinue the Travis CI online CI/CD platform.\nThe Travis CI online platform will no longer be available after June 30, 2027. Your service continues as normal until then.\nComments URL: https://news.ycombinator.com/item?id=51150413\nPoints: 213\n# Comments: 50",
+      "id": "a96bccb46a8cb911abdc88cb6e08ab1fa1aff0893dbc13a3fd88a957ac62d07a",
+      "ref_id": "0",
+      "recommendationScore": 60,
+      "popularityScore": 75,
+      "priority": "medium",
+      "comment": "老牌 CI/CD 平台 Travis CI 宣布将于 2027 年关停。",
+      "reason": "涉及开发者常用的基础设施变动，具有一定行业关注度，但距离关停时间尚远。",
+      "tags": [
+        "DevOps",
+        "CI/CD",
+        "行业动态"
+      ]
+    },
+    {
+      "title": "I found out why they post fake job listing ",
+      "link": "https://idiallo.com/byte-size/that-hr-policy-prevents-you-from-getting-the-job",
+      "source": "idiallo.com",
+      "publishedAt": "2026-12-31T23:08:01.000Z",
+      "summary": "Let’s talk about the law. Or rather, the policy. There’s a rule I’ve heard talked about a lot, and it’s part of what puts us in the job situation we’re in now. I don’t really know what the law is, but here’s what I know about it.\nThe job posted on LinkedIn is never actually open. We’re not even looking for a candidate. We post it because of a law or a policy. Let’s just call it a policy. This policy states that if an employee is being promoted internally to a new position, the position must first be presented externally to the wider public. Only if no viable candidate is found externally should the employee get the job, or at least the employee must compete with the wider public for the same position. That’s the policy.\nBut the reality is that the job already belongs to the employee. We’re just going to make a play of it, a ceremony. We create a job post, post it on LinkedIn and other places where job posts are shared, and then we get some resumes and see some candidates. Maybe some are interesting, maybe some even get interviews, but we have no intention of giving them the job. They’re never going to get it. The candidate will think, “Maybe I didn’t write my resume well. Maybe there’s something I need to optimize for. Maybe I need to prepare better.” There’s nothing for them to do. They were not getting the job in the first place. The job only existed because we were trying to promote someone internally.\nWhy do I entertain the idea of this being a policy versus a law? Because I tried looking for it and I couldn't find it. I thought it was a law because at every job I’ve ever worked, a manager would say something similar. That we need to share the position publicly first before the employee can get the promotion or a new position. But it’s not a law, at least not one I could find. More often, it’s an internal HR policy adopted to prevent nepotism or cronyism, give the appearance of a fair process, or protect the company from legal problems. \nOn paper, it keeps everything above board; in practice, the role is already spoken for. So the reason you’re not getting the job you’re applying for, or not even getting a response, is that nobody ever had the intention of giving you that job. It was just there to satisfy that policy.\nThat’s it.\n(I believe we are in a recession dressed in AI innovation, but that will be another post.)",
+      "id": "b9a890f4454c269ef38e582a484cf665f5e788f3211ce02696b43f9e17a08489",
+      "ref_id": "3",
+      "recommendationScore": 60,
+      "popularityScore": 70,
+      "priority": "low",
+      "comment": "揭秘招聘市场上虚假职位的内幕。",
+      "reason": "探讨内部晋升政策导致的虚假外部招聘现象，偏向职场与社会观察，科技属性相对较弱。",
+      "tags": [
+        "职场",
+        "招聘",
+        "社会观察"
+      ]
+    },
+    {
+      "title": "Fifty EPUB files of materials entering public domain incl. 1931 Joy of Cooking",
+      "link": "https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T20:14:16.000Z",
+      "summary": "Article URL: https://blog.archive.org/2027/01/01/the-1931-joy-of-cookings-epub-is-ready-for-your-phone-or-e-reader/\nComments URL: https://news.ycombinator.com/item?id=51151577\nPoints: 38\n# Comments: 8",
+      "id": "aaa7647d93b3762029f3eeca6e4ce18ee5bd567275e075c3af8cc514ccf55e74",
+      "ref_id": "2",
+      "recommendationScore": 50,
+      "popularityScore": 40,
+      "priority": "medium",
+      "comment": "公共版权日经典电子书资源分享。",
+      "reason": "虽然实用性尚可，但属于内容资源整理，缺乏技术深度与科技前沿性。",
+      "tags": [
+        "电子书",
+        "开源",
+        "公共版权"
+      ]
+    },
+    {
+      "title": "unkernel",
+      "link": "https://simonwillison.net/2026/Dec/31/unkernel/",
+      "source": "simonwillison.net",
+      "publishedAt": "2026-12-31T23:47:39.000Z",
+      "summary": "",
+      "id": "60135369e873e930d7d34742565b56db1ab2e1178c1594142ed3fcc9e2bf2b83",
+      "ref_id": "2",
+      "recommendationScore": 50,
+      "popularityScore": 45,
+      "priority": "medium",
+      "comment": "标题暗示底层系统相关内容，但无具体正文。",
+      "reason": "缺乏足够的内容支撑来做深入的技术评估。",
+      "tags": [
+        "底层架构",
+        "操作系统"
+      ]
+    },
+    {
+      "title": "Public Domain Day 2027 in Literature",
+      "link": "https://standardebooks.org/blog/public-domain-day-2027",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T15:09:29.000Z",
+      "summary": "Article URL: https://standardebooks.org/blog/public-domain-day-2027\nComments URL: https://news.ycombinator.com/item?id=51147592\nPoints: 159\n# Comments: 29",
+      "id": "5b127232d9d9f501a216b9f9966c8564173ff195425ce06c2811b7d842636e94",
+      "ref_id": "1",
+      "recommendationScore": 45,
+      "popularityScore": 60,
+      "priority": "low",
+      "comment": "关于文学公有领域日期的常规资讯，缺乏科技相关性。",
+      "reason": "偏向人文与版权领域，与科技博客的核心关注主题关联度低。",
+      "tags": [
+        "文化",
+        "版权",
+        "文学"
+      ]
+    },
+    {
+      "title": "Flask in 2026",
+      "link": "https://blog.miguelgrinberg.com/post/flask-in-2026",
+      "source": "miguelgrinberg.com",
+      "publishedAt": "2027-01-01T14:59:45.000Z",
+      "summary": "Another year has passed, and that means it is time to do another check on Flask. This one is going to be a short one, because 2026 has been an extremely quiet year.",
+      "id": "589285b4aa7df2371f3ae0fd8000951f8ff0760f79aa906638347467703b2961",
+      "ref_id": "4",
+      "recommendationScore": 45,
+      "popularityScore": 40,
+      "priority": "medium",
+      "comment": "简要回顾了Flask在2026年的平静现状，信息量较少。",
+      "reason": "属于编程工具/后端框架领域的内容，但篇幅短小、缺乏实质性技术突破分析。",
+      "tags": [
+        "编程工具",
+        "Python",
+        "Flask"
+      ]
+    },
+    {
+      "title": "Chongqing on Cyberpunk 35mm",
+      "link": "https://shellzine.net/chongqing-on-cyberpunk-35mm/",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T16:32:13.000Z",
+      "summary": "Article URL: https://shellzine.net/chongqing-on-cyberpunk-35mm/\nComments URL: https://news.ycombinator.com/item?id=51148479\nPoints: 166\n# Comments: 41",
+      "id": "e12e668664ec8a6923e4a1c87da6f0f063d3cacce3d4eac8b5f2522bc88acf25",
+      "ref_id": "0",
+      "recommendationScore": 40,
+      "popularityScore": 60,
+      "priority": "low",
+      "comment": "关于赛博朋克风格山城重庆的摄影艺术分享，缺乏深度技术含量。",
+      "reason": "内容偏向视觉艺术与城市风光，与科技博客的核心关注点契合度较低。",
+      "tags": [
+        "摄影",
+        "赛博朋克",
+        "重庆"
+      ]
+    },
+    {
+      "title": "Quoting Ben Collins",
+      "link": "https://simonwillison.net/2027/Jan/1/ben-collins/",
+      "source": "simonwillison.net",
+      "publishedAt": "2027-01-01T01:39:12.000Z",
+      "summary": "",
+      "id": "9ee1f151064623e1fd68441393ba6547ebaff411b584e363f4e794c33e303db1",
+      "ref_id": "1",
+      "recommendationScore": 40,
+      "popularityScore": 40,
+      "priority": "low",
+      "comment": "内容为空或仅包含引用标题，缺乏实质性技术信息。",
+      "reason": "信息密度极低，无法评估具体价值。",
+      "tags": [
+        "未分类"
+      ]
+    },
+    {
+      "title": "My ears are getting worse and disk space is getting more expensive",
+      "link": "https://shkspr.mobi/blog/2027/01/my-ears-are-getting-worse-and-disk-space-is-getting-more-expensive/",
+      "source": "shkspr.mobi",
+      "publishedAt": "2027-01-01T12:34:55.000Z",
+      "summary": "Back in 2002, I got my first portable MP3 Player. It had a whopping 128MB of storage. I ripped all of my CDs to 64Kbps because I didn't have much space on my 20GB hard disk and, anyway, I only had a cheap pair of speakers. The headphones which came with the MP3 player were cheap and nasty - but I was only using them to drown out the cacophony of the bus; not for deep examination of the music.  I…",
+      "id": "d6cf8dad4c1aa00e23646eabf5138a6a6b5f358966c0e2c6b0d7419828cab06a",
+      "ref_id": "4",
+      "recommendationScore": 40,
+      "popularityScore": 50,
+      "priority": "low",
+      "comment": "关于早期MP3回忆与存储成本变化的个人随笔。",
+      "reason": "内容偏向怀旧和个人感悟，技术深度和实用性较低。",
+      "tags": [
+        "随笔",
+        "数码回忆"
+      ]
+    },
+    {
+      "title": "Ask HN: Print Magazines Worth Supporting?",
+      "link": "https://news.ycombinator.com/item?id=51149801",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T18:06:48.000Z",
+      "summary": "In an effort to reduce screen time, I’d like to subscribe to some print magazines. It seems print magazines these days are mostly advertising. Would love any recommendations for monthly or quarterly subscriptions you all find interesting.\nComments URL: https://news.ycombinator.com/item?id=51149801\nPoints: 26\n# Comments: 52",
+      "id": "939f64a2f011d9091d9b8f9cb6e6f07aa563d498efc74a14982c9a056db8e430",
+      "ref_id": "1",
+      "recommendationScore": 30,
+      "popularityScore": 35,
+      "priority": "low",
+      "comment": "关于寻找值得订阅的优质纸质杂志的讨论。",
+      "reason": "属于生活方式与减少屏幕时间的讨论，与核心科技博客主题关联度较低。",
+      "tags": [
+        "生活方式",
+        "阅读"
+      ]
+    },
+    {
+      "title": "Books I Enjoyed In 2026H2",
+      "link": "https://borretti.me/article/books-i-enjoyed-in-2026h2",
+      "source": "borretti.me",
+      "publishedAt": "2027-01-01T00:00:00.000Z",
+      "summary": "A list.",
+      "id": "5887e999e94bec20da960285c7198b321786176af3cf98493c13d2672fa6395a",
+      "ref_id": "2",
+      "recommendationScore": 30,
+      "popularityScore": 20,
+      "priority": "low",
+      "comment": "仅为个人书单列表，缺乏深度科技内容。",
+      "reason": "内容过于空泛，不符合科技博客的核心关注主题。",
+      "tags": [
+        "阅读",
+        "书单"
+      ]
+    },
+    {
+      "title": "Helios (YC F26) Is Hiring a Founding Engineer in Boston",
+      "link": "https://www.heliosinc.ai/engineer",
+      "source": "Hacker News",
+      "publishedAt": "2027-01-01T21:00:50.000Z",
+      "summary": "Article URL: https://www.heliosinc.ai/engineer\nComments URL: https://news.ycombinator.com/item?id=51152127\nPoints: 0\n# Comments: 0",
+      "id": "591bfd620038d08a70baf74a9ac8f02e9e97dabe08d1a1513b93a489e4a47b3b",
+      "ref_id": "0",
+      "recommendationScore": 20,
+      "popularityScore": 10,
+      "priority": "low",
+      "comment": "纯粹的招聘广告，无技术干货。",
+      "reason": "文章内容仅为初创公司招聘，不符合科技博客的阅读与技术分享价值。",
+      "tags": [
+        "招聘",
+        "YC"
+      ]
+    },
+    {
+      "title": "Until breathing feels good",
+      "link": "https://www.technologyreview.com/2027/01/01/1152392/fiction-until-breathing-feels-good/",
+      "source": "MIT Technology Review",
+      "publishedAt": "2027-01-01T10:00:00.000Z",
+      "summary": "“Potential homicide on a farm,” Huxley says from the wallscreen. “Three suspects, all of them still on site. Come on, Cu. The fresh air will do you good.” He signs it simultaneously, either to butter her up or because he has his daughter this week and his hands are in the habit. Cu’s lost track…",
+      "id": "a3112adc697f3dc71e542b8724f1d9db27b95c90afa396905ed814495dee993a",
+      "ref_id": "0",
+      "recommendationScore": 20,
+      "popularityScore": 30,
+      "priority": "low",
+      "comment": "这是一篇科幻小说或文学创作，与科技博客主题无关。",
+      "reason": "不符合科技、AI、编程等核心主题优先级。",
+      "tags": [
+        "文学",
+        "科幻"
+      ]
+    },
+    {
+      "title": "Summary of reading: October - December 2026",
+      "link": "https://eli.thegreenplace.net/2026/summary-of-reading-october-december-2026/",
+      "source": "eli.thegreenplace.net",
+      "publishedAt": "2027-01-01T01:06:00.000Z",
+      "summary": "",
+      "id": "d1aad29156121d15f179c8d8a4f7da2d4b8db02bfd4a6c6378e5b49130303f3a",
+      "ref_id": "3",
+      "recommendationScore": 20,
+      "popularityScore": 15,
+      "priority": "low",
+      "comment": "无实质内容的阅读总结。",
+      "reason": "正文内容为空，无任何信息量。",
+      "tags": [
+        "阅读总结"
+      ]
+    }
+  ]
+}
